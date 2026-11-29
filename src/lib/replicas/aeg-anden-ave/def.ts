@@ -4,11 +4,11 @@ import type { ReplicaDef } from '../types';
 import { HEIGHT, WIDTH } from './geometry';
 
 /**
- * AEG's liquid-crystal platform display of the AVE: one graphics matrix on
- * five by three glass modules, the departure time and the destination in a
- * large face on the top line, the kind of train and where it calls in a
- * small one below, and beside it, bolted to its frame, the clock that hung
- * with it in a box of its own.
+ * AEG's liquid-crystal platform display of the AVE: three rows of five
+ * modules, tall ones on top, with the departure time and the destination,
+ * and short ones below, with the kind of train and where it calls; and
+ * beside it, bolted to its frame, the clock that hung with it in a box of
+ * its own.
  */
 export interface AegFrame {
   /** The departure time, in the first module of the top line. */
@@ -19,7 +19,7 @@ export interface AegFrame {
   product: string;
   /** The second line after that: where the train calls. */
   calls: string;
-  /** The third line. No photograph shows it written. */
+  /** The third line. */
   extra: string;
   /** What the clock beside it reads, «HH:MM». */
   clock: string;
@@ -45,10 +45,10 @@ export const optionsSchema: ParamSchema = {
 export const frameSchema: ParamSchema = {
   fields: [
     { key: 'time', urlKey: 'hora', type: 'text', label: 'aeg.frame.time', default: '11:00', maxLength: 8 },
-    { key: 'text', urlKey: 'texto', type: 'text', label: 'aeg.frame.text', default: 'DESTINO Sevilla SJ', maxLength: 40 },
+    { key: 'text', urlKey: 'texto', type: 'text', label: 'aeg.frame.text', default: 'DESTINO SEVILLA SJ', maxLength: 40 },
     { key: 'product', urlKey: 'tren', type: 'text', label: 'aeg.frame.product', default: 'AVE', maxLength: 16 },
     { key: 'calls', urlKey: 'paradas', type: 'text', label: 'aeg.frame.calls', default: 'CORDOBA', maxLength: 40 },
-    { key: 'extra', urlKey: 'abajo', type: 'text', label: 'aeg.frame.extra', help: 'aeg.frame.extra.help', default: '', maxLength: 40 },
+    { key: 'extra', urlKey: 'abajo', type: 'text', label: 'aeg.frame.extra', default: '', maxLength: 48 },
     { key: 'clock', urlKey: 'hora2', type: 'text', label: 'aeg.frame.clock', default: '10:58', maxLength: 5 },
   ],
 };

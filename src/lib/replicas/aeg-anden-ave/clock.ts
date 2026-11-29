@@ -1,6 +1,6 @@
 import { h, num, type VNode } from '../../hardware';
-import { BEZEL, CLOCK_HEIGHT, CLOCK_WIDTH, INNER_RADIUS, OPENING_LINE } from './geometry';
-import { frameBack } from './frame';
+import { BEZEL, CLOCK_HEIGHT, CLOCK_WIDTH, INNER_RADIUS, OPENING_LINE, RADIUS } from './geometry';
+import { frameBack, OPENING } from '../aeg/housing';
 
 /*
  * The clock that hung with the display: its own box, a little wider than it
@@ -75,11 +75,11 @@ export function handAngles(time: string): { hour: number; minute: number } | und
 }
 
 /** The clock's box, drawn from its own top-left corner. */
-export function clockBox(time: string, colours: { frame: string; edge: string; face: string; ink: string; line: string }): VNode[] {
+export function clockBox(time: string, colours: { face: string; ink: string }): VNode[] {
   const at = handAngles(time);
   return [
-    frameBack({ x: 0, y: 0, width: CLOCK_WIDTH, height: CLOCK_HEIGHT }, colours.frame, colours.edge),
-    h('rect', { ...DIAL, rx: INNER_RADIUS, fill: colours.face, stroke: colours.line, 'stroke-width': OPENING_LINE }),
+    frameBack({ x: 0, y: 0, width: CLOCK_WIDTH, height: CLOCK_HEIGHT }, RADIUS),
+    h('rect', { ...DIAL, rx: INNER_RADIUS, fill: colours.face, stroke: OPENING, 'stroke-width': OPENING_LINE }),
     ...Array.from({ length: 60 }, (_, i) => mark(i, colours.ink)),
     ...(at ? [hourHand(at.hour, 0.62, 2.8, colours.ink), minuteHand(at.minute, 0.96, 1.2, colours.ink)] : []),
     h('circle', { cx: CENTRE.x, cy: CENTRE.y, r: 1.2, fill: colours.ink }),

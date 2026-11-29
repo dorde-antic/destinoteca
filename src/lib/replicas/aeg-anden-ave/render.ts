@@ -1,88 +1,62 @@
-import {
-  aegLcdLarge, aegLcdSmall, h, layoutLine, panelNodes, toDocument, toDom, updatePanel, writeWidth,
-  type PanelLook, type PanelRefs, type PanelText, type Placed, type ProportionalFont, type VNode,
-} from '../../hardware';
+import { aegLcd5, aegLcd7Tall, h, layoutModules, toDocument, toDom, writable, type Placed, type VNode } from '../../hardware';
 import type { AegFrame, AegOptions } from './def';
 import { aegLogo, aegLogoWidth } from '../aeg/aeg-logo';
-import { BEZEL, BOARD_WIDTH, CLOCK_WIDTH, GAP, GLASS_HEIGHT, GLASS_WIDTH, HEIGHT, MARK_HEIGHT, MARK_RIGHT, PANEL, PANEL_AT, WIDTH } from './geometry';
+import { CRYSTAL, frameBack, frameFront, MARK, SHEET } from '../aeg/housing';
+import { fields, runNodes, updateRun, type ModuleRun } from '../aeg/modules';
+import {
+  BEZEL, BOARD_WIDTH, CLOCK_WIDTH, GAP, GLASS_AT, GLASS_HEIGHT, GLASS_WIDTH, HEIGHT, INNER_RADIUS, MARK_HEIGHT, MARK_RIGHT, MODULES, OPENING_LINE,
+  PAD_X, RADIUS, ROW_TOPS, SEAM, SHORT, TALL, WIDTH,
+} from './geometry';
 import { clockBox } from './clock';
-import { frameBack, frameFront } from './frame';
 
-/** The face each row of cells writes in. */
-export const FACES: ProportionalFont[] = [aegLcdLarge, aegLcdSmall, aegLcdSmall];
+/** The three rows of modules, where they sit on the glass. */
+export const RUNS: ModuleRun[] = ROW_TOPS.map((top, i) => ({
+  spec: i === 0 ? TALL : SHORT,
+  font: i === 0 ? aegLcd7Tall : aegLcd5,
+  x: GLASS_AT.x + PAD_X,
+  y: GLASS_AT.y + top,
+  count: MODULES,
+  seam: SEAM,
+}));
 
-/** The frame, flat: no light is drawn, only the colours the parts are. */
-const FRAME = '#2b3570';
-const FRAME_EDGE = '#1a2149';
-/** The dark line where the frame meets the glass. */
-const OPENING = '#0c0e16';
-const MARK = '#d2d5dc';
-
-/**
- * The crystal is a pale grey-green: the part of a cell that writes, and a
- * shade apart from it the margin above and below. The seams between the
- * cells and the band around the grid are an off-white sheet, and so is the
- * clock's face.
- */
-const SHEET = '#e9e7dd';
-
-/** One tone for every cell: nothing here ages or lights apart. */
-export const LOOK: PanelLook = {
-  glass: '#c3c6b1',
-  margin: '#cdd0bd',
-  groove: SHEET,
-  glassDull: '#c3c6b1',
-  ink: '#24271f',
-  uneven: 0,
-  seed: 1,
-};
+const layoutOf = (run: ModuleRun) => (text: string, modules: number): Placed[] => layoutModules(text, run.font, writable(run.spec), modules);
 
 /**
- * What the controller writes. Every field starts at a cell: the time takes
+ * What the controller writes. Every field starts at a module: the time takes
  * the first and the destination follows at the second; the kind of train
- * takes the first of its line and what follows it starts at the next cell
+ * takes the first of its line and what follows it starts at the next module
  * it leaves free.
  */
-export function written(frame: AegFrame): PanelText {
-  const top = fields(frame.time ?? '', frame.text ?? '', aegLcdLarge, 1);
-  const middle = fields(frame.product ?? '', frame.calls ?? '', aegLcdSmall, 1);
-  return [top, middle, layoutLine(frame.extra ?? '', aegLcdSmall, PANEL)];
-}
-
-/** Two fields on one line, the second starting at a cell the first leaves free. */
-function fields(first: string, second: string, font: ProportionalFont, least: number): Placed[] {
-  const head = layoutLine(first, font, PANEL);
-  const used = head.reduce((max, p) => Math.max(max, p.cell), -1);
-  const from = Math.max(least, used + 1);
-  if (from >= PANEL.cells || !second.trim()) return head;
-  const tail = layoutLine(second, font, { ...PANEL, cells: PANEL.cells - from }).map((p) => ({ ...p, cell: p.cell + from }));
-  return [...head, ...tail];
+export function written(frame: AegFrame): Placed[][] {
+  const [top, middle, bottom] = RUNS as [ModuleRun, ModuleRun, ModuleRun];
+  return [
+    fields([frame.time ?? '', frame.text ?? ''], top, layoutOf(top), [0, 1]),
+    fields([frame.product ?? '', frame.calls ?? ''], middle, layoutOf(middle), [0, 1]),
+    fields([frame.extra ?? ''], bottom, layoutOf(bottom)),
+  ];
 }
 
 export function describe(frame: AegFrame): string {
   return [frame.time, frame.text, frame.product, frame.calls, frame.extra].map((part) => (part ?? '').trim()).filter(Boolean).join(' · ');
 }
 
-function scene(frame: AegFrame, options: AegOptions, refs?: PanelRefs): VNode[] {
+function scene(frame: AegFrame, options: AegOptions, refs?: SVGElement[][]): VNode[] {
   const markWidth = aegLogoWidth(MARK_HEIGHT);
-  const look = LOOK;
   const left = options.clockSide === 'left';
   const board = left ? CLOCK_WIDTH + GAP : 0;
   const clock = left ? 0 : BOARD_WIDTH + GAP;
+  const text = written(frame);
+  const unit = { x: 0, y: 0, width: BOARD_WIDTH, height: HEIGHT };
+  const glass = { x: BEZEL, y: BEZEL, width: GLASS_WIDTH, height: GLASS_HEIGHT };
   return [
     h('g', { transform: `translate(${board},0)` }, [
-      frameBack({ x: 0, y: 0, width: BOARD_WIDTH, height: HEIGHT }, FRAME, FRAME_EDGE),
-      ...panelNodes(PANEL, look, written(frame), FACES, PANEL_AT, refs),
-      ...frameFront(
-        { x: 0, y: 0, width: BOARD_WIDTH, height: HEIGHT },
-        { x: BEZEL, y: BEZEL, width: GLASS_WIDTH, height: GLASS_HEIGHT },
-        FRAME,
-        FRAME_EDGE,
-        OPENING,
-      ),
+      frameBack(unit, RADIUS),
+      h('rect', { ...glass, fill: SHEET }),
+      ...RUNS.flatMap((run, i) => runNodes(run, text[i] ?? [], CRYSTAL, refs?.[i])),
+      ...frameFront(unit, glass, RADIUS, INNER_RADIUS, OPENING_LINE),
       aegLogo(MARK_RIGHT - markWidth, HEIGHT - BEZEL + (BEZEL - MARK_HEIGHT) / 2, MARK_HEIGHT, MARK),
     ]),
-    h('g', { transform: `translate(${clock},0)` }, clockBox(frame.clock ?? '', { frame: FRAME, edge: FRAME_EDGE, face: look.groove, ink: look.ink, line: OPENING })),
+    h('g', { transform: `translate(${clock},0)` }, clockBox(frame.clock ?? '', { face: SHEET, ink: CRYSTAL.ink })),
   ];
 }
 
@@ -97,26 +71,23 @@ export function renderToString(frame: AegFrame, options: AegOptions): string {
   return toDocument(svg, 'destinoteca · teleindicador de andén de cristal líquido de AEG · https://oierlauzi.github.io/destinoteca/');
 }
 
-/** Characters of the large face that fit in one cell, for fitting text. */
-export const CELL_ROOM = writeWidth(PANEL);
-
 export interface MountedAeg {
   setFrame(frame: AegFrame): void;
   setOptions(options: AegOptions): void;
   destroy(): void;
 }
 
-/** Liquid crystal changes at once and nothing here moves, so the dots are redrawn only when the frame does. */
+/** Liquid crystal changes at once and nothing here moves, so the segments are redrawn only when the frame does. */
 export function mount(host: Element, initial: AegOptions): MountedAeg {
   const doc = host.ownerDocument;
   let options = initial;
   let frame: AegFrame = { time: '', text: '', product: '', calls: '', extra: '', clock: '' };
-  let refs: PanelRefs = { ink: [] };
+  let refs: SVGElement[][] = [];
   let title: SVGElement | undefined;
   let element: SVGElement | undefined;
 
   const build = (): void => {
-    refs = { ink: [] };
+    refs = RUNS.map(() => []);
     element = toDom(root(frame, scene(frame, options, refs), (node) => (title = node)), doc);
     element.setAttribute('width', '100%');
     element.style.display = 'block';
@@ -133,7 +104,8 @@ export function mount(host: Element, initial: AegOptions): MountedAeg {
         build();
         return;
       }
-      updatePanel(refs, PANEL, written(frame), FACES, PANEL_AT);
+      const text = written(frame);
+      RUNS.forEach((run, i) => updateRun(run, text[i] ?? [], refs[i] ?? []));
       if (title) title.textContent = describe(frame);
     },
     setOptions(next: AegOptions): void {

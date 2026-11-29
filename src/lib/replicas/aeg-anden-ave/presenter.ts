@@ -1,9 +1,9 @@
-import { aegLcdLarge, aegLcdSmall, layoutLine, type ProportionalFont } from '../../hardware';
+import { aegLcd5, aegLcd7Tall, layoutModules, writable, type SegmentFont } from '../../hardware';
 import { boardTime, clockTime, destinationsOf, nameLadder, text, type Service, type View } from '../../model';
 import type { AegFrame } from './def';
-import { PANEL } from './geometry';
+import { MODULES, SHORT, TALL } from './geometry';
 
-/** The word before the destination on the top line, as two of the photographs show it. */
+/** The word before the destination on the top line, as several of the photographs show it. */
 export const LEAD = 'DESTINO ';
 
 export function blank(view?: View): AegFrame {
@@ -15,18 +15,20 @@ function stationTime(view?: View): string {
   return view ? clockTime(view.now, view.timeZone) : '';
 }
 
-/** Whether a text fits in the cells left from `from`, once laid out over them. */
-export function fitsFrom(value: string, font: ProportionalFont, from: number): boolean {
-  const cells = PANEL.cells - from;
-  if (cells <= 0) return false;
+const columnsOf = (font: SegmentFont): number => writable(font === aegLcd7Tall ? TALL : SHORT);
+
+/** Whether a text is written whole in the modules left from `from`. */
+export function fitsFrom(value: string, font: SegmentFont, from: number): boolean {
+  const modules = MODULES - from;
+  if (modules <= 0) return false;
   const wanted = Array.from(font.fold(value)).filter((char) => char !== ' ' && font.glyph(char)).length;
-  return layoutLine(value, font, { ...PANEL, cells }).length >= wanted;
+  return layoutModules(value, font, columnsOf(font), modules).length >= wanted;
 }
 
-/** The cell a field starting at cell 0 leaves free, never before `least`. */
-export function after(value: string, font: ProportionalFont, least: number): number {
-  const placed = layoutLine(value, font, PANEL);
-  const used = placed.reduce((max, p) => Math.max(max, p.cell), -1);
+/** The module a field starting at module 0 leaves free, never before `least`. */
+export function after(value: string, font: SegmentFont, least: number): number {
+  const placed = layoutModules(value, font, columnsOf(font), MODULES);
+  const used = placed.reduce((max, p) => Math.max(max, p.module), -1);
   return Math.max(least, used + 1);
 }
 
@@ -45,13 +47,13 @@ export function callNames(service: Service): string[] {
     .filter((call) => !call.status)
     .map((call) => {
       const ladder = nameLadder(call.place);
-      return aegLcdSmall.fold(ladder[1] ?? ladder[0] ?? '').trim();
+      return aegLcd5.fold(ladder[1] ?? ladder[0] ?? '').trim();
     })
     .filter(Boolean);
 }
 
 /** The longest of several forms that fits from `from`; the shortest if none does. */
-function pick(forms: string[], font: ProportionalFont, from: number): string {
+function pick(forms: string[], font: SegmentFont, from: number): string {
   const usable = forms.filter(Boolean);
   return usable.find((form) => fitsFrom(form, font, from)) ?? usable[usable.length - 1] ?? '';
 }
@@ -63,17 +65,17 @@ export function present(view: View): AegFrame {
   const at = boardTime(service, { events: 'departures', sortBy: 'scheduled' });
   const time = at === undefined ? '' : clockTime(at, view.timeZone);
 
-  const textAt = after(time, aegLcdLarge, 1);
-  const headsign = service.headsign !== undefined ? [aegLcdLarge.fold(text(service.headsign))] : undefined;
+  const textAt = after(time, aegLcd7Tall, 1);
+  const headsign = service.headsign !== undefined ? [aegLcd7Tall.fold(text(service.headsign))] : undefined;
   const forms = (headsign ?? destinationForms(service)).map((form) => LEAD + form);
-  const where = pick(forms, aegLcdLarge, textAt);
+  const where = pick(forms, aegLcd7Tall, textAt);
 
-  const product = aegLcdSmall.fold(service.product?.shortName ?? text(service.product?.name)).trim();
-  const callsAt = after(product, aegLcdSmall, 1);
+  const product = aegLcd5.fold(service.product?.shortName ?? text(service.product?.name)).trim();
+  const callsAt = after(product, aegLcd5, 1);
   const names = service.here?.activity === 'passes' ? [] : callNames(service);
   const calls = pick(
     Array.from({ length: names.length }, (_, i) => names.slice(0, names.length - i).join(', ')),
-    aegLcdSmall,
+    aegLcd5,
     callsAt,
   );
 

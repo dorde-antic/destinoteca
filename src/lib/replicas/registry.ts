@@ -8,6 +8,8 @@ import { andenSinLed } from './page-iberica-anden-sin-led/def';
 import { andenDosVias } from './page-iberica-anden-dos-vias/def';
 import { ikusiAndenAtocha } from './ikusi-anden-atocha/def';
 import { aegAndenAve } from './aeg-anden-ave/def';
+import { aegAndenPequeno } from './aeg-anden-pequeno/def';
+import { aegVestibulo } from './aeg-vestibulo/def';
 import { ikusiAeropuerto } from './ikusi-aeropuerto/def';
 import { ikusiMetroBilbaoAnden } from './ikusi-metro-bilbao-anden/def';
 import { ikusiMetroBilbaoAvisos } from './ikusi-metro-bilbao-avisos/def';
@@ -55,6 +57,8 @@ const REGISTRY: Record<ReplicaId, ReplicaDef> = {
   'reloj-cercanias': relojCercanias,
   'reloj-euskotren': relojEuskotren,
   'aeg-anden-ave': aegAndenAve,
+  'aeg-anden-pequeno': aegAndenPequeno,
+  'aeg-vestibulo': aegVestibulo,
 };
 
 export function getReplica(id: string): ReplicaDef | undefined {

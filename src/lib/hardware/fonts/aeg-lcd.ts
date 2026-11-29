@@ -1,232 +1,344 @@
-import { fromRows, type ProportionalFont } from './proportional';
+import { fromRows } from './proportional';
+import type { SegmentFont } from '../lcd-panel';
 
 /**
- * The two typefaces of AEG's liquid-crystal platform display of the AVE.
+ * The faces of AEG's liquid-crystal modules on the AVE, and of the concourse
+ * boards drawn like them.
  *
- * The panel is one graphics matrix, not one glass per character, so the
- * controller could write at any size: the photographs show a large,
- * proportionally spaced face on the top line and a small fixed-pitch one on
- * the lines below, where seven characters fill the width of a module.
+ * The characters are written in columns of segments that touch one another
+ * (see lcd-panel.ts): a vertical stroke is a bar, a horizontal one a row of
+ * dots. Each character below was read cell by cell, on a grid fitted to its
+ * columns and rows, in the sharpest pictures there are:
  *
- * Neither face can be read dot by dot: the photographs are a magazine
- * halftone and three press reproductions, and in none of them is a character
- * more than about twenty pixels tall. What is legible is the size of each
- * face against its module, that the strokes are one dot thick, that the top
- * line is proportional and has lower case, and that the lines below are
- * fixed-pitch capitals. The letters below are drawn to match that, not read:
- * SEEN lists the characters that can be made out in a photograph at all,
- * RECONSTRUCTED the rest.
+ * - Short modules: «VIA AVE» in a close pan in the film «AVE, a todo tren»
+ *   of the Fundación de los Ferrocarriles Españoles, its frames registered
+ *   to a quarter of a pixel and stacked; «AVE» and «PROCEDE…» in a close
+ *   shot of the same film, seventeen frames stacked.
+ * - Tall modules: «DESTIN | O MAL | AGA» in that pan; «13:55» in that shot.
+ * - The small display: «10:40», «REGIONA», «BADAJOZ», «PLLANO-BADAJ», RTVE,
+ *   «Viajeros al tren», 1999, thirty frames stacked.
+ * - Concourse boards: the Atocha board in the same programme, twenty-four
+ *   frames stacked; «AVE» and «LANZ» in a close shot in the film «Bienvenidos
+ *   al AVE».
+ *
+ * What they show:
+ *
+ * - Short modules and the small display write capitals five segments tall;
+ *   tall modules and concourse boards, seven, with lower case: x-height of
+ *   five, ascenders the full seven, the l with a foot, accents above the
+ *   x-height, no descenders seen.
+ * - Most capitals and figures are three columns wide; A, M and V four, and
+ *   so are wide forms; I and the colon one; the 1 and the hyphen two.
+ * - Strokes that lean are wedge-shaped segments, mostly cut over two rows:
+ *   the A has a narrow square top over its inner columns, which taper into
+ *   its outer bars so that its shoulders slope; the V's inner pieces lean in
+ *   to its foot; the M's lean down from its top corners to meet in its
+ *   middle; the N's middle and the Z's stroke are pieces cut at both ends;
+ *   the 1 has a slanted flag.
+ * - Some single blocks have a corner cut off, by a diagonal from a corner
+ *   to the middle of the opposite side: the end of the E's middle arm (a
+ *   column short in the wide form), the last block of the L's foot, the
+ *   middle of the bottom of the a, which is otherwise a box like the o, and
+ *   the four corners of the O, the 0 and the o, which are rounded. The same
+ *   cut makes the A's narrow top and the V's foot. The C's corners are
+ *   square.
+ * - The 2's middle and the 4's arm lean, and so does the z's.
+ * - Many characters have a wider form, a column wider: a module that a word
+ *   is broken out of is filled to its last column with them, from the left.
+ *   «BADAJ» has B, D and J four columns wide in one module of a still and
+ *   three in the next, where the word fits.
+ * - The small display's A has its crossbar a row lower than the short
+ *   modules' A: its modules have a face of their own, otherwise the same.
+ *
+ * SEEN lists the characters that can be made out in a picture, in any face,
+ * and RECONSTRUCTED the ones drawn to match; the wide forms of letters not
+ * seen widened are drawn the same way, a column wider.
  */
 
-/** Characters legible in at least one photograph, on either line. */
+/** Characters legible in at least one picture. */
 export const AEG_SEEN = [
-  'A', 'B', 'C', 'D', 'E', 'F', 'G', 'I', 'J', 'L', 'M', 'N', 'O', 'P', 'R', 'S', 'T', 'U', 'V',
-  'a', 'b', 'd', 'g', 'l', 'o', 'r',
-  '0', '1', '2', '3', '5', '9', ':', '-', ' ',
+  'A', 'B', 'C', 'D', 'E', 'F', 'G', 'I', 'J', 'L', 'M', 'N', 'O', 'P', 'R', 'S', 'T', 'U', 'V', 'Z',
+  'a', 'b', 'c', 'd', 'e', 'i', 'j', 'l', 'n', 'o', 'r', 't', 'u', 'v', 'z', 'ó',
+  '0', '1', '2', '3', '4', '5', '8', ':', '-', '.', ' ',
 ] as const;
 
-/** Drawn to match the ones above, never read from a photograph. */
+/** Drawn to match the ones above, never read from a picture. */
 export const AEG_RECONSTRUCTED = [
-  'H', 'K', 'Q', 'W', 'X', 'Y', 'Z', 'Ñ',
-  'c', 'e', 'f', 'h', 'i', 'j', 'k', 'm', 'n', 'p', 'q', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'ñ',
-  '4', '6', '7', '8', '.', ',', '/',
+  'H', 'K', 'Q', 'W', 'X', 'Y', 'Ñ',
+  'f', 'g', 'h', 'k', 'm', 'p', 'q', 's', 'w', 'x', 'y', 'ñ', 'á', 'é', 'ú', 'ü',
+  '6', '7', '9', ',', '/', "'", '(', ')', '+',
 ] as const;
 
-// --- The large face of the top line -------------------------------------------------
+// --- Five segments tall: the short modules and the small display --------------
 
 /**
- * Thirteen rows, which the capitals fill from top to bottom, as the
- * photographs show the top line filling the part of its cell that writes.
- * Lower case keeps its x-height to the last nine rows; the tails of g, p, q
- * and y are drawn inside them, since there is no room under the line.
- * Widths vary, and two blank columns separate two characters.
+ * `ordinary|wide`, rows top to bottom, one character per segment, in the
+ * codes of lcd-panel.ts: `#` lit whole, `.` not lit, the other letters lit
+ * in part (half a segment, part of a diagonal over two, or a segment with a
+ * corner cut off).
  */
-const LARGE_ROWS = 13;
-
-/** `top|rows`: the first row the glyph occupies, and its rows from there. */
-const LARGE: Record<string, string> = {
-  A: '0|..###../.#...#./.#...#./#.....#/#.....#/#.....#/#######/#.....#/#.....#/#.....#/#.....#/#.....#/#.....#',
-  B: '0|######./#.....#/#.....#/#.....#/#.....#/#.....#/######./#.....#/#.....#/#.....#/#.....#/#.....#/######.',
-  C: '0|..####./.#....#/#....../#....../#....../#....../#....../#....../#....../#....../#....../.#....#/..####.',
-  D: '0|#####../#....#./#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/#....#./#####..',
-  E: '0|#######/#....../#....../#....../#....../#....../######./#....../#....../#....../#....../#....../#######',
-  F: '0|#######/#....../#....../#....../#....../#....../######./#....../#....../#....../#....../#....../#......',
-  G: '0|..####./.#....#/#....../#....../#....../#....../#..####/#.....#/#.....#/#.....#/#.....#/.#....#/..####.',
-  H: '0|#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/#######/#.....#/#.....#/#.....#/#.....#/#.....#/#.....#',
-  I: '0|###/.#./.#./.#./.#./.#./.#./.#./.#./.#./.#./.#./###',
-  J: '0|...####/.....#./.....#./.....#./.....#./.....#./.....#./.....#./.....#./#....#./#....#./#...#../.###...',
-  K: '0|#.....#/#....#./#...#../#..#.../#.#..../##...../##...../#.#..../#..#.../#...#../#....#./#.....#/#.....#',
-  L: '0|#....../#....../#....../#....../#....../#....../#....../#....../#....../#....../#....../#....../#######',
-  M: '0|#.....#/##...##/##...##/#.#.#.#/#.#.#.#/#..#..#/#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/#.....#',
-  N: '0|#.....#/##....#/##....#/#.#...#/#.#...#/#..#..#/#..#..#/#...#.#/#...#.#/#....##/#....##/#.....#/#.....#',
-  'Ñ': '0|.#####./......./#.....#/##....#/#.#...#/#.#...#/#..#..#/#...#.#/#...#.#/#....##/#.....#/#.....#/#.....#',
-  O: '0|..###../.#...#./#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/.#...#./..###..',
-  P: '0|######./#.....#/#.....#/#.....#/#.....#/#.....#/######./#....../#....../#....../#....../#....../#......',
-  Q: '0|..###../.#...#./#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/#..#..#/#...#.#/.#...#./..###.#',
-  R: '0|######./#.....#/#.....#/#.....#/#.....#/#.....#/######./#..#.../#...#../#....#./#.....#/#.....#/#.....#',
-  S: '0|..####./.#....#/#....../#....../#....../.#...../..###../.....#./......#/......#/#.....#/.#....#/.####..',
-  T: '0|#######/...#.../...#.../...#.../...#.../...#.../...#.../...#.../...#.../...#.../...#.../...#.../...#...',
-  U: '0|#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/.#...#./..###..',
-  V: '0|#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/.#...#./.#...#./.#...#./..#.#../..#.#../..#.#../...#...',
-  W: '0|#.....#/#.....#/#.....#/#.....#/#.....#/#.....#/#..#..#/#..#..#/#..#..#/#.#.#.#/#.#.#.#/##...##/#.....#',
-  X: '0|#.....#/#.....#/.#...#./.#...#./..#.#../..#.#../...#.../..#.#../..#.#../.#...#./.#...#./#.....#/#.....#',
-  Y: '0|#.....#/#.....#/.#...#./.#...#./..#.#../..#.#../...#.../...#.../...#.../...#.../...#.../...#.../...#...',
-  Z: '0|#######/......#/.....#./.....#./....#../....#../...#.../..#..../..#..../.#...../.#...../#....../#######',
-  0: '0|.###./#...#/#...#/#...#/#...#/#...#/#...#/#...#/#...#/#...#/#...#/#...#/.###.',
-  1: '0|.#./##./.#./.#./.#./.#./.#./.#./.#./.#./.#./.#./###',
-  2: '0|.###./#...#/....#/....#/....#/....#/...#./..#../.#.../#..../#..../#..../#####',
-  3: '0|####./....#/....#/....#/....#/...#./..##./....#/....#/....#/....#/#...#/.###.',
-  4: '0|...#./..##./..##./.#.#./.#.#./#..#./#..#./#####/...#./...#./...#./...#./...#.',
-  5: '0|#####/#..../#..../#..../#..../####./....#/....#/....#/....#/....#/#...#/.###.',
-  6: '0|..##./.#.../#..../#..../#..../####./#...#/#...#/#...#/#...#/#...#/#...#/.###.',
-  7: '0|#####/....#/....#/...#./...#./..#../..#../..#../.#.../.#.../.#.../#..../#....',
-  8: '0|.###./#...#/#...#/#...#/#...#/#...#/.###./#...#/#...#/#...#/#...#/#...#/.###.',
-  9: '0|.###./#...#/#...#/#...#/#...#/#...#/.####/....#/....#/....#/...#./..#../.##..',
-  ':': '0|../../../##/##/../../../##/##/../../..',
-  '.': '11|##/##',
-  ',': '11|##/##',
-  '-': '6|#####',
-  '/': '0|....#/....#/....#/...#./...#./..#../..#../..#../.#.../.#.../#..../#..../#....',
-  a: '4|.###./....#/....#/.####/#...#/#...#/#...#/#..##/.##.#',
-  b: '0|#..../#..../#..../#..../####./#...#/#...#/#...#/#...#/#...#/#...#/#...#/####.',
-  c: '4|.###./#...#/#..../#..../#..../#..../#..../#...#/.###.',
-  d: '0|....#/....#/....#/....#/.####/#...#/#...#/#...#/#...#/#...#/#...#/#...#/.####',
-  e: '4|.###./#...#/#...#/#####/#..../#..../#..../#...#/.###.',
-  f: '0|..##/.#../.#../.#../###./.#../.#../.#../.#../.#../.#../.#../.#..',
-  g: '4|.####/#...#/#...#/#...#/#...#/#...#/.####/....#/.###.',
-  h: '0|#..../#..../#..../#..../#.##./##..#/#...#/#...#/#...#/#...#/#...#/#...#/#...#',
-  i: '0|.#./.#./.../.../##./.#./.#./.#./.#./.#./.#./.#./###',
-  j: '0|..#./..#./..../..../.##./..#./..#./..#./..#./..#./..#./#.#./.##.',
-  k: '0|#..../#..../#..../#..../#...#/#..#./#.#../##.../#.#../#..#./#...#/#...#/#...#',
-  l: '0|##./.#./.#./.#./.#./.#./.#./.#./.#./.#./.#./.#./###',
-  m: '4|##.##../#.#..#./#.#..#./#.#..#./#.#..#./#.#..#./#.#..#./#.#..#./#.#..#.',
-  n: '4|#.##./##..#/#...#/#...#/#...#/#...#/#...#/#...#/#...#',
-  'ñ': '2|.###./...../#.##./##..#/#...#/#...#/#...#/#...#/#...#/#...#/#...#',
-  o: '4|.###./#...#/#...#/#...#/#...#/#...#/#...#/#...#/.###.',
-  p: '4|####./#...#/#...#/#...#/#...#/#...#/####./#..../#....',
-  q: '4|.####/#...#/#...#/#...#/#...#/#...#/.####/....#/....#',
-  r: '4|#.##/##../#.../#.../#.../#.../#.../#.../#...',
-  s: '4|.####/#..../#..../#..../.###./....#/....#/....#/####.',
-  t: '0|.#../.#../.#../.#../####/.#../.#../.#../.#../.#../.#../.#.#/..##',
-  u: '4|#...#/#...#/#...#/#...#/#...#/#...#/#...#/#..##/.##.#',
-  v: '4|#...#/#...#/#...#/#...#/.#.#./.#.#./.#.#./..#../..#..',
-  w: '4|#.....#/#.....#/#..#..#/#..#..#/#.#.#.#/#.#.#.#/#.#.#.#/##...##/#.....#',
-  x: '4|#...#/#...#/.#.#./.#.#./..#../.#.#./.#.#./#...#/#...#',
-  y: '4|#...#/#...#/#...#/#...#/#...#/#..##/.##.#/....#/.###.',
-  z: '4|#####/....#/...#./..#../..#../.#.../#..../#..../#####',
+const FIVE: Record<string, string> = {
+  // The A's roof: two strokes leaning out from a flat top, each ending in the
+  // same diagonal as the top of the leg below it, with a gap between.
+  A: '.jl. JF7L #..# #### #..#',
+  B: '##. #.# ##. #.# ##.|###. #..# ###. #..# ###.',
+  C: '### #.. #.. #.. ###|#### #... #... #... ####',
+  D: '##. #.# #.# #.# ##.|###. #..# #..# #..# ###.',
+  E: '### #.. ### #.. ###|#### #... ###. #... ####',
+  F: '### #.. ### #.. #..|#### #... ###. #... #...',
+  G: '### #.. #.# #.# ###|#### #... #.## #..# ####',
+  H: '#.# #.# ### #.# #.#|#..# #..# #### #..# #..#',
+  I: '# # # # #',
+  J: '..# ..# ..# #.# ###|...# ...# ...# #..# ####',
+  K: '#.# #.f ##. #.l #.#|#..# #.f. ##.. #.l. #..#',
+  L: '#.. #.. #.. #.. ##f|#... #... #... #... ###f',
+  M: '#bd# #lj# #yf# #qp# #..#',
+  N: '#.# #l# ### #y# #.#|#..# #l.# #yl# #.y# #..#',
+  Ñ: '### ... ### #.# #.#|#### .... ##.# #.## #..#',
+  O: '### #.# #.# #.# ###|#### #..# #..# #..# ####',
+  P: '### #.# ### #.. #..|#### #..# #### #... #...',
+  Q: '### #.# #.# ### ..#|#### #..# #..# #### ...#',
+  // «PROCEDENTE», filling its module: the R keeps three columns and leaves
+  // the fourth blank, where the other letters widen.
+  R: '### #.# ##F #7# #.#|###. #.#. ##F. #7#. #.#.',
+  S: '### #.. ### ..# ###|#### #... #### ...# ####',
+  T: '### .#. .#. .#. .#.|##### ..#.. ..#.. ..#.. ..#..',
+  U: '#.# #.# #.# #.# ###|#..# #..# #..# #..# ####',
+  V: '#..# #..# ybdf qljp .yf.',
+  W: '#..# #db# #jl# #fy# #pq#',
+  X: '#.# y.f .#. j.l #.#|#...# .y.f. ..#.. .j.l. #...#',
+  Y: '#.# y.f .#. .#. .#.|#...# .y.f. ..#.. ..#.. ..#..',
+  Z: '### .jf j#. #f. ###|#### ..jf .jf. jf.. ####',
+  0: '### #.# #.# #.# ###',
+  1: 'J# .# .# .# .#',
+  2: 'j#l ..# .jf jf. ###',
+  3: '### ..# .## ..# ###',
+  4: '.## jf# #.# ### ..#',
+  5: '### #.. ##l ..# ##f',
+  6: '### #.. ### #.# ###',
+  7: '### ..# ..# ..# ..#',
+  8: '### #.# ### #.# ###',
+  9: '### #.# ### ..# ###',
+  ':': '. # . # .',
+  '.': '. . . . #',
+  ',': '. . . . #',
+  '-': '.. .. ## .. ..|... ... ### ... ...',
+  '/': '..# .jf .#. jf. #..',
+  "'": '# # . . .',
+  '(': '.# #. #. #. .#',
+  ')': '#. .# .# .# #.',
+  '+': '... .#. ### .#. ...',
 };
 
-/** Rows that start at `top`, padded to the face's full height. */
-function padded(spec: string, height: number): number[] {
-  const [head, body] = spec.split('|');
-  const top = Number(head);
-  const rows = body!.split('/');
-  const width = rows[0]!.length;
-  const blank = '.'.repeat(width);
-  const all = [...Array.from({ length: top }, () => blank), ...rows];
-  while (all.length < height) all.push(blank);
-  return fromRows(all);
+// --- Seven segments tall: the tall modules and the concourse boards -----------
+
+const SEVEN: Record<string, string> = {
+  // The A's roof, as in the close-ups: the strokes and the tops of the legs
+  // cut by parallel diagonals over two segments.
+  A: '.jl. dfyb jpql #..# #### #..# #..#',
+  B: '### #.# #.# ### #.# #.# ###|###s #..# #..# #### #..# #..# ###u',
+  C: '### #.. #.. #.. #.. #.. ###|#### #... #... #... #... #... ####',
+  D: '##. #.# #.# #.# #.# #.# ##.|###. #..# #..# #..# #..# #..# ###.',
+  E: '### #.. #.. ##f #.. #.. ###|#### #... #... ###. #... #... ####',
+  F: '### #.. #.. ### #.. #.. #..|#### #... #... ###. #... #... #...',
+  G: '### #.# #.. #j# ### #.# ###|#### #..# #... #.j# #.## #..# ####',
+  H: '#.# #.# #.# ### #.# #.# #.#|#..# #..# #..# #### #..# #..# #..#',
+  I: '# # # # # # #',
+  J: '..# ..# ..# ..# ..# #.# ###|...# ...# ...# ...# ...# #..# ####',
+  K: '#.# #.# #.f ##. #.l #.# #.#|#..# #..# #.f. ##.. #.l. #..# #..#',
+  L: '#.. #.. #.. #.. #.. #.. ##f|#... #... #... #... #... #... ###f',
+  M: '#bd# #lj# #### #yf# #qp# #..# #..#',
+  N: '#.# #b# #l# ### #y# #q# #.#|#..# #l.# ##.# #yl# #.## #.y# #..#',
+  Ñ: '### ... #.# ### ### #.# #.#|#### .... #..# ##.# #.## #..# #..#',
+  O: 'r#s #.# #.# #.# #.# #.# t#u|r##s #..# #..# #..# #..# #..# t##u',
+  P: '### #.# #.# ### #.. #.. #..|#### #..# #..# #### #... #... #...',
+  Q: '### #.# #.# #.# #.# ### ..#|#### #..# #..# #..# #..# #### ...#',
+  R: '### #.# #.# ##F #7# #.# #.#|#### #..# #..# ###F #..# #..# #..#',
+  S: '### #.. #.. ### ..# ..# ###|#### #... #... #### ...# ...# ####',
+  T: '### .#. .#. .#. .#. .#. .#.|##### ..#.. ..#.. ..#.. ..#.. ..#.. ..#..',
+  U: '#.# #.# #.# #.# #.# #.# ###|#..# #..# #..# #..# #..# #..# ####',
+  V: '#..# #..# #..# #..# ybdf qljp .yf.',
+  W: '#..# #..# #db# #jl# #### #fy# #pq#',
+  X: '#.# #.# y.f .#. j.l #.# #.#|#...# #...# .y.f. ..#.. .j.l. #...# #...#',
+  Y: '#.# #.# y.f .#. .#. .#. .#.|#...# #...# .y.f. ..#.. ..#.. ..#.. ..#..',
+  Z: '### .d# .jf d#p jf. #p. ###|#### ...# ..jf .jf. jf.. #... ####',
+  a: '... ... r#s #.# #.# #.# tfu',
+  á: '.j. .f. r#s #.# #.# #.# tfu',
+  b: '#.. #.. ##s #.# #.# #.# ##u|#... #... ###s #..# #..# #..# ###u',
+  c: '... ... r## #.. #.. #.. t##',
+  d: '..# ..# r## #.# #.# #.# t##',
+  e: '... ... r#s #.# ### #.. t##',
+  é: '.j. .f. r#s #.# ### #.. t##',
+  f: '.## #.. ### #.. #.. #.. #..',
+  g: '... ... ### #.# ### ..# ###',
+  h: '#.. #.. ### #.# #.# #.# #.#',
+  i: '# . # # # # #',
+  j: '.# .. .# .# .# .# ##',
+  k: '#.. #.. #.# #.f ##. #.l #.#',
+  l: '#. #. #. #. #. #. ##',
+  m: '..... ..... ####. #.#.# #.#.# #.#.# #.#.#',
+  n: '... ... r#s #.# #.# #.# #.#',
+  ñ: '### ... ##. #.# #.# #.# #.#',
+  o: '... ... r#s #.# #.# #.# t#u',
+  ó: '.j. .f. r#s #.# #.# #.# t#u',
+  p: '... ... ### #.# ### #.. #..',
+  q: '... ... ### #.# ### ..# ..#',
+  r: '.. .. r# #. #. #. #.',
+  s: '... ... ### #.. ### ..# ###',
+  t: '.#. .#. ### .#. .#. .#. .##',
+  u: '... ... #.# #.# #.# #.# t#u',
+  ú: '.j. .f. #.# #.# #.# #.# t#u',
+  ü: '#.# ... #.# #.# #.# #.# ###',
+  v: '.... .... #..# ybdf qljp .##. .yf.',
+  w: '..... ..... #...# #...# #.#.# #.#.# .#.#.',
+  x: '... ... #.# y.f .#. j.l #.#',
+  y: '... ... #.# #.# ### ..# ###',
+  z: '... ... ### ..f .jf j.. ###',
+  0: 'r#s #.# #.# #.# #.# #.# t#u',
+  1: '.j# .p# ..# ..# ..# ..# ..#',
+  2: '### #.# ..# .jf jf. #.. ###',
+  3: '### ..# ..# .## ..# ..# ###',
+  4: '.## jf# #.# #.# ### ..# ..#',
+  5: '### #.. #.. ##l ..# ..# ##f',
+  6: '### #.. #.. ### #.# #.# ###',
+  7: '### ..# ..# ..# ..# ..# ..#',
+  8: '### #.# #.# ### #.# #.# ###',
+  9: '### #.# #.# ### ..# ..# ###',
+  ':': '. # # . # # .',
+  '.': '. . . . . . #',
+  ',': '. . . . . . #',
+  '-': '.. .. .. ## .. .. ..|... ... ... ### ... ... ...',
+  '/': '..# ..# .jf .#. jf. #.. #..',
+  "'": '# # . . . . .',
+  '(': '.# #. #. #. #. #. .#',
+  ')': '#. .# .# .# .# .# #.',
+  '+': '... ... .#. ### .#. ... ...',
+};
+
+/** Where the small display's modules write differently from the short ones. */
+const SMALL: Record<string, string> = {
+  ...FIVE,
+  // Read cell by cell in the stacked stills of Ciudad Real: square blocks
+  // and full bars, no rounding; the 1's flag a small leaning piece.
+  B: '### #.# ### #.# ###|#### #..# #### #..# ####',
+  D: '### #.# #.# #.# ###|#### #..# #..# #..# ####',
+  P: '### #.# ### #.. #..|#### #..# #### #... #...',
+  J: '..# ..# ..# ..# ###|...# ...# ...# ...# ####',
+  L: '#.. #.. #.. #.. ###|#... #... #... #... ####',
+  O: '### #.# #.# #.# ###|#### #..# #..# #..# ####',
+  0: '### #.# #.# #.# ###',
+  R: '### #.# ##F #7# #.#|#### #..# ###F #..# #..#',
+  1: 'j# p# .# .# .#',
+};
+
+/** Where the tall modules of the platform display write differently from the concourse boards. */
+const TALL: Record<string, string> = {
+  ...SEVEN,
+  // Read in the close pan of «AVE, a todo tren»: square O, plain foot to the
+  // L, and the G's spur a single cut block.
+  O: '### #.# #.# #.# #.# #.# ###|#### #..# #..# #..# #..# #..# ####',
+  0: '### #.# #.# #.# #.# #.# ###',
+  L: '#.. #.. #.. #.. #.. #.. ###|#... #... #... #... #... #... ####',
+  G: '### #.# #.. #j# #.# #.# ###|#### #..# #... #.j# #..# #..# ####',
+  // The legs of the A start a row lower than on the concourse boards.
+  A: '.jl. .fy. JpqL #..# #### #..# #..#',
+};
+
+interface Forms {
+  ordinary: number[];
+  wide?: number[];
+  /** The rows as written above, with the slant of every segment. */
+  shapes: { ordinary: string[]; wide?: string[] };
 }
 
-const LARGE_GLYPHS = new Map<string, number[]>();
-for (const [char, spec] of Object.entries(LARGE)) LARGE_GLYPHS.set(char, padded(spec, LARGE_ROWS));
+/** `#` a whole segment, `J`, `L`, `7` and `F` half of one: all of them lit. */
+const lit = (rows: string[]): number[] => fromRows(rows.map((row) => row.replace(/[JL7Fdjfpyqblrstu]/g, '#')));
 
-/** Capitals and lower case, without accents; the Ñ is kept. */
-const foldAccents = (text: string): string =>
-  text
-    .normalize('NFD')
-    .replace(/[̀-̂̄-ͯ]/g, '')
-    .normalize('NFC');
+function build(table: Record<string, string>, rows: number): Map<string, Forms> {
+  const out = new Map<string, Forms>();
+  for (const [char, spec] of Object.entries(table)) {
+    const [ordinary, wide] = spec.split('|').map((form) => form.split(' '));
+    for (const form of [ordinary!, ...(wide ? [wide] : [])]) {
+      if (form.length !== rows || form.some((row) => row.length !== form[0]!.length)) throw new Error(`AEG glyph ${char}: bad shape`);
+    }
+    out.set(char, { ordinary: lit(ordinary!), ...(wide ? { wide: lit(wide) } : {}), shapes: { ordinary: ordinary!, ...(wide ? { wide } : {}) } });
+  }
+  return out;
+}
 
-export const aegLcdLarge: ProportionalFont = {
-  id: 'aeg-lcd-large',
-  rows: LARGE_ROWS,
-  spacing: 2,
-  space: 4,
-  glyph: (char) => LARGE_GLYPHS.get(char),
-  fold: (text) => Array.from(foldAccents(text)).map((char) => (LARGE_GLYPHS.has(char) || char === ' ' ? char : ' ')).join(''),
-};
+const FIVE_FORMS = build(FIVE, 5);
+const SMALL_FORMS = build(SMALL, 5);
+const SEVEN_FORMS = build(SEVEN, 7);
+const TALL_FORMS = build(TALL, 7);
 
-// --- The small fixed-pitch face of the lines below ----------------------------------
+/** A character without its accents, keeping the eñe. */
+const bare = (char: string): string => (char === 'ñ' || char === 'Ñ' ? char : char.normalize('NFD').replace(/[̀-ͯ]/g, ''));
 
-/** Seven rows; five columns for most characters and fewer for the narrow ones. */
-const SMALL_ROWS = 7;
-/** The width of the widest small glyphs. */
-export const SMALL_COLS = 5;
+/** Each character as the face has it: itself, or without its accent, or a blank. */
+function folder(forms: Map<string, Forms>, upper: boolean): (text: string) => string {
+  return (text) =>
+    Array.from(upper ? text.toUpperCase() : text)
+      .map((char) => {
+        if (char === ' ' || forms.has(char)) return char;
+        const plain = bare(char);
+        return forms.has(plain) ? plain : ' ';
+      })
+      .join('');
+}
 
-const SMALL: Record<string, string> = {
-  A: '.###./#...#/#...#/#####/#...#/#...#/#...#',
-  B: '####./#...#/#...#/####./#...#/#...#/####.',
-  C: '.###./#...#/#..../#..../#..../#...#/.###.',
-  D: '####./#...#/#...#/#...#/#...#/#...#/####.',
-  E: '#####/#..../#..../####./#..../#..../#####',
-  F: '#####/#..../#..../####./#..../#..../#....',
-  G: '.###./#...#/#..../#.###/#...#/#...#/.###.',
-  H: '#...#/#...#/#...#/#####/#...#/#...#/#...#',
-  I: '###/.#./.#./.#./.#./.#./###',
-  J: '..###/...#./...#./...#./...#./#..#./.##..',
-  K: '#...#/#..#./#.#../##.../#.#../#..#./#...#',
-  L: '#..../#..../#..../#..../#..../#..../#####',
-  M: '#...#/##.##/#.#.#/#...#/#...#/#...#/#...#',
-  N: '#...#/##..#/#.#.#/#..##/#...#/#...#/#...#',
-  'Ñ': '##.##/...../#...#/##..#/#.#.#/#..##/#...#',
-  O: '.###./#...#/#...#/#...#/#...#/#...#/.###.',
-  P: '####./#...#/#...#/####./#..../#..../#....',
-  Q: '.###./#...#/#...#/#...#/#.#.#/#..#./.##.#',
-  R: '####./#...#/#...#/####./#.#../#..#./#...#',
-  S: '.####/#..../#..../.###./....#/....#/####.',
-  T: '#####/..#../..#../..#../..#../..#../..#..',
-  U: '#...#/#...#/#...#/#...#/#...#/#...#/.###.',
-  V: '#...#/#...#/#...#/#...#/#...#/.#.#./..#..',
-  W: '#...#/#...#/#...#/#...#/#.#.#/##.##/#...#',
-  X: '#...#/#...#/.#.#./..#../.#.#./#...#/#...#',
-  Y: '#...#/#...#/.#.#./..#../..#../..#../..#..',
-  Z: '#####/....#/...#./..#../.#.../#..../#####',
-  '0': '.###./#...#/#..##/#.#.#/##..#/#...#/.###.',
-  '1': '.#./##./.#./.#./.#./.#./###',
-  '2': '.###./#...#/....#/...#./..#../.#.../#####',
-  '3': '#####/...#./..#../...#./....#/#...#/.###.',
-  '4': '...#./..##./.#.#./#..#./#####/...#./...#.',
-  '5': '#####/#..../####./....#/....#/#...#/.###.',
-  '6': '..##./.#.../#..../####./#...#/#...#/.###.',
-  '7': '#####/....#/...#./..#../.#.../.#.../.#...',
-  '8': '.###./#...#/#...#/.###./#...#/#...#/.###.',
-  '9': '.###./#...#/#...#/.####/....#/...#./.##..',
-  ':': './#/#/./#/#/.',
-  '.': './././././#/#',
-  ',': './././././#/#',
-  '-': '.../.../.../###/.../.../...',
-  '/': '....#/....#/...#./..#../.#.../#..../#....',
-  "'": '#/#/./././././',
-  '(': '.#/#./#./#./#./#./.#',
-  ')': '#./.#/.#/.#/.#/.#/#.',
-};
-
-const SMALL_GLYPHS = new Map<string, number[]>();
-for (const [char, rows] of Object.entries(SMALL)) SMALL_GLYPHS.set(char, fromRows(rows.split('/')));
-
-/** The lines below the first are written in capitals in every photograph. */
-export const aegLcdSmall: ProportionalFont = {
-  id: 'aeg-lcd-small',
-  rows: SMALL_ROWS,
+/** The short modules of the platform display: capitals only. */
+export const aegLcd5: SegmentFont = {
+  id: 'aeg-lcd-5',
+  rows: 5,
   spacing: 1,
-  space: SMALL_COLS,
-  glyph: (char) => SMALL_GLYPHS.get(char),
-  fold: (text) =>
-    Array.from(foldAccents(text).toUpperCase())
-      .map((char) => (SMALL_GLYPHS.has(char) || char === ' ' ? char : ' '))
-      .join(''),
+  space: 1,
+  glyph: (char) => FIVE_FORMS.get(char)?.ordinary,
+  wide: (char) => FIVE_FORMS.get(char)?.wide,
+  shape: (char, wide) => (wide ? FIVE_FORMS.get(char)?.shapes.wide : undefined) ?? FIVE_FORMS.get(char)?.shapes.ordinary,
+  fold: folder(FIVE_FORMS, true),
+};
+
+/** The modules of the small platform display: capitals only. */
+export const aegLcd5Small: SegmentFont = {
+  id: 'aeg-lcd-5-small',
+  rows: 5,
+  spacing: 1,
+  space: 1,
+  glyph: (char) => SMALL_FORMS.get(char)?.ordinary,
+  wide: (char) => SMALL_FORMS.get(char)?.wide,
+  shape: (char, wide) => (wide ? SMALL_FORMS.get(char)?.shapes.wide : undefined) ?? SMALL_FORMS.get(char)?.shapes.ordinary,
+  fold: folder(SMALL_FORMS, true),
+};
+
+/** The concourse boards: capitals and lower case. */
+export const aegLcd7: SegmentFont = {
+  id: 'aeg-lcd-7',
+  rows: 7,
+  spacing: 1,
+  space: 3,
+  glyph: (char) => SEVEN_FORMS.get(char)?.ordinary,
+  wide: (char) => SEVEN_FORMS.get(char)?.wide,
+  shape: (char, wide) => (wide ? SEVEN_FORMS.get(char)?.shapes.wide : undefined) ?? SEVEN_FORMS.get(char)?.shapes.ordinary,
+  fold: folder(SEVEN_FORMS, false),
+};
+
+/** The tall modules of the platform display: capitals and lower case. */
+export const aegLcd7Tall: SegmentFont = {
+  id: 'aeg-lcd-7-tall',
+  rows: 7,
+  spacing: 1,
+  space: 3,
+  glyph: (char) => TALL_FORMS.get(char)?.ordinary,
+  wide: (char) => TALL_FORMS.get(char)?.wide,
+  shape: (char, wide) => (wide ? TALL_FORMS.get(char)?.shapes.wide : undefined) ?? TALL_FORMS.get(char)?.shapes.ordinary,
+  fold: folder(TALL_FORMS, false),
 };
 
 /** Rows of a glyph as they are written above, for tests. */
-export function aegRows(char: string, face: 'large' | 'small'): string[] | undefined {
-  if (face === 'small') return SMALL[char]?.split('/');
-  const spec = LARGE[char];
+export function aegRows(char: string, face: 5 | 7, wide = false): string[] | undefined {
+  const spec = (face === 5 ? FIVE : SEVEN)[char];
   if (spec === undefined) return undefined;
-  const [head, body] = spec.split('|');
-  const rows = body!.split('/');
-  const blank = '.'.repeat(rows[0]!.length);
-  const all = [...Array.from({ length: Number(head) }, () => blank), ...rows];
-  while (all.length < LARGE_ROWS) all.push(blank);
-  return all;
+  const [ordinary, other] = spec.split('|');
+  const form = wide ? other : ordinary;
+  return form?.split(' ');
 }

@@ -19,6 +19,8 @@ operators:
   - ref: renfe
     role: operator
     from: 1992
+families:
+  - aeg-ave
 countries:
   - es
 years:
@@ -34,6 +36,9 @@ locations:
   - site: es/cordoba
     status: retired
     note: Cuando la estación se rotulaba «Córdoba Central». Colgados bajo la marquesina del andén.
+  - site: es/ciudad-real
+    status: retired
+    note: Bajo la marquesina del andén, con el reloj a la izquierda. Filmado por RTVE en 1999.
   - placeName: Terminal del AVE de la Expo 92, La Cartuja (Sevilla)
     status: retired
     note: Fotografiados el día del viaje inaugural.
@@ -53,6 +58,61 @@ photos:
     author: elDiario.es
     sourceUrl: https://static.eldiario.es/clip/4f80836a-7066-492e-98ef-364cd530f9f9_twitter-aspect-ratio_default_0.jpg
     source: eldiario.es
+    license: rights-reserved-credited
+  - id: atocha-ffe
+    src: ./atocha-ffe.jpg
+    alt: >-
+      Un andén de alta velocidad bajo una cubierta de vigas y cristal. Arriba,
+      a la izquierda, una pantalla alargada encendida y un reloj, con marco
+      azul; abajo, viajeros con maletas junto a un coche del AVE.
+    caption: >-
+      Madrid-Puerta de Atocha, en una diapositiva de la Fototeca de la
+      Fundación de los Ferrocarriles Españoles. La pantalla anuncia un AVE a
+      Sevilla con parada en Córdoba.
+    place: Madrid Puerta de Atocha
+    author: Fundación de los Ferrocarriles Españoles
+    sourceUrl: https://archivo.docutren.com/uploads/r/fototeca-2/8/d/9/8d91385dec77db1ffdf07191d95792229df75535e2a01844e3e2c3fb071e7030/FD_04971_141.jpg
+    source: Docutren, Fototeca, FD_04971
+    license: rights-reserved-credited
+  - id: primer-plano-ffe
+    src: ./primer-plano-ffe.jpg
+    alt: >-
+      De cerca y desde abajo, el reloj y el comienzo de la pantalla, los dos
+      con marco azul. En la pantalla se distinguen las columnas de segmentos
+      de las letras.
+    caption: >-
+      El reloj y el primer módulo de cada fila, de cerca, en una película de
+      la Fundación de los Ferrocarriles Españoles. Fotograma compuesto de
+      diecisiete seguidos.
+    author: Fundación de los Ferrocarriles Españoles
+    sourceUrl: https://www.youtube.com/watch?v=lHQAvCp9ai0
+    source: YouTube, «AVE, a todo tren»
+    license: rights-reserved-credited
+  - id: llegada-ffe
+    src: ./llegada-ffe.jpg
+    alt: >-
+      Un andén lleno de viajeros que salen de un tren AVE. En primer término,
+      colgados, una pantalla encendida y un reloj.
+    caption: >-
+      Viajeros que llegan, en la misma película; la pantalla anuncia un tren
+      procedente de Sevilla. Fotograma compuesto de cuarenta y uno seguidos.
+    author: Fundación de los Ferrocarriles Españoles
+    sourceUrl: https://www.youtube.com/watch?v=lHQAvCp9ai0
+    source: YouTube, «AVE, a todo tren»
+    license: rights-reserved-credited
+  - id: ciudad-real-rtve
+    src: ./ciudad-real-rtve.jpg
+    alt: >-
+      Un andén bajo una marquesina con la pared de la estación rotulada
+      «Ciudad Real». Colgados de la marquesina, un reloj y una pantalla
+      encendida, los dos con marco oscuro.
+    caption: >-
+      Ciudad Real, en «Viajeros al tren», de RTVE, emitido en 1999. Fotograma
+      compuesto de veinte seguidos.
+    place: Ciudad Real
+    author: RTVE
+    sourceUrl: https://www.rtve.es/play/videos/viajeros-al-tren/futuro-viaje-tren-lorenzo-mila-03-08-1999/
+    source: RTVE Play, «Viajeros al tren», «El futuro viaje en tren»
     license: rights-reserved-credited
   - id: atocha-primer-viaje
     src: ./atocha-primer-viaje.jpg
@@ -75,7 +135,7 @@ photos:
       el andén.
     caption: >-
       Madrid-Puerta de Atocha, con un Talgo 200 en el andén. Aquí el reloj va a
-      la derecha de la pantalla.
+      la derecha de la pantalla, y la fila de arriba escribe en minúsculas.
     place: Madrid Puerta de Atocha
     author: Archivo Renfe
     sourceUrl: https://www.facebook.com/groups/574304876033372/posts/4091545654309259/
@@ -119,21 +179,26 @@ photos:
     license: rights-reserved-credited
 cover: cartuja-viaje-inaugural
 references:
-  - title: 'Fototeca, FD_04971'
-    author: Fundación de los Ferrocarriles Españoles
-    publication: Docutren
-    url: https://archivo.docutren.com/uploads/r/fototeca-2/8/d/9/8d91385dec77db1ffdf07191d95792229df75535e2a01844e3e2c3fb071e7030/FD_04971_141.jpg
-    note: Indicadores de andén del AVE de sus primeros años. No se ha comprobado si son estos.
   - title: 'Fototeca, FD_06045'
     author: Fundación de los Ferrocarriles Españoles
     publication: Docutren
     url: https://archivo.docutren.com/uploads/r/fototeca-2/b/f/2/bf29b027a1fc6ed459f7d0e4c8a37d107a1f909033b44aefda10f059dada29fb/FD_06045_141.jpg
-    note: Otra fotografía de lo mismo. Tampoco se ha comprobado.
+    note: Indicadores de andén del AVE de sus primeros años. No se ha comprobado si son estos.
+  - title: AVE, a todo tren
+    author: Fundación de los Ferrocarriles Españoles
+    publication: YouTube
+    url: https://www.youtube.com/watch?v=lHQAvCp9ai0
+    note: Hacia el minuto 2:20, dos tomas de estos indicadores; una, de cerca.
+  - title: Viajeros al tren. El futuro viaje en tren
+    author: RTVE
+    date: '1999-08-03'
+    url: https://www.rtve.es/play/videos/viajeros-al-tren/futuro-viaje-tren-lorenzo-mila-03-08-1999/
+    note: Hacia el minuto 2:08, uno de estos indicadores en Ciudad Real.
 replica:
   id: aeg-anden-ave
   poster:
     hora: '11:00'
-    texto: DESTINO Sevilla SJ
+    texto: DESTINO SEVILLA SJ
     tren: AVE
     paradas: CORDOBA
 stage: stub
@@ -143,33 +208,36 @@ Cuando el AVE se estrenó, en 1992, sobre los andenes de la nueva línea de
 Madrid a Sevilla colgaban unos conjuntos de marco azul hechos de dos piezas
 unidas: una pantalla alargada de cristal líquido y, a su lado, un reloj de
 agujas en una caja propia, más pequeña y casi cuadrada. Se han fotografiado en
-Madrid-Puerta de Atocha, en Sevilla-Santa Justa, en Córdoba y en la terminal
-que el AVE tuvo en el recinto de la Expo 92, en La Cartuja.
+Madrid-Puerta de Atocha, en Sevilla-Santa Justa, en Córdoba, en Ciudad Real y
+en la terminal que el AVE tuvo en el recinto de la Expo 92, en La Cartuja. En
+1999 seguían en Ciudad Real.
 
 Lo único que se sabe de quién los hizo lo dice el propio marco: en la pantalla,
-abajo a la derecha, va impresa la marca [AEG](../../fabricantes/aeg/). No se
-conoce ningún reportaje ni nota de prensa de la época que los describa.
+abajo a la derecha, va impresa la marca [AEG](../../fabricantes/aeg/). Es de la
+misma familia que un [indicador de andén más pequeño](../aeg-anden-pequeno/) y
+que los [tableros de los vestíbulos](../aeg-vestibulo/), con los que comparte
+la manera de escribir.
 
 ## La pantalla
 
-El cristal es una retícula de cinco celdas de ancho por tres de alto, con un
-surco entre unas y otras que se ve escriban o no. Dentro de cada celda se
-escribe en una banda más baja que ella, con un margen arriba y abajo de un
-tono algo distinto. La fila de celdas de arriba es más alta que las otras dos,
-y escribe en letras bastante mayores.
+El cristal lleva tres filas de cinco módulos, del mismo ancho, separados por
+una raya clara. Los de la fila de arriba son más altos y escriben letras
+bastante mayores. Cada módulo tiene una banda que escribe y, encima y debajo,
+un margen de un tono algo distinto.
 
-Las letras son de matriz de puntos, oscuras sobre el fondo claro del cristal,
-gruesas, y de anchos distintos unas de otras: la I es más estrecha que la M.
-Ninguna se dibuja a caballo de un surco. Las hay mayúsculas y minúsculas: el
-renglón de arriba se escribe de las dos maneras según la fotografía, y los de
-abajo siempre en mayúsculas.
+Los módulos de las dos filas de abajo tienen 35 columnas, y escriben
+mayúsculas de cinco segmentos de alto. Los de arriba, del mismo ancho, tienen
+25 columnas, más separadas, y sus letras tienen siete segmentos de alto: la
+fila de arriba escribe en mayúsculas o en minúsculas según la fotografía.
+Cómo son las columnas de segmentos, y cómo reparte el controlador el texto
+entre los módulos, se cuenta en la [familia](../../familias/aeg-ave/).
 
 El renglón de arriba anuncia la hora y el destino del tren que va a salir del
-andén; debajo va el tipo de tren. Cada dato empieza en una celda: la hora ocupa
-la primera y el destino arranca en la segunda; el tipo de tren ocupa la primera
-de su renglón y lo que le sigue arranca en la que deje libre. En una celda
-caben siete caracteres de los pequeños («CORDOBA» llena una) y seis de los
-grandes. El tercer renglón no se ve escrito en ninguna fotografía.
+andén; debajo va el tipo de tren y lo que le sigue. Cada dato empieza en un
+módulo: la hora ocupa el primero y el destino arranca en el segundo; el tipo
+de tren ocupa el primero de su renglón y lo que le sigue arranca en el que
+deje libre. En una película de la Fundación de los Ferrocarriles Españoles la
+pantalla anuncia también trenes que llegan, con la palabra «PROCEDE».
 
 ## El reloj
 
@@ -194,18 +262,15 @@ que podría ser de Ikusi y que todavía no tiene ficha.
 ## Lo que no se sabe
 
 - **Cuándo se retiraron**, y qué los sustituyó.
-- **Si los hubo también** en Ciudad Real y en Puertollano, las otras estaciones
-  de la línea.
+- **Si los hubo también** en Puertollano, la otra estación de la línea.
 - **Qué parte de AEG los fabricó**, y si el reloj es suyo o de otra empresa.
-- **Cuántos puntos tiene cada celda.** La réplica los reconstruye a partir de
-  los caracteres que caben en una en las fotografías; los dibujos de las
-  letras no se pueden leer punto a punto en ninguna.
-- **Cómo repartía el texto entre las celdas.** Se ve que una palabra se parte
-  de una celda a la siguiente, pero no por qué regla. La réplica escribe
-  seguido y pasa a la celda siguiente el carácter que no cabe entero.
-- **Si son estos** los indicadores de las dos fotografías de la Fototeca de
-  Docutren que se citan abajo.
-- **De quién son las fotografías.** Casi todas se han tomado de medios que las
+- **Dónde se filmaron** las dos tomas de la película de la Fundación de los
+  Ferrocarriles Españoles: el tren que la pantalla anuncia procede de
+  Sevilla, así que no es Santa Justa.
+- **Por qué alguna palabra se parte** en un sitio distinto del que da la
+  regla que se cuenta en la familia: en el primer plano de esa película,
+  «PROCEDE» llena un módulo entero con todas sus letras ensanchadas.
+- **De quién son algunas fotografías.** Varias se han tomado de medios que las
   publican sin decir el autor.
 
 Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).
