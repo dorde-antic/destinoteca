@@ -15,6 +15,7 @@ import { renderForm, type FormContext } from './form';
 import { setupFullscreen } from './fullscreen';
 import { drumEditor } from './drum-editor';
 import { servicesEditor } from './services-editor';
+import { sourceNotes } from './source-notes';
 
 /**
  * An installation on its page or in an embed: one data source for the whole
@@ -235,10 +236,8 @@ export function mountInstallation(root: HTMLElement): void {
       config = next;
       apply();
     }, { lookups: module?.lookups, editors });
-    const credit = el('p', { class: 'credit muted' });
-    // Our own dictionary text, with links: the one place markup is set, and never from data.
-    if (def.credit) credit.innerHTML = t(def.credit);
-    const parts = [status, def.description ? el('p', { class: 'muted', text: t(def.description) }) : null, form.element, def.credit ? credit : null];
+    const notes = sourceNotes(def);
+    const parts = [...notes.first, status, def.description ? el('p', { class: 'muted', text: t(def.description) }) : null, form.element, ...notes.last];
     panel.replaceChildren(...parts.filter((part): part is HTMLElement => part !== null));
   };
 

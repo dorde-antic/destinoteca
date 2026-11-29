@@ -77,10 +77,14 @@ export interface SourceDef {
   provides: readonly DataKind[];
   attribution?: Attribution;
   /**
-   * i18n key of a line crediting where the data comes from, shown under the
-   * source's settings. It is the site's own text, with links in it.
+   * i18n key of a thanks to whoever makes the data available, the first thing
+   * the source's panel says. The site's own text, with links in it.
    */
+  thanks?: string;
+  /** i18n key of a line crediting where the data comes from, under the source's settings. */
   credit?: string;
+  /** i18n keys of what a visitor and the data's owner should know, closing the panel. */
+  disclaimers?: string[];
   config: ParamSchema;
   load(): Promise<SourceModule>;
 }

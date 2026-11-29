@@ -11,6 +11,7 @@ export const adifDef: SourceDef = {
   label: 'adif.label',
   description: 'adif.description',
   credit: 'adif.credit',
+  disclaimers: ['adif.disclaimer', 'adif.notice'],
   kind: 'live',
   provides: ['services'],
   attribution: {

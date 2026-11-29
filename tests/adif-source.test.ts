@@ -25,6 +25,7 @@ import type { SourceStatus } from '../src/lib/sources/types';
 import chamartinBoard from './fixtures/adif/chamartin.json';
 import atochaBoard from './fixtures/adif/puerta-de-atocha.json';
 import jaenBoard from './fixtures/adif/jaen.json';
+import c7Board from './fixtures/adif/chamartin-c7.json';
 
 const chamartin = chamartinBoard as AdifBoard;
 const atocha = atochaBoard as AdifBoard;
@@ -264,6 +265,14 @@ describe('mapBoard', () => {
     expect(service.portions?.map((portion) => portion.origin?.name)).toEqual(['Logroño', 'Pamplona/Iruña']);
     expect([service.number, ...(service.aliases ?? []).map((alias) => alias.number)]).toEqual(['00764', '00600']);
     expect(service.here?.activity).toBe('terminus');
+  });
+
+  it('does not give a train this station as one of its own ends while it has others', () => {
+    const [service] = mapBoard(c7Board as AdifBoard)!.services;
+    expect(service?.origin?.codes?.['adif']).toBe('70103');
+    expect(service?.portions).toBeUndefined();
+    // A train ending here still ends here.
+    expect(mapBoard(chamartin)!.services.find((s) => s.id === '397513')?.destination?.codes?.['adif']).toBe('17000');
   });
 
   it('finds the names of a board that drops the leading zero', () => {
@@ -574,7 +583,7 @@ describe('session', () => {
 
 describe('definition', () => {
   it('describes the source without loading it', async () => {
-    expect(adifDef).toMatchObject({ id: 'adif', kind: 'live', label: 'adif.label', credit: 'adif.credit', provides: ['services'] });
+    expect(adifDef).toMatchObject({ id: 'adif', kind: 'live', label: 'adif.label', credit: 'adif.credit', disclaimers: ['adif.disclaimer', 'adif.notice'], provides: ['services'] });
     const module = await adifDef.load();
     expect(typeof module.create).toBe('function');
     expect(module.lookups?.['station']).toBe(lookups['station']);

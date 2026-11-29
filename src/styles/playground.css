@@ -489,6 +489,23 @@
   font-size: 0.8rem;
 }
 
+.credit.thanks {
+  margin-top: 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.credit.disclaimer {
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--line);
+  background: var(--sunken);
+  color: var(--muted);
+}
+
+.credit.disclaimer strong {
+  color: var(--ink);
+}
+
 @media (max-width: 34rem) {
   .dep {
     grid-template-columns: 3rem 1fr auto;

@@ -14,6 +14,7 @@ import { renderForm, type FormContext } from './form';
 import { setupFullscreen } from './fullscreen';
 import { drumEditor } from './drum-editor';
 import { servicesEditor } from './services-editor';
+import { sourceNotes } from './source-notes';
 
 /**
  * The controls around a replica on a catalog page: where its data comes from,
@@ -211,10 +212,9 @@ export function mountPlayground(root: HTMLElement): void {
       { platforms: config.placement.platforms.join(','), cycle: config.placement.cycle },
       (values) => apply({ ...config, placement: readConfig(def, new URLSearchParams({ source: config.source, via: String(values.platforms ?? ''), cycle: values.cycle === false ? '0' : '1' })).placement }),
     );
-    const credit = el('p', { class: 'credit muted' });
-    // Our own dictionary text, with links: the one place markup is set, and never from data.
-    if (source.credit) credit.innerHTML = t(source.credit);
+    const notes = sourceNotes(source);
     const parts = [
+      ...notes.first,
       status,
       source.description ? el('p', { class: 'muted', text: t(source.description) }) : null,
       sourceForm.element,
@@ -222,7 +222,7 @@ export function mountPlayground(root: HTMLElement): void {
       listsServices ? el('h3', { class: 'list-title', text: t('player.list.label') }) : null,
       listsServices ? list : null,
       listsServices ? el('p', { class: 'muted list-key', text: t('player.list.key') }) : null,
-      source.credit ? credit : null,
+      ...notes.last,
     ];
     panel.replaceChildren(...parts.filter((part): part is HTMLElement => part !== null));
     drawList(replica.session?.state);

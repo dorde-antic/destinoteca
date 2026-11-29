@@ -1,0 +1,579 @@
+{
+ "station_settings": {
+  "code": "17000",
+  "name": "Madrid Chamartín Clara Campoamor",
+  "languages": [
+   "ESP",
+   "ENG"
+  ],
+  "platforms": {
+   "1": {
+    "platform_start": 42,
+    "platform_end": 445,
+    "track_start": 42,
+    "track_end": 445,
+    "sectors": []
+   },
+   "2": {
+    "platform_start": 42,
+    "platform_end": 440,
+    "track_start": 42,
+    "track_end": 440,
+    "sectors": []
+   },
+   "3": {
+    "platform_start": 42,
+    "platform_end": 440,
+    "track_start": 42,
+    "track_end": 440,
+    "sectors": []
+   },
+   "4": {
+    "platform_start": 42,
+    "platform_end": 440,
+    "track_start": 42,
+    "track_end": 440,
+    "sectors": []
+   },
+   "5": {
+    "platform_start": 42,
+    "platform_end": 440,
+    "track_start": 42,
+    "track_end": 440,
+    "sectors": []
+   },
+   "6": {
+    "platform_start": 42,
+    "platform_end": 440,
+    "track_start": 42,
+    "track_end": 440,
+    "sectors": []
+   },
+   "7": {
+    "platform_start": 42,
+    "platform_end": 440,
+    "track_start": 42,
+    "track_end": 440,
+    "sectors": []
+   },
+   "8": {
+    "platform_start": 32,
+    "platform_end": 479,
+    "track_start": 32,
+    "track_end": 479,
+    "sectors": []
+   },
+   "9": {
+    "platform_start": 32,
+    "platform_end": 479,
+    "track_start": 32,
+    "track_end": 255,
+    "sectors": []
+   },
+   "9B": {
+    "platform_start": 32,
+    "platform_end": 479,
+    "track_start": 260,
+    "track_end": 479,
+    "sectors": []
+   },
+   "10": {
+    "platform_start": 32,
+    "platform_end": 479,
+    "track_start": 32,
+    "track_end": 255,
+    "sectors": []
+   },
+   "10B": {
+    "platform_start": 32,
+    "platform_end": 479,
+    "track_start": 260,
+    "track_end": 479,
+    "sectors": []
+   },
+   "11": {
+    "platform_start": 32,
+    "platform_end": 479,
+    "track_start": 32,
+    "track_end": 479,
+    "sectors": []
+   },
+   "12": {
+    "platform_start": 32,
+    "platform_end": 479,
+    "track_start": 32,
+    "track_end": 479,
+    "sectors": []
+   },
+   "13": {
+    "platform_start": 32,
+    "platform_end": 479,
+    "track_start": 32,
+    "track_end": 479,
+    "sectors": []
+   },
+   "14": {
+    "platform_start": 0,
+    "platform_end": 509,
+    "track_start": 0,
+    "track_end": 509,
+    "sectors": []
+   },
+   "15": {
+    "platform_start": 0,
+    "platform_end": 509,
+    "track_start": 0,
+    "track_end": 509,
+    "sectors": []
+   },
+   "16": {
+    "platform_start": 40,
+    "platform_end": 689,
+    "track_start": 40,
+    "track_end": 689,
+    "sectors": []
+   },
+   "20": {
+    "platform_start": 40,
+    "platform_end": 510,
+    "track_start": 40,
+    "track_end": 510,
+    "sectors": []
+   },
+   "17": {
+    "platform_start": 40,
+    "platform_end": 689,
+    "track_start": 40,
+    "track_end": 689,
+    "sectors": []
+   },
+   "18": {
+    "platform_start": 40,
+    "platform_end": 689,
+    "track_start": 40,
+    "track_end": 689,
+    "sectors": []
+   },
+   "21": {
+    "platform_start": 40,
+    "platform_end": 510,
+    "track_start": 40,
+    "track_end": 510,
+    "sectors": []
+   },
+   "19": {
+    "platform_start": 40,
+    "platform_end": 689,
+    "track_start": 40,
+    "track_end": 689,
+    "sectors": []
+   },
+   "22": {
+    "platform_start": 97,
+    "platform_end": 510,
+    "track_start": 97,
+    "track_end": 510,
+    "sectors": []
+   },
+   "23": {
+    "platform_start": 97,
+    "platform_end": 510,
+    "track_start": 97,
+    "track_end": 510,
+    "sectors": []
+   },
+   "24": {
+    "platform_start": 97,
+    "platform_end": 510,
+    "track_start": 97,
+    "track_end": 510,
+    "sectors": []
+   },
+   "25": {
+    "platform_start": 97,
+    "platform_end": 510,
+    "track_start": 97,
+    "track_end": 510,
+    "sectors": []
+   }
+  },
+  "data_time": "2026-11-29T13:57:23.5319814Z",
+  "estimated_time_traffics": [
+   "C"
+  ],
+  "countdown_traffics": [
+   "C"
+  ],
+  "sectorization_mode": "none"
+ },
+ "trains": [
+  {
+   "id": "401905",
+   "technical_number_planif": "75843",
+   "technical_number_planif_in": "75843",
+   "technical_number_planif_out": "75843",
+   "technical_number_in": "75843",
+   "technical_number_out": "75843",
+   "status": "scheduled",
+   "commercial_id": [
+    {
+     "numbers": [
+      "75843."
+     ],
+     "product": "C07CERMAD",
+     "show_pic": true,
+     "restricted": "none"
+    }
+   ],
+   "traffic_type": "C",
+   "company": "Renfe",
+   "class_stop": "origin",
+   "arrival_time": "2026-11-29T15:00:00+01:00",
+   "departure_time": "2026-11-29T15:00:00+01:00",
+   "platform": "9B",
+   "platform_in": "9B",
+   "next_on_platform": true,
+   "next_on_platform_in": true,
+   "arrivals_access": [
+    "B",
+    "C"
+   ],
+   "departures_access": [
+    "B",
+    "C"
+   ],
+   "delay_in": 0,
+   "delay_out": 0,
+   "countdown": 2,
+   "immediate_in": true,
+   "immediate_out": false,
+   "announces": [
+    "E"
+   ],
+   "announced": true,
+   "observation": "",
+   "origins": [
+    {
+     "code": "70103",
+     "line": "C07CERMAD"
+    },
+    {
+     "code": "17000",
+     "line": "C07CERMAD"
+    }
+   ],
+   "destinations": [
+    {
+     "code": "10000",
+     "line": "C07CERMAD"
+    }
+   ],
+   "platform_preview": "",
+   "platform_preview_in": "",
+   "journey_stops_origin": [
+    {
+     "code": "70103"
+    },
+    {
+     "code": "70111"
+    },
+    {
+     "code": "70112"
+    },
+    {
+     "code": "70102"
+    },
+    {
+     "code": "70101"
+    },
+    {
+     "code": "70108"
+    },
+    {
+     "code": "70100"
+    },
+    {
+     "code": "70109"
+    },
+    {
+     "code": "70005"
+    },
+    {
+     "code": "70003"
+    },
+    {
+     "code": "70002"
+    },
+    {
+     "code": "18000"
+    },
+    {
+     "code": "18001"
+    },
+    {
+     "code": "18002"
+    }
+   ],
+   "journey_stops_destination": [
+    {
+     "arrival_time": "2026-11-29T15:03:30+01:00",
+     "delay_in": 2,
+     "code": "97201"
+    },
+    {
+     "arrival_time": "2026-11-29T15:06:30+01:00",
+     "delay_in": 1,
+     "code": "97200"
+    },
+    {
+     "arrival_time": "2026-11-29T15:10:30+01:00",
+     "code": "97100"
+    },
+    {
+     "arrival_time": "2026-11-29T15:22:30+01:00",
+     "code": "10005"
+    },
+    {
+     "arrival_time": "2026-11-29T15:25:30+01:00",
+     "code": "10007"
+    },
+    {
+     "arrival_time": "2026-11-29T15:29:30+01:00",
+     "code": "10010"
+    },
+    {
+     "arrival_time": "2026-11-29T15:33:00+01:00",
+     "code": "10002"
+    },
+    {
+     "arrival_time": "2026-11-29T15:36:00+01:00",
+     "code": "10001"
+    },
+    {
+     "arrival_time": "2026-11-29T15:42:00+01:00",
+     "code": "10000"
+    }
+   ],
+   "orientation_out": "right",
+   "check_in": "none",
+   "stopping_point": 0
+  }
+ ],
+ "stations": {
+  "17000": {
+   "name": [
+    "Madrid Chamartín Clara Campoamor",
+    "Madrid ChamartínClara Campoamor",
+    "Madrid Chamartín Cl. Campoamor",
+    "Madrid Chamartín Cl. Campoam.",
+    "Madrid Chamartín Cl. Camp.",
+    "Madrid Chamartín Cl. C.",
+    "Madrid Chamartín Cl.C."
+   ]
+  },
+  "70100": {
+   "name": [
+    "Vicálvaro",
+    "Vicálvaro"
+   ]
+  },
+  "70101": {
+   "name": [
+    "San Fernando de Henares",
+    "San Fernando de Henares",
+    "S. Fernando de Henares"
+   ]
+  },
+  "70102": {
+   "name": [
+    "Torrejón de Ardoz",
+    "Torrejón de Ardoz"
+   ]
+  },
+  "10000": {
+   "name": [
+    "Madrid Príncipe Pío",
+    "Madrid Príncipe Pío"
+   ]
+  },
+  "10001": {
+   "name": [
+    "Aravaca",
+    "Aravaca"
+   ]
+  },
+  "10002": {
+   "name": [
+    "Pozuelo",
+    "Pozuelo"
+   ]
+  },
+  "10005": {
+   "name": [
+    "Las Rozas",
+    "Las Rozas"
+   ]
+  },
+  "10007": {
+   "name": [
+    "Majadahonda",
+    "Majadahonda"
+   ]
+  },
+  "10010": {
+   "name": [
+    "El Barrial-Centro Comercial Pozuelo",
+    "El Barrial-Centro Comercial Pozuelo",
+    "El Barrial-Ctro. Comercial Pozuelo",
+    "El Barrial-C. Comercial Pozuelo",
+    "El Barrial-C. Comerc. Pozuelo",
+    "El Barrial-C. Com. Pozuelo",
+    "El Barrial-C. C. Pozuelo",
+    "El Barrial-C.C.Pozuelo"
+   ]
+  },
+  "70103": {
+   "name": [
+    "Alcalá de Henares",
+    "Alcalá de Henares"
+   ]
+  },
+  "97200": {
+   "name": [
+    "Mirasierra Paco de Lucía",
+    "Mirasierra Paco de Lucía",
+    "Mirasierra Paco Lucía"
+   ]
+  },
+  "70108": {
+   "name": [
+    "Coslada",
+    "Coslada"
+   ]
+  },
+  "70109": {
+   "name": [
+    "Santa Eugenia",
+    "Santa Eugenia"
+   ]
+  },
+  "70111": {
+   "name": [
+    "La Garena",
+    "La Garena"
+   ]
+  },
+  "70112": {
+   "name": [
+    "Soto del Henares",
+    "Soto del Henares"
+   ]
+  },
+  "97100": {
+   "name": [
+    "Pitis",
+    "Pitis"
+   ]
+  },
+  "18000": {
+   "name": [
+    "Madrid Atocha Cercanías",
+    "Madrid Atocha Cercanías",
+    "Madrid Atocha Cercan."
+   ]
+  },
+  "18001": {
+   "name": [
+    "Recoletos",
+    "Recoletos"
+   ]
+  },
+  "18002": {
+   "name": [
+    "Nuevos Ministerios",
+    "Nuevos Ministerios"
+   ]
+  },
+  "70002": {
+   "name": [
+    "Asamblea de Madrid-Entrevías",
+    "Asamblea de Madrid-Entrevías",
+    "Asamblea Madrid-Entrevías",
+    "Asamblea Madr. Entrevías",
+    "Asamblea M. Entrevías"
+   ]
+  },
+  "70003": {
+   "name": [
+    "El Pozo",
+    "El Pozo"
+   ]
+  },
+  "70005": {
+   "name": [
+    "Vallecas",
+    "Vallecas"
+   ]
+  },
+  "97201": {
+   "name": [
+    "Ramón y Cajal",
+    "Ramón y Cajal"
+   ]
+  }
+ },
+ "multimedia_info": {
+  "multimedia_version": 29,
+  "product_pic_filenames": {
+   "REG": "REG",
+   "OUIGO": "OUIGO",
+   "C01CERMAD": "C01CERMAD",
+   "C8ACERMAD": "C8ACERMAD",
+   "C8BCERMAD": "C8BCERMAD",
+   "C4ACERMAD": "C4ACERMAD",
+   "C03CERMAD": "C03CERMAD",
+   "C4BCERMAD": "C4BCERMAD",
+   "C10CERMAD": "C10CERMAD",
+   "AVE": "AVE",
+   "IRYO": "IRYO",
+   "C04CERMAD": "C04CERMAD",
+   "ICITY": "ICITY",
+   "AVLO": "AVLO",
+   "AVANT": "AVANT",
+   "C07CERMAD": "C07CERMAD",
+   "C08CERMAD": "C08CERMAD"
+  },
+  "line_pic_filenames": {
+   "C08CERMAD": "C08CERMAD",
+   "C8BCERMAD": "C8BCERMAD",
+   "C03CERMAD": "C03CERMAD",
+   "C04CERMAD": "C04CERMAD",
+   "C4ACERMAD": "C4ACERMAD",
+   "C10CERMAD": "C10CERMAD",
+   "C01CERMAD": "C01CERMAD",
+   "C4BCERMAD": "C4BCERMAD",
+   "C8ACERMAD": "C8ACERMAD",
+   "C07CERMAD": "C07CERMAD"
+  },
+  "line_colors": {
+   "C01CERMAD": "#5AAFE4",
+   "C10CERMAD": "#BCCF00",
+   "C03CERMAD": "#962785",
+   "C4BCERMAD": "#2D2C86",
+   "C8BCERMAD": "#868584",
+   "C04CERMAD": "#2D2C86",
+   "C08CERMAD": "#868584",
+   "C4ACERMAD": "#2D2C86",
+   "C07CERMAD": "#E5232C",
+   "REG": "#FFFFFF",
+   "AVANT": "#FFFFFF",
+   "AVE": "#FFFFFF",
+   "OUIGO": "#FFFFFF",
+   "ICITY": "#FFFFFF",
+   "IRYO": "#FFFFFF",
+   "C8ACERMAD": "#868584",
+   "AVLO": "#FFFFFF"
+  }
+ },
+ "station_alerts": []
+}

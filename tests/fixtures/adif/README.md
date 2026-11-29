@@ -1,8 +1,9 @@
 # ADIF fixtures
 
-All three are **recorded** on 2026-11-27, between 22:58 and 23:07 Madrid time,
-with `tools/capture-adif.mjs`: the argument of the first `ReceiveMessage` the
-hub at `wss://info.adif.es/InfoStation` sent for `PRO-ECM-<code>`, as it came.
+All of them are **recorded** with `tools/capture-adif.mjs`: the argument of
+the first `ReceiveMessage` the hub at `wss://info.adif.es/InfoStation` sent for
+`PRO-ECM-<code>`, as it came. The first three were recorded on 2026-11-27,
+between 22:58 and 23:07 Madrid time.
 
 - `puerta-de-atocha.json`: Madrid Puerta de Atocha-Almudena Grandes (`60000`),
   untouched. It carries a station alert, and a train joined from two origins
@@ -17,6 +18,10 @@ hub at `wss://info.adif.es/InfoStation` sent for `PRO-ECM-<code>`, as it came.
   to the entries of `stations` those trains name. Nothing inside a train was
   changed, and `station_settings`, `multimedia_info` and `station_alerts` are
   as sent.
+
+`chamartin-c7.json` is one more board of Chamartín, recorded on 2026-11-29
+at 14:57 and trimmed the same way to a single train: a C-7 that ADIF says
+comes both from Alcalá de Henares and from Chamartín itself.
 
 To refresh them, run the capture tool where Playwright is installed:
 

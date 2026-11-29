@@ -342,8 +342,16 @@ export function mapTrain(train: AdifTrain, places: PlaceBook, colors: Record<str
   const first = readings[0] ?? {};
   const lined = readings.find((reading) => reading.line) ?? {};
 
-  const origins = (train.origins ?? []).map((origin) => places.get(origin?.code)).filter((place): place is Place => !!place);
-  const destinations = (train.destinations ?? []).map((destination) => places.get(destination?.code)).filter((place): place is Place => !!place);
+  // A train that ADIF says comes from somewhere and also starts here (a C-7
+  // going round again) comes from somewhere: this station is no origin or
+  // destination of its own, unless it is the only one.
+  const ends = (list: { code?: string | number }[] | undefined): Place[] => {
+    const codes = (list ?? []).map((end) => normalCode(end?.code)).filter(Boolean);
+    const others = codes.filter((code) => code !== station);
+    return [...new Set(others.length ? others : codes)].map((code) => places.get(code)).filter((place): place is Place => !!place);
+  };
+  const origins = ends(train.origins);
+  const destinations = ends(train.destinations);
 
   const id = String(train.id ?? '').trim() || `${numbers[0] ?? '?'}@${departure?.scheduled ?? arrival?.scheduled}`;
   const service: Service = { id, mode: 'rail' };

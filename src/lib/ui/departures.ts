@@ -8,6 +8,13 @@ import type { ReplicaDef } from '../replicas/types';
 import { el } from './dom';
 
 /**
+ * How many services the list goes down to, past the last one on show. A
+ * feed such as ADIF's sends a whole night of trains, hundreds of rows that
+ * nobody reads and that would be drawn again on every update.
+ */
+export const LIST_LIMIT = 20;
+
+/**
  * The board behind a replica, in plain words: every service it could show,
  * with what the source knows about each, and a mark on the ones on show. It
  * makes visible what a small sign leaves out, and what a source did not say.
@@ -22,7 +29,14 @@ export function renderDepartures(list: HTMLElement, state: SessionState, def: Re
   }
   const policy = def.selection(options);
   const shown = new Set(view.services.map((service) => service.id));
-  for (const service of state.eligible) list.append(row(service, shown.has(service.id), view.now, view.timeZone, policy));
+  let last = -1;
+  state.eligible.forEach((service, index) => {
+    if (shown.has(service.id)) last = index;
+  });
+  const count = Math.max(LIST_LIMIT, last + 1);
+  for (const service of state.eligible.slice(0, count)) list.append(row(service, shown.has(service.id), view.now, view.timeZone, policy));
+  const more = state.eligible.length - count;
+  if (more > 0) list.append(el('li', { class: 'dep-empty dep-more', text: t('player.list.more', { count: more }) }));
 }
 
 function row(service: Service, onShow: boolean, now: number, timeZone: string, policy: ReturnType<ReplicaDef['selection']>): HTMLElement {
@@ -68,11 +82,18 @@ function row(service: Service, onShow: boolean, now: number, timeZone: string, p
   for (const remark of service.remarks ?? []) flags.push(text(remark));
   if (flags.length) body.append(el('small', { class: 'dep-flags', text: flags.join(' · ') }));
 
+  // One line per distinct list of calls: the portions of a train joined from
+  // two origins share everything after this station.
+  const runs: { destination?: string; stops: string }[] = [];
   for (const portion of portionsOf(service)) {
     const stops = (portion.callsAfter ?? []).filter((call) => !call.status).map((call) => nameLadder(call.place)[1] ?? call.place.name);
     if (stops.length === 0) continue;
-    const prefix = (service.portions?.length ?? 0) > 1 && portion.destination ? `${portion.destination.name}: ` : '';
-    body.append(el('small', { class: 'dep-stops', text: `${prefix}${t('player.list.callingAt')} ${stops.join(', ')}` }));
+    const run = { destination: portion.destination?.name, stops: stops.join(', ') };
+    if (!runs.some((seen) => seen.destination === run.destination && seen.stops === run.stops)) runs.push(run);
+  }
+  for (const run of runs) {
+    const prefix = runs.length > 1 && run.destination ? `${run.destination}: ` : '';
+    body.append(el('small', { class: 'dep-stops', text: `${prefix}${t('player.list.callingAt')} ${run.stops}` }));
   }
   item.append(body);
 
