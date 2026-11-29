@@ -303,7 +303,6 @@ export const player: Record<string, string> = {
   'solari.opt.animate': 'Animar las paletas',
   'solari.opt.animate.help': 'Cada paleta cae una tras otra hasta mostrar lo que toca.',
   'solari.opt.speed': 'Velocidad de las paletas',
-  'solari.opt.surround': 'Marco y título',
   'solari.opt.logos': 'Paletas de producto con logotipo',
   'solari.opt.drum': 'Tambor de la columna «tren»',
   'solari.opt.flaps': 'Tambor de la columna «tren»',

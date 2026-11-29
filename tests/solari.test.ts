@@ -23,17 +23,12 @@ describe('Solari split-flap boards', () => {
     expect(solariCercanias.selection({}).window.size).toBe(8);
   });
 
-  it('leaves out its frame and title, which belong to the installation, unless asked for them', () => {
-    const whole = replicaSize(solariLargo, { surround: true });
-    const bare = replicaSize(solariLargo, {});
-    expect(replicaSize(solariCercanias, {}).width).toBeLessThan(replicaSize(solariCercanias, { surround: true }).width);
-    expect(bare.width).toBeLessThan(whole.width);
-    expect(bare.height).toBeLessThan(whole.height);
+  it('draw only the dark panel: the frame and title belong to the installation', () => {
     const frame = fromFlat('largo', defaults(solariLargo.frame as ParamSchema));
-    const options = { surround: false, drum: 'rotulado', flaps: [], fallback: 'rotulada', animate: true, speed: 14 };
-    expect(renderToString('largo', frame, options)).not.toContain('solari&amp;c. udine');
-    expect(renderToString('largo', frame, { ...options, surround: true })).toContain('solari&amp;c. udine');
-    expect(solariLargo.options.fields.find((field) => field.key === 'surround')?.hidden).toBe(true);
+    const svg = renderToString('largo', frame, { drum: 'rotulado', flaps: [], fallback: 'rotulada', animate: true, speed: 14 });
+    expect(svg).not.toContain('solari&amp;c. udine');
+    expect(svg).not.toContain('>SALIDAS LARGO RECORRIDO<');
+    expect(solariLargo.options.fields.some((field) => field.key === 'surround')).toBe(false);
   });
 
   it('write the train, the place in twelve flaps cut at a whole word, the time as 14.05 and the platform', () => {
@@ -58,7 +53,7 @@ describe('Solari split-flap boards', () => {
 
   it('show the dot of a time only with one, and the lamps asked for', () => {
     const frame = fromFlat('largo', defaults(solariLargo.frame as ParamSchema));
-    const svg = renderToString('largo', frame, { surround: true, drum: 'rotulado', flaps: [], fallback: 'rotulada', animate: true, speed: 14 });
+    const svg = renderToString('largo', frame, { drum: 'rotulado', flaps: [], fallback: 'rotulada', animate: true, speed: 14 });
     // The dot is printed on the hour flap, so only flaps showing an hour have one.
     expect(svg.match(/r="0.6" fill="#f1eee2"/g)).toHaveLength(6);
     expect(svg.match(/fill="#ff5b38"/g)).toHaveLength(1);
@@ -154,7 +149,7 @@ describe('Solari printed plates', () => {
   const frame = (train: string) => fromFlat('largo', { ...defaults(solariLargo.frame as ParamSchema), t1: train, t2: '', t3: '', t4: '', t5: '', t6: '', t7: '', t8: '' });
   // No drum of plates is offered, so the cards a plate test needs go on by hand.
   const PLATES_2007 = ['TRD@grandes-lineas', 'REGIONAL EXPRES@grandes-lineas', 'ALTARIA@renfe', 'TALGO@renfe', 'INTERCITY@renfe'];
-  const options = { surround: false, drum: DEFAULT_PRESET, flaps: PLATES_2007, fallback: 'rotulada' as const, animate: false, speed: 14 };
+  const options = { drum: DEFAULT_PRESET, flaps: PLATES_2007, fallback: 'rotulada' as const, animate: false, speed: 14 };
   const draw = (train: string, over: Record<string, unknown> = {}) => renderToString('largo', frame(train), { ...options, ...over });
 
   it('is offered on the board the photographs show plates on, and starts lettered', () => {
@@ -231,7 +226,7 @@ describe('Solari printed plates', () => {
 });
 
 describe('Solari drums', () => {
-  const options = (over: Record<string, unknown> = {}) => ({ surround: false, drum: DEFAULT_PRESET, flaps: [], fallback: 'rotulada', animate: false, speed: 14, ...over });
+  const options = (over: Record<string, unknown> = {}) => ({ drum: DEFAULT_PRESET, flaps: [], fallback: 'rotulada', animate: false, speed: 14, ...over });
 
   it('starts every drum on a blank card', () => {
     for (const preset of PRESETS) expect(drumOf('largo', options({ drum: preset.id }))[0]).toBe('');

@@ -108,11 +108,9 @@ export function layout(variant: Variant, rows: number): Layout {
 }
 
 /**
- * What a board takes up: all of it, or with `surround` off only its dark
- * panel of legends and flaps, for an installation that draws its own frame
- * and title around several boards.
+ * What a board takes up: its dark panel of legends and flaps. The light frame
+ * and title around it belong to an installation, which draws its own.
  */
-export function boardBox(variant: Variant, surround: boolean): { x: number; y: number; width: number; height: number } {
-  const l = layout(variant, DEFAULT_ROWS[variant]);
-  return surround ? { x: 0, y: 0, width: l.width, height: l.height } : { ...l.panel };
+export function boardBox(variant: Variant): { x: number; y: number; width: number; height: number } {
+  return { ...layout(variant, DEFAULT_ROWS[variant]).panel };
 }

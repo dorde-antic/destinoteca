@@ -32,12 +32,10 @@ installation:
           - { text: 'solari&c. udine, italy', size: 1.8, align: right, color: '#57554c' }
     - id: panel-1
       model: solari-renfe-largo-recorrido
-      params: { marco: false }
       serie: salidas
       at: { x: 5, y: 14, width: 285 }
     - id: panel-2
       model: solari-renfe-largo-recorrido
-      params: { marco: false }
       serie: salidas
       at: { x: 295.4, y: 14, width: 285 }
 photos:

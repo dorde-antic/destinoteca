@@ -7,7 +7,7 @@ import { boardBox, DEFAULT_ROWS, layout, type Variant } from './geometry';
 /**
  * Solari's split-flap boards for Renfe, in the dark skin of the 1970s and
  * 1980s: rows of flaps under printed legends on a dark panel. The light
- * frame with the board's title is an installation's, drawn only on request.
+ * frame with the board's title belongs to an installation, which draws it.
  * Two variants: long-distance departures (train, destination, "por",
  * departure, platform) and Cercanías (train, origin, arrival, destination,
  * departure, platform). Each row ends in two lamps.
@@ -21,8 +21,6 @@ export interface SolariFrame {
 }
 
 export interface SolariOptions {
-  /** The light frame with the board's title, or only the dark panel. */
-  surround: boolean;
   /** Which drum of cards the train column turns, and the cards of one built by hand. */
   drum: string;
   flaps: string[];
@@ -38,9 +36,6 @@ export interface SolariOptions {
 function optionsSchema(variant: Variant): ParamSchema {
   return {
     fields: [
-      // The light frame and title belong to an installation, which draws its own,
-      // so a board is drawn without them; old URLs with marco=1 still get them.
-      { key: 'surround', urlKey: 'marco', type: 'boolean', label: 'solari.opt.surround', default: false, hidden: true },
       // Only the long-distance board is photographed with printed plates in its train column.
       ...(variant === 'largo'
         ? ([
@@ -140,8 +135,6 @@ export function toFlat(frame: SolariFrame): Values {
   return flat;
 }
 
-/** Whether the board is drawn with its frame and title. */
-export const surroundOf = (options: Values): boolean => options.surround === true;
 const rowsOf = (variant: Variant): number => DEFAULT_ROWS[variant];
 
 const selection = (variant: Variant) => (): SelectionPolicy => ({
@@ -155,13 +148,13 @@ const selection = (variant: Variant) => (): SelectionPolicy => ({
 });
 
 function solari(id: string, variant: Variant): ReplicaDef {
-  const size = (options: Values) => {
-    const { width, height } = boardBox(variant, surroundOf(options));
+  const size = () => {
+    const { width, height } = boardBox(variant);
     return { width, height };
   };
   return {
     id,
-    viewBox: size({}),
+    viewBox: size(),
     size,
     reads: ['services', 'time'],
     // The Cercanías board shows where each train comes from, which a live source learns from the train's stops.

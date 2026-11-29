@@ -1,17 +1,13 @@
 import { cp437, h, toDocument, toDom, type VNode } from '../../hardware';
 import type { Ticker } from '../../player/ticker';
 import type { SolariFrame, SolariOptions, SolariRow } from './def';
-import { surroundOf } from './def';
 import { cardFor, drumOf, fallbackOf, plateOf, textOf, type Fallback } from './drum';
 import { PLATE } from './logos';
 import { LETTER_MARGIN, LETTER_SIZE, LETTER_SQUEEZE, wordLines } from './words';
 import { boardBox, DEFAULT_ROWS, LEGEND_SIZE, FLAP, FLAP_GAP, layout, HOUR_FLAP, TITLES, type Layout, type Variant } from './geometry';
 
-/** The dark skin: a light frame, black flaps with white lettering. */
+/** The dark skin: black flaps with white lettering on a dark panel. */
 const FONT = "'DIN Condensed', 'Oswald', 'Roboto Condensed', 'Arial Narrow', sans-serif";
-const FRAME_FILL = '#e8e3cc';
-const FRAME_EDGE = '#b8b297';
-const TITLE_INK = '#3b3a35';
 const PANEL_FILL = '#141514';
 /** Flat, matte flaps: both halves the same black, as photographed. */
 const FLAP_TOP = '#1e1f1e';
@@ -190,17 +186,6 @@ function flapNodes(flap: Flap, value: string, refs?: FlapRefs): VNode[] {
   return nodes;
 }
 
-/** The light frame with the board's title and maker: the installation's, drawn here for context. */
-function surround(variant: Variant, l: Layout): VNode[] {
-  const { panel, frame } = l;
-  return [
-    h('rect', { x: 0, y: 0, width: l.width, height: l.height, rx: 1.2, fill: FRAME_FILL, stroke: FRAME_EDGE, 'stroke-width': 0.6 }),
-    // The title's capitals fill the band above the panel, as photographed.
-    h('text', { x: l.width / 2, y: frame.title - 1.8, 'text-anchor': 'middle', 'font-family': LETTER_FONT, 'font-size': 13, 'letter-spacing': 2.6, fill: TITLE_INK }, [TITLES[variant]]),
-    h('text', { x: panel.x + panel.width - 2, y: l.height - 2.4, 'text-anchor': 'end', 'font-size': 2.4, fill: '#57554c' }, ['solari&c. udine, italy']),
-  ];
-}
-
 /** The board itself: its dark panel with the column legends. */
 function board(l: Layout): VNode[] {
   return [
@@ -233,7 +218,7 @@ function scene(variant: Variant, frame: SolariFrame, options: SolariOptions, ref
   const drum = drumOf(variant, options);
   const fallback = fallbackOf(options);
   const { flaps, lamps } = parts(l, drum);
-  const nodes: VNode[] = [...(surroundOf(options) ? surround(variant, l) : []), ...board(l), ...openings(l)];
+  const nodes: VNode[] = [...board(l), ...openings(l)];
   flaps.forEach((flap, i) => {
     const flapRefs = refs ? (refs.flaps[i] = {}) : undefined;
     nodes.push(...flapNodes(flap, flapValue(flap, frame.rows[flap.row], drum, fallback), flapRefs));
@@ -271,10 +256,8 @@ export function describe(variant: Variant, frame: SolariFrame): string {
   return [TITLES[variant], ...rows].join(' · ');
 }
 
-const boxOf = (variant: Variant, options: SolariOptions) => boardBox(variant, surroundOf(options));
-
-function root(variant: Variant, frame: SolariFrame, options: SolariOptions, children: VNode[], titleRef?: (element: SVGElement) => void): VNode {
-  const { x, y, width, height } = boxOf(variant, options);
+function root(variant: Variant, frame: SolariFrame, children: VNode[], titleRef?: (element: SVGElement) => void): VNode {
+  const { x, y, width, height } = boardBox(variant);
   return {
     tag: 'svg',
     attrs: { viewBox: `${x} ${y} ${width} ${height}`, 'font-family': FONT, role: 'img' },
@@ -283,8 +266,8 @@ function root(variant: Variant, frame: SolariFrame, options: SolariOptions, chil
 }
 
 export function renderToString(variant: Variant, frame: SolariFrame, options: SolariOptions): string {
-  const svg = root(variant, frame, options, scene(variant, frame, options));
-  const { width, height } = boxOf(variant, options);
+  const svg = root(variant, frame, scene(variant, frame, options));
+  const { width, height } = boardBox(variant);
   svg.attrs.width = 1200;
   svg.attrs.height = Math.round(((1200 * height) / width) * 100) / 100;
   return toDocument(svg, 'destinoteca · panel de paletas de Solari · https://oierlauzi.github.io/destinoteca/');
@@ -345,7 +328,7 @@ export function mount(variant: Variant, host: Element, initial: SolariOptions, e
     const refs = { flaps: [] as FlapRefs[], lamps: [] as SVGElement[] };
     const shape = parts(layout(variant, DEFAULT_ROWS[variant]), drumOf(variant, options));
     lamps = shape.lamps;
-    element = toDom(root(variant, frame, options, scene(variant, frame, options, refs), (node) => (title = node)), doc);
+    element = toDom(root(variant, frame, scene(variant, frame, options, refs), (node) => (title = node)), doc);
     element.setAttribute('width', '100%');
     element.style.display = 'block';
     host.replaceChildren(element);
@@ -432,7 +415,6 @@ export function mount(variant: Variant, host: Element, initial: SolariOptions, e
     },
     setOptions(next: SolariOptions): void {
       const reshape =
-        surroundOf(next) !== surroundOf(options) ||
         fallbackOf(next) !== fallbackOf(options) ||
         drumOf(variant, next).join('\u0000') !== drumOf(variant, options).join('\u0000');
       options = next;
