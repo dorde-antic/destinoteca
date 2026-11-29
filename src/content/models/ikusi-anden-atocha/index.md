@@ -73,6 +73,11 @@ references:
     publication: Vía Libre
     date: '1997-04'
     note: La fotografía más reciente que se conoce de los carteles.
+  - title: Viajeros al tren. El tren de todos los días
+    author: RTVE
+    date: '1999-07-06'
+    url: https://www.rtve.es/play/videos/viajeros-al-tren/tren-todos-dias-06-07-1999-caminero/
+    note: Hacia el minuto 18:58, unos segundos del cartel de las vías 1 y 2, con las filas de LED en marcha.
 replica:
   id: ikusi-anden-atocha
 stage: stub
@@ -109,7 +114,10 @@ carteles de PAGE Ibérica que vinieron después, por la que pasan, de derecha a
 izquierda, las paradas del tren: «PARADA EN» y sus nombres, sin dos puntos
 detrás de «EN». Se sabe por testimonios; en las fotografías, que no dejan
 leerla, se ve unas veces encendida de punta a punta y otras con dos o tres
-palabras.
+palabras. En un reportaje de RTVE emitido en 1999, «Viajeros al tren», se ve
+unos segundos en marcha, en el cartel de las vías 1 y 2: el texto pasa sin
+pausas, a unos doce caracteres por segundo. Las letras apenas se leen; cada
+texto parece empezar con dos asteriscos.
 
 El frente es una chapa con tres aberturas, una por fila: por las de los
 caracteres asoman los carriles con sus módulos, y la de los LED es mayor que

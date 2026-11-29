@@ -154,6 +154,19 @@ photos:
     author: PAGE Ibérica, S.A.
     source: Revista Vía Libre, marzo de 1997
     license: rights-reserved-credited
+  - id: viajeros-al-tren-1999
+    src: ./viajeros-al-tren.jpg
+    alt: >-
+      Un cartel de andén colgado bajo una marquesina de chapa, con la línea
+      flip-dot en verde y la fila de LED en rojo encendidas, junto a un reloj
+      redondo de andén.
+    caption: >-
+      La vía 1 de una estación de Cercanías, en «Viajeros al tren», «El tren
+      de todos los días», de RTVE, emitido en 1999.
+    author: RTVE
+    sourceUrl: https://www.rtve.es/play/videos/viajeros-al-tren/tren-todos-dias-06-07-1999-caminero/
+    source: RTVE Play, «Viajeros al tren», «El tren de todos los días»
+    license: rights-reserved-credited
   - id: pitis-2026
     src: ./pitis-2026.jpg
     alt: >-
@@ -304,6 +317,11 @@ references:
     publication: Vía Libre
     date: '1997-03'
     note: Apartado de un reportaje sobre la información al viajero en Cercanías, con la descripción del cartel por José María Navarro, de PAGE Ibérica.
+  - title: Viajeros al tren. El tren de todos los días
+    author: RTVE
+    date: '1999-07-06'
+    url: https://www.rtve.es/play/videos/viajeros-al-tren/tren-todos-dias-06-07-1999-caminero/
+    note: Hacia el minuto 3:18, unos segundos de un cartel en servicio, con la fila de LED en marcha.
 replica:
   id: page-iberica-anden-electromagnetico
   poster:
@@ -351,6 +369,16 @@ Como «min.» es un rótulo fijo y no está dibujado con puntos, la línea se
 compone con el destino a la izquierda y la cifra empujada al extremo derecho.
 Es una convención de quien enviaba el texto, no algo que el cartel sepa: la
 línea completa de 16 caracteres le llega ya hecha.
+
+Un reportaje de RTVE emitido en 1999, «Viajeros al tren», muestra unos
+segundos uno en servicio, en la vía 1 de una estación que no nombra. Por la
+fila de LED pasan las paradas que le quedan al tren, separadas por comas y
+alguna abreviada, como «P. PIO» por Príncipe Pío. Majadahonda, El Barrial,
+Pozuelo y Aravaca están entre ellas, así que la estación queda antes de
+Majadahonda viniendo hacia Madrid, y no en Pozuelo, aunque el reportaje pasa
+por allí justo antes. En los cuatro segundos del plano, el texto avanza sin
+pausas dos columnas de puntos en cada fotograma del vídeo: unas cincuenta
+columnas, algo más de ocho caracteres, por segundo.
 
 ## La línea flip-dot: PI-T100-M
 

@@ -3,7 +3,8 @@ name: Panel electromagnético de vestíbulo de PAGE Ibérica, 2 líneas
 summary: >-
   Panel de vestíbulo de Renfe Cercanías Madrid con dos líneas flip-dot de 20
   caracteres, una por tren, para anunciar las próximas salidas de toda la
-  estación. Visto en Tres Cantos y en Delicias.
+  estación. Visto en Tres Cantos, en Delicias y, muy probablemente, en Nuevos
+  Ministerios.
 kind: concourse-board
 technologies:
   - flip-dot
@@ -46,6 +47,12 @@ locations:
   - site: es/delicias
     status: retired
     note: En el vestíbulo.
+  - site: es/nuevos-ministerios
+    status: retired
+    note: >-
+      Muy probablemente: en un reportaje de RTVE emitido en 1999, colgado en un
+      vestíbulo sobre los tornos, entre planos de la estación. El plano no la
+      nombra.
 photos:
   - id: tres-cantos-vestibulo
     src: ./tres-cantos-vestibulo.jpg
@@ -68,6 +75,26 @@ photos:
     place: Delicias
     author: Gonzalo Vázquez Hidalgo
     license: rights-reserved-credited
+  - id: nuevos-ministerios-1999
+    src: ./nuevos-ministerios.jpg
+    alt: >-
+      Un vestíbulo de paredes rojas con una fila de tornos de acceso y gente
+      pasando. Arriba a la izquierda, colgado sobre los tornos, un panel
+      negro con dos líneas encendidas y, más a la derecha, un reloj.
+    caption: >-
+      Muy probablemente Nuevos Ministerios, en «Viajeros al tren», «El tren de
+      todos los días», de RTVE, emitido en 1999.
+    place: Nuevos Ministerios
+    author: RTVE
+    sourceUrl: https://www.rtve.es/play/videos/viajeros-al-tren/tren-todos-dias-06-07-1999-caminero/
+    source: RTVE Play, «Viajeros al tren», «El tren de todos los días»
+    license: rights-reserved-credited
+references:
+  - title: Viajeros al tren. El tren de todos los días
+    author: RTVE
+    date: '1999-07-06'
+    url: https://www.rtve.es/play/videos/viajeros-al-tren/tren-todos-dias-06-07-1999-caminero/
+    note: Hacia el minuto 20:00, el panel de lejos, en el vestíbulo de lo que por los planos de antes y de después es Nuevos Ministerios.
 replica:
   id: page-iberica-vestibulo-2-lineas
   poster:
@@ -84,7 +111,10 @@ Además de los [teleindicadores de andén](../page-iberica-anden-electromagnetic
 algunas estaciones de Cercanías Madrid tuvieron en el vestíbulo un panel que
 anunciaba los próximos trenes de toda la estación. Este tiene dos líneas; se
 ha visto en Tres Cantos, donde convivió con los carteles de andén de la misma
-familia, que ya no están, y en Delicias.
+familia, que ya no están, y en Delicias. Un reportaje de RTVE emitido en 1999
+muestra de lejos otro, sobre los tornos de un vestíbulo que, por los planos
+de antes y de después, es muy probablemente el de Nuevos Ministerios: se
+distinguen la cabecera con «Destino» y las dos líneas con su tubo debajo.
 Existe también una versión de
 [4 líneas](../page-iberica-vestibulo-4-lineas/).
 

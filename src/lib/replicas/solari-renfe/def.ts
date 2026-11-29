@@ -67,7 +67,13 @@ function optionsSchema(variant: Variant): ParamSchema {
           ] as const)
         : []),
       { key: 'animate', urlKey: 'anim', type: 'boolean', label: 'solari.opt.animate', help: 'solari.opt.animate.help', default: true },
-      { key: 'speed', type: 'range', label: 'solari.opt.speed', default: 14, min: 4, max: 30, step: 1, unit: 'paletas/s' },
+      // Measured on close-ups of the character flaps of a Rodalies board in Barcelona, in RTVE's
+      // «Viajeros al tren» («El tren de todos los días», broadcast 1999, 23:47 to 23:51), frame by
+      // frame at 25 fps: five flaps of one row fell one card every 2.76 to 2.78 frames, 9.0 a second
+      // (one turned 32 cards, from I round to A, in 90 frames). They kept the same beat, within about
+      // a frame of one another, and each stopped on its own card, as here. Not measured on the
+      // Chamartín boards themselves; the default of 14 before this was not measured on any.
+      { key: 'speed', type: 'range', label: 'solari.opt.speed', default: 9, min: 4, max: 30, step: 1, unit: 'paletas/s' },
     ],
   };
 }

@@ -130,6 +130,20 @@ photos:
     author: Luna
     source: Revista Vía Libre, enero de 1996
     license: rights-reserved-credited
+  - id: viajeros-al-tren-vias-1-2
+    src: ./viajeros-al-tren-vias-1-2.jpg
+    alt: >-
+      Un andén abarrotado visto desde arriba, con un tren parado a la
+      derecha. En medio de la gente, sobre un poste, un cartel de dos mitades
+      con su texto en amarillo y, debajo, en rojo.
+    caption: >-
+      Vías 1 y 2, en «Viajeros al tren», «El tren de todos los días», de
+      RTVE, emitido en 1999. En la vía 1, un aviso en lugar del destino.
+    place: Atocha Cercanías
+    author: RTVE
+    sourceUrl: https://www.rtve.es/play/videos/viajeros-al-tren/tren-todos-dias-06-07-1999-caminero/
+    source: RTVE Play, «Viajeros al tren», «El tren de todos los días»
+    license: rights-reserved-credited
 cover: archivo-renfe-vias-7-8
 stage: stub
 ---

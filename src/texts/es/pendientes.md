@@ -128,8 +128,26 @@ caracteres amarillo verdoso: el de la pasarela, antes del
 Por la tecnología y la época, sería de Ikusi, como los carteles de andén de
 entonces.
 
-**Falta:** una fotografía en la que se lea, saber quién lo fabricó y cuántas
-líneas tenía.
+Un reportaje de RTVE emitido en 1999, «Viajeros al tren», «El tren de todos
+los días», lo muestra de cerca unos segundos, hacia el minuto 18:31, entre
+planos de la pasarela; probablemente es el mismo panel. Se titula «Salidas
+Inmediatas» y tiene cinco líneas en tres grupos de columnas, cada uno con la
+hora, el destino y la vía de un tren: los dos primeros, de Cercanías, y el
+tercero, de regionales y Talgo, con el tipo de tren al final. Los destinos que
+no caben en su sitio van cortados, y dos destinos se juntan con una barra. Los
+caracteres son módulos sueltos de cristal líquido, y los que quedan en blanco
+brillan en un verde apagado, como en los
+[carteles de andén de Ikusi](../catalogo/ikusi-anden-atocha/). En los segundos
+del plano no cambia nada en el panel.
+
+![Un panel oscuro titulado «Salidas Inmediatas», con cinco líneas de caracteres amarillos sobre módulos verdes, y debajo, desenfocadas, las cabezas de la gente.](./pendientes/ikusi-salidas-inmediatas-atocha.jpg)
+
+Fotograma: RTVE, de [«Viajeros al tren», «El tren de todos los días»](https://www.rtve.es/play/videos/viajeros-al-tren/tren-todos-dias-06-07-1999-caminero/),
+emitido en 1999. Derechos reservados, reproducido con crédito.
+
+**Falta:** saber quién lo fabricó, comprobar que el del reportaje es el de la
+pasarela, verlo entero (el plano deja fuera su extremo izquierdo) y saber
+cuándo se instaló y cuándo se retiró.
 
 ### Carteles de andén de Bilbao
 
@@ -254,6 +272,39 @@ indicadores de vía nuevos, de doble cara, con matriz de puntos
 electromecánicos y una línea de diodos.
 
 **Falta:** fotografías de los equipos y saber cuándo se retiraron.
+
+### Tablero de llegadas de Rodalies de Barcelona
+
+Un tablero de paletas de llegadas, con las columnas «Tren» y
+«Procedencia / Procedència» y, en la del tren, placas rojas con «Rodalies».
+Sale en un reportaje de RTVE emitido en 1999, «Viajeros al tren», «El tren de
+todos los días», hacia el minuto 23:51, después de unos primeros planos de las
+paletas de una fila cambiando. Por los orígenes de los trenes es de Rodalies
+de Barcelona, pero el reportaje no dice en qué estación está. Por las paletas
+parece de Solari, como los [paneles de Chamartín](../catalogo/solari-renfe-largo-recorrido/),
+pero no está comprobado.
+
+En los primeros planos se ve, paleta a paleta, el orden de las de un
+carácter: el blanco, las cifras del 1 al 0, el alfabeto sin la Ñ y, al final,
+«-», «.» y «Ñ», cuarenta en total. Las cinco paletas de la fila que se ven
+caen al mismo ritmo, unas nueve por segundo, y cada una se para cuando llega
+a la suya.
+
+![Un tablero de paletas oscuro con cinco filas: a la izquierda, en cada una, una placa roja con «Rodalies»; a la derecha, los nombres de los orígenes en letras blancas, cortados por el borde del plano.](./pendientes/solari-rodalies-procedencia.jpg)
+
+![Primer plano de las paletas de tres filas de un tablero; las de la fila del medio están cayendo y muestran a la vez la mitad de dos letras.](./pendientes/solari-rodalies-paletas.jpg)
+
+Fotogramas: RTVE, de [«Viajeros al tren», «El tren de todos los días»](https://www.rtve.es/play/videos/viajeros-al-tren/tren-todos-dias-06-07-1999-caminero/),
+emitido en 1999. Derechos reservados, reproducidos con crédito. El del tablero
+entero está compuesto de 99 fotogramas seguidos.
+
+**Falta:**
+
+- **La estación.** Podría ser Barcelona-Sants, donde Solari tenía el sistema
+  desde 1980 (véase [arriba](#barcelona-sants)), pero es una suposición.
+- **El fabricante.** Que sea de Solari es una suposición.
+- **Fotografías del tablero entero** y saber cuándo se instaló y cuándo se
+  retiró.
 
 ### Relojes de andén de Chamartín
 

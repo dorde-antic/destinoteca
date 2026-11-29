@@ -47,7 +47,15 @@ export const optionsSchema: ParamSchema = {
       choices: [{ value: 'left', label: 'ikusi.side.left' }, { value: 'right', label: 'ikusi.side.right' }],
     },
     { key: 'ledScroll', urlKey: 'scroll', type: 'boolean', label: 'pageib.opt.ledScroll', default: true, group: 'look' },
-    { key: 'ledSpeed', urlKey: 'speed', type: 'range', label: 'pageib.opt.ledSpeed', default: 14, min: 2, max: 30, step: 1, unit: 'col/s', group: 'look' },
+    {
+      // Measured on the box of vías 1 and 2 in RTVE's «Viajeros al tren» («El tren de todos los días»,
+      // broadcast 1999, 18:58 to 19:01), both rows over 82 frames at 25 fps: the text moved 5.36 and
+      // 5.24 px a frame (cross-correlation over 5 to 15 frames, and the speed that gives the sharpest
+      // panorama), where a character takes 10.75 px and a liquid-crystal module 14.0 px. That is
+      // about 12.3 characters a second, steady for the whole shot; with this row's dot pitch, 12/95
+      // of a module, 74 columns a second (75 and 74 for the two rows). The 14 before was not measured.
+      key: 'ledSpeed', urlKey: 'speed', type: 'range', label: 'pageib.opt.ledSpeed', default: 74, min: 2, max: 100, step: 1, unit: 'col/s', group: 'look',
+    },
     { key: 'uneven', urlKey: 'tono', type: 'range', label: 'ikusi.opt.uneven', help: 'ikusi.opt.uneven.help', default: 45, min: 0, max: 100, step: 5, unit: '%', group: 'defects' },
     { key: 'delamination', urlKey: 'despegado', type: 'range', label: 'ikusi.opt.delamination', help: 'ikusi.opt.delamination.help', default: 0, min: 0, max: 50, step: 1, unit: '%', group: 'defects' },
     { key: 'wearSeed', urlKey: 'semilla', type: 'number', label: 'ikusi.opt.wearSeed', default: 1, min: 0, max: 0xffffffff, group: 'defects', hidden: true, shuffle: true },
