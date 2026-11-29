@@ -50,7 +50,7 @@ stage: stub
 
 Es un panel de paletas de [Solari](../../fabricantes/solari/) con el título
 «CERCANIAS», que colgaba en el vestíbulo de Madrid Chamartín junto a los
-[de largo recorrido](../paletas-chamartin-vestibulo/), del mismo estilo: marco
+[de largo recorrido](../solari-renfe-largo-recorrido/), del mismo estilo: marco
 claro o negro, paletas negras con letras blancas y leyendas impresas en minúsculas
 sobre cada columna. Cada fila anuncia un tren a su paso por la estación:
 

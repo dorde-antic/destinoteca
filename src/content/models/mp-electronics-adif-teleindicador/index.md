@@ -69,25 +69,7 @@ locations:
   - site: es/madrid-chamartin
     status: in-service
     note: Vestíbulo inferior.
-  - site: es/madrid-puerta-de-atocha
-    status: in-service
-  - site: es/barcelona-sants
-    status: in-service
-  - site: es/leon
-    status: in-service
-    note: Un tablero de llegadas, según la fuente de la fotografía.
 photos:
-  - id: reloj-entre-tableros-2026
-    src: ./reloj-entre-tableros-2026.jpg
-    alt: >-
-      Vestíbulo de una estación lleno de viajeros, con una fila de tableros de
-      llegadas y de salidas sobre el acceso a las vías.
-    caption: Una fila de tableros de llegadas y de salidas, noviembre de 2026.
-    date: '2026-11'
-    author: El Mundo
-    sourceUrl: https://e01-phantom-elmundo.uecdn.es/90003b1470ca7293765f921209945da9/crop/0x0/3072x2048/resize/828/f/jpg/assets/multimedia/imagenes/2026/11/09/17942568096223.jpg
-    source: El Mundo
-    license: rights-reserved-credited
   - id: vestibulo-subterraneo
     src: ./chamartin-vestibulo-inferior.jpg
     alt: >-

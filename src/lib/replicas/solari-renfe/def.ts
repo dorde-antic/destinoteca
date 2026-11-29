@@ -6,10 +6,11 @@ import { boardBox, DEFAULT_ROWS, layout, type Variant } from './geometry';
 
 /**
  * Solari's split-flap boards for Renfe, in the dark skin of the 1970s and
- * 1980s: a light frame with the board's title, and rows of flaps under
- * printed legends. Two variants: long-distance departures (train,
- * destination, "por", departure, platform) and Cercanías (train, origin,
- * arrival, destination, departure, platform). Each row ends in two lamps.
+ * 1980s: rows of flaps under printed legends on a dark panel. The light
+ * frame with the board's title is an installation's, drawn only on request.
+ * Two variants: long-distance departures (train, destination, "por",
+ * departure, platform) and Cercanías (train, origin, arrival, destination,
+ * departure, platform). Each row ends in two lamps.
  *
  * A frame is what the flaps show, row by row, as text: a time as "14.05".
  */
@@ -37,8 +38,9 @@ export interface SolariOptions {
 function optionsSchema(variant: Variant): ParamSchema {
   return {
     fields: [
-      // The frame and title belong to the installation, which turns them off and draws its own.
-      { key: 'surround', urlKey: 'marco', type: 'boolean', label: 'solari.opt.surround', default: true, hidden: true },
+      // The light frame and title belong to an installation, which draws its own,
+      // so a board is drawn without them; old URLs with marco=1 still get them.
+      { key: 'surround', urlKey: 'marco', type: 'boolean', label: 'solari.opt.surround', default: false, hidden: true },
       // Only the long-distance board is photographed with printed plates in its train column.
       ...(variant === 'largo'
         ? ([
@@ -139,7 +141,7 @@ export function toFlat(frame: SolariFrame): Values {
 }
 
 /** Whether the board is drawn with its frame and title. */
-export const surroundOf = (options: Values): boolean => options.surround !== false;
+export const surroundOf = (options: Values): boolean => options.surround === true;
 const rowsOf = (variant: Variant): number => DEFAULT_ROWS[variant];
 
 const selection = (variant: Variant) => (): SelectionPolicy => ({

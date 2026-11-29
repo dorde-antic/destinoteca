@@ -74,6 +74,8 @@ references:
     note: Fotografía del vestíbulo todavía en obras, con los paneles ya colgados.
 replica:
   id: solari-renfe-largo-recorrido
+aliases:
+  - paletas-chamartin-vestibulo
 stage: stub
 ---
 

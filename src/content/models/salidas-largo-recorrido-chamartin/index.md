@@ -31,12 +31,12 @@ installation:
         lines:
           - { text: 'solari&c. udine, italy', size: 1.8, align: right, color: '#57554c' }
     - id: panel-1
-      model: paletas-chamartin-vestibulo
+      model: solari-renfe-largo-recorrido
       params: { marco: false }
       serie: salidas
       at: { x: 5, y: 14, width: 285 }
     - id: panel-2
-      model: paletas-chamartin-vestibulo
+      model: solari-renfe-largo-recorrido
       params: { marco: false }
       serie: salidas
       at: { x: 295.4, y: 14, width: 285 }
@@ -66,7 +66,7 @@ photos:
 stage: stub
 ---
 
-Los [paneles de paletas de Solari](../paletas-chamartin-vestibulo/) de las
+Los [paneles de paletas de Solari](../solari-renfe-largo-recorrido/) de las
 salidas de largo recorrido no colgaban sueltos en el vestíbulo de
 Chamartín: iban de dos en dos bajo un mismo marco claro, con el rótulo
 «Salidas largo recorrido» a lo largo de los dos y el nombre del fabricante en

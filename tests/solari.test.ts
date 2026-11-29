@@ -23,9 +23,10 @@ describe('Solari split-flap boards', () => {
     expect(solariCercanias.selection({}).window.size).toBe(8);
   });
 
-  it('can leave out its frame and title, which belong to the installation', () => {
-    const whole = replicaSize(solariLargo, {});
-    const bare = replicaSize(solariLargo, { surround: false });
+  it('leaves out its frame and title, which belong to the installation, unless asked for them', () => {
+    const whole = replicaSize(solariLargo, { surround: true });
+    const bare = replicaSize(solariLargo, {});
+    expect(replicaSize(solariCercanias, {}).width).toBeLessThan(replicaSize(solariCercanias, { surround: true }).width);
     expect(bare.width).toBeLessThan(whole.width);
     expect(bare.height).toBeLessThan(whole.height);
     const frame = fromFlat('largo', defaults(solariLargo.frame as ParamSchema));

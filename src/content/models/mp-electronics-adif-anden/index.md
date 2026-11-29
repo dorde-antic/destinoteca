@@ -34,17 +34,6 @@ variants:
     description: El número de vía y la franja verde a la derecha de las filas.
     replicaPreset:
       lado: right
-photos:
-  - id: anden-esradio
-    src: ./anden-esradio.jpg
-    alt: >-
-      Un cartel de andén encendido visto de cerca, con el número de vía y la
-      franja verde a la izquierda y tres filas de LED en ámbar y rojo.
-    caption: Publicada por esRadio Castilla y León.
-    author: esRadio Castilla y León
-    sourceUrl: https://www.esradiocastillayleon.es/uploads/media/670x377/07/11967-Imagen26.jpg?v=1-0
-    source: esRadio Castilla y León
-    license: rights-reserved-credited
 replica:
   id: mp-electronics-adif-anden
 stage: stub

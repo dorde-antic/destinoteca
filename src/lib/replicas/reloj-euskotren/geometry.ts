@@ -53,9 +53,12 @@ export const NUMERAL = { height: 0.175, width: 0.136 } as const;
  *
  * Where «Eusko» ends and «Tren» begins is taken from that artwork: the black
  * word takes the first `black` of the width, and the blue one starts at
- * `blueAt` and runs to the end.
+ * `blueAt` and runs to the end. These are the boxes the words are set in, not
+ * their ink: they are fitted so that, with the glyphs' own side bearings, the
+ * ink of the «o» ends and that of the «T» begins where they do in the artwork,
+ * with only a narrow gap between them.
  */
-export const WORDMARK = { height: 0.112, width: 0.769, black: 0.577, blueAt: 0.605 } as const;
+export const WORDMARK = { height: 0.112, width: 0.769, black: 0.585, blueAt: 0.589 } as const;
 
 /**
  * The hands, pointing at 12: a flat bar of even width from `tail` behind the
