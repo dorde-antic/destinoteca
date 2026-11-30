@@ -86,9 +86,9 @@ describe('the concourse board', () => {
     expect([0, 1].map((m) => text(rows[3]![1]!, m))).toEqual(['Cuenc', 'a']);
     // The message runs over the whole bottom row, from module to module.
     expect([0, 1].map((m) => text(rows[4]![0]!, m))).toEqual(['DATO', 'SRE']);
-    // At Atocha: «FERE | NTES | A S». The break before the N, with the four letters
-    // widened, is not reproduced; the one inside «SU» is.
-    expect([0, 1, 2].map((m) => text(rows[4]![1]!, m))).toEqual(['FEREN', 'TES', 'AS']);
+    // At Atocha: «FERE | NTES | A S». The four letters widened to the module's last
+    // column leave the N no blank column on this side of the join, so it starts the next.
+    expect([0, 1, 2].map((m) => text(rows[4]![1]!, m))).toEqual(['FERE', 'NTES', 'AS']);
   });
 
   it('round-trips a frame through its flat form', () => {

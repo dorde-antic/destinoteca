@@ -52,6 +52,12 @@ export const ROWS = 5;
 export const GROUP_GAP = 1.65 * C;
 export const SEAM = 0.45 * C;
 export const ROW_GAP = 1.35 * C;
+/**
+ * The modules of a group meet at a thin dark line, which keeps nothing
+ * apart: two characters on either side of it keep one blank column between
+ * them, as they would inside a module.
+ */
+export const LAYOUT = { joinGap: 1 } as const;
 /** The groups that butt on the next one, as a group's own modules do, with no face between. */
 const BUTTED: ReadonlySet<Column> = new Set(['time']);
 

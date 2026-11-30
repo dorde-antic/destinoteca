@@ -154,7 +154,13 @@ describe('the platform display', () => {
     const frame = { time: '11:00', text: 'DESTINO SEVILLA SJ', product: 'AVE', calls: 'CORDOBA', extra: '', clock: '10:58' };
     const [top, middle] = written(frame);
     expect(modules(top!, 5)).toEqual(['11:00', 'D+E+S+TIN', 'O+S+EVI', 'LLASJ', '']);
-    expect(modules(middle!, 5)).toEqual(['AVE', 'CORDOBA', '', '', '']);
+    expect(modules(middle!, 5)).toEqual(['AVE', '', 'CORDOBA', '', '']);
+  });
+
+  it('writes the Talgo 200 of Atocha as it was written there', () => {
+    const frame = { time: '13:00', text: 'DESTINO Cordoba-Malaga', product: 'TALGO 200', calls: 'VIA AVE', extra: '', clock: '' };
+    const [, middle] = written(frame);
+    expect(modules(middle!, 5)).toEqual(['TALGO200', '', 'VIAAVE', '', '']);
   });
 
   it('is a standalone SVG of the unit, with what it shows in its title', () => {

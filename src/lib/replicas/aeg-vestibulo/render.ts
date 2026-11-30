@@ -4,7 +4,7 @@ import type { BoardFrame, BoardOptions, BoardRow } from './def';
 import { CRYSTAL, FRAME } from '../aeg/housing';
 import { runNodes, updateRun, type ModuleRun } from '../aeg/modules';
 import {
-  COLUMNS, GROUP_X, GROUPS, HEADING, HEADING_EN, HEIGHT, MODULE, MODULES, ROWS, rowTop, SEAM, TITLE, TITLE_EN, WIDTH, type Column,
+  COLUMNS, GROUP_X, GROUPS, HEADING, HEADING_EN, HEIGHT, LAYOUT, MARGIN, MODULE, MODULE_HEIGHT, MODULES, ROWS, rowTop, SEAM, TITLE, TITLE_EN, WIDTH, type Column,
 } from './geometry';
 
 const FONT = 'Helvetica, Arial, Liberation Sans, sans-serif';
@@ -17,6 +17,12 @@ const BLUE = FRAME;
 const GREY = '#6d7689';
 /** The modules' dark edges, where two meet and at the ends of a group. */
 const EDGE = '#909284';
+/**
+ * The strips between two groups and between two rows: grey, between the
+ * face and the modules' glass, about a third of the way from the glass to
+ * the face (0.30 in the Atocha photograph) and a little cooler than either.
+ */
+const GRID = '#d6d9d2';
 
 /** The printed words, by mode: the title, and each column's heading with its English. */
 const LEGENDS = {
@@ -36,7 +42,7 @@ export const RUNS: ModuleRun[][] = Array.from({ length: ROWS }, (_, row) =>
   COLUMNS.map((column) => ({ spec: MODULE, font: aegLcd, x: GROUP_X[column], y: rowTop(row), count: GROUPS[column], seam: SEAM, seamFill: EDGE })),
 );
 
-const layout = (value: string, modules: number): Placed[] => layoutModules(value ?? '', aegLcd, writable(MODULE), modules);
+const layout = (value: string, modules: number): Placed[] => layoutModules(value ?? '', aegLcd, writable(MODULE), modules, LAYOUT);
 
 /** What a row writes, group by group: each field in its own group, or the message across all eleven modules. */
 export function writtenRow(row: BoardRow | undefined, message?: string): Placed[][] {
@@ -99,6 +105,7 @@ function scene(frame: BoardFrame, options: BoardOptions, refs?: SVGElement[][][]
   return [
     h('rect', { x: 0.4, y: 0.4, width: WIDTH - 0.8, height: HEIGHT - 0.8, fill: FACE, stroke: FACE_EDGE, 'stroke-width': 0.8 }),
     h('g', { 'font-family': FONT }, header(options)),
+    h('rect', { x: MARGIN, y: rowTop(0), width: WIDTH - 2 * MARGIN, height: rowTop(ROWS - 1) + MODULE_HEIGHT - rowTop(0), fill: GRID }),
     ...RUNS.flatMap((runs, row) => runs.flatMap((run, i) => runNodes(run, text[row]?.[i] ?? [], CRYSTAL, refs?.[row]?.[i]))),
   ];
 }

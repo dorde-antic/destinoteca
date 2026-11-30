@@ -131,21 +131,40 @@ const between = (font: SegmentFont, left: string, right: string): number => font
  * (the notice of the Atocha board writes four characters to a module): this
  * is the rule most of them follow, not all.
  */
-export function layoutModules(text: string, font: SegmentFont, columns: number, modules: number): Placed[] {
+export interface LayoutOptions {
+  /**
+   * Blank columns kept between two characters that stand on either side of
+   * a join between modules, counting the columns left blank at the end of
+   * the first module. Where the join itself shows as a wide strip, none is
+   * needed (0, the default).
+   */
+  joinGap?: number;
+}
+
+export function layoutModules(text: string, font: SegmentFont, columns: number, modules: number, options: LayoutOptions = {}): Placed[] {
   const out: Placed[] = [];
-  const broken = new Set<number>();
+  const joinGap = options.joinGap ?? 0;
   let module = 0;
   let at = 0;
+  /** Where the first character of the current module may start. */
+  let lead = 0;
+  const endOf = (p: Placed): number => p.at + (columnsOf(font, p)?.length ?? 0);
+  const nextModule = (broken: boolean) => {
+    const here = out.filter((p) => p.module === module);
+    // The module a word breaks out of is filled before the next is begun.
+    if (broken) justify(here, font, columns);
+    const last = here[here.length - 1];
+    lead = last ? Math.max(0, joinGap - (columns - endOf(last))) : 0;
+    module++;
+    at = 0;
+  };
   const tokens = font.fold(text).match(/\S+|\s+/g) ?? [];
   for (const token of tokens) {
     if (module >= modules) break;
     if (/^\s+$/.test(token)) {
       // A blank at the head of a module is dropped.
       if (at > 0) at += token.length * (font.space + font.spacing);
-      if (at >= columns) {
-        module++;
-        at = 0;
-      }
+      if (at >= columns) nextModule(false);
       continue;
     }
     const chars = Array.from(token).filter((char) => font.glyph(char));
@@ -154,23 +173,20 @@ export function layoutModules(text: string, font: SegmentFont, columns: number, 
     let previous: string | undefined;
     for (const char of chars) {
       const w = widthOf(font, char);
-      const gap = () => (at === 0 ? 0 : previous === undefined ? font.spacing : between(font, previous, char));
-      if (at + gap() + w > columns) {
+      const startAt = () => (at === 0 ? lead : at + (previous === undefined ? font.spacing : between(font, previous, char)));
+      if (startAt() + w > columns) {
         // A module is broken out of only if the word began in it.
-        if (begun) broken.add(module);
-        module++;
-        at = 0;
+        nextModule(begun);
         previous = undefined;
         if (module >= modules) break;
       }
-      const start = at + gap();
+      const start = startAt();
       out.push({ char, module, at: start, wide: false });
       at = start + w;
       begun = true;
       previous = char;
     }
   }
-  for (const m of broken) justify(out.filter((p) => p.module === m), font, columns);
   return out;
 }
 

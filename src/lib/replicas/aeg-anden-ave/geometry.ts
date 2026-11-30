@@ -46,6 +46,8 @@ import type { ModuleSpec } from '../../hardware';
 export const U = 1.875;
 
 export const MODULES = 5;
+/** The module the second field of the middle row starts at, at the earliest: «VIA AVE» at Atocha. */
+export const CALLS_FROM = 2;
 const SEGMENT = 0.87;
 /** Every module is as wide as 35 U. */
 const WIDE = 35 * U;

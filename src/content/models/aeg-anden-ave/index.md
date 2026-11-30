@@ -235,8 +235,10 @@ entre los módulos, se cuenta en la [familia](../../familias/aeg-ave/).
 El renglón de arriba anuncia la hora y el destino del tren que va a salir del
 andén; debajo va el tipo de tren y lo que le sigue. Cada dato empieza en un
 módulo: la hora ocupa el primero y el destino arranca en el segundo; el tipo
-de tren ocupa el primero de su renglón y lo que le sigue arranca en el que
-deje libre. En una película de la Fundación de los Ferrocarriles Españoles la
+de tren ocupa el primero de su renglón y lo que le sigue arranca en el tercero
+(o en el primero que deje libre, si el tipo ocupa más), aunque el segundo
+quede vacío: en Atocha se leía «TALGO 200», un módulo en
+blanco y «VIA AVE». En una película de la Fundación de los Ferrocarriles Españoles la
 pantalla anuncia también trenes que llegan, con la palabra «PROCEDE».
 
 ## El reloj

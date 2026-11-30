@@ -126,8 +126,10 @@ estos módulos, y su A, su N y su E tienen otra forma.
 ## Cómo se escribe en ellos
 
 Entre dos letras queda una columna libre. Cada dato empieza en un módulo y
-sigue en los siguientes, y ninguna letra se dibuja a caballo de dos. La raya
-entre dos módulos no es más ancha que la que separa dos columnas.
+sigue en los siguientes, y ninguna letra se dibuja a caballo de dos. En las
+pantallas de andén, entre dos módulos queda una franja clara casi tan ancha
+como una columna, en la pequeña de Ciudad Real; en los tableros de vestíbulo,
+los módulos de un grupo se tocan y solo los separa una raya oscura.
 
 El texto se escribe letra a letra, y donde se acaba un módulo sigue en el
 siguiente aunque sea en mitad de una palabra: en la terminal de la Cartuja se
@@ -137,9 +139,11 @@ llenarse hasta su última columna ensanchando sus letras de izquierda a
 derecha: en Ciudad Real se leía «BADAJ» con la B, la D y la J de cuatro
 columnas en un módulo y de tres en el siguiente.
 
-No todas las líneas siguen esa regla. El aviso del tablero de Atocha escribe
-cuatro caracteres en cada módulo, espacios incluidos: «DATO | S RE | FERE |
-NTES».
+En los tableros, donde la raya entre dos módulos no aparta nada, entre dos
+letras queda una columna libre también a uno y otro lado de ella. Con eso, la
+misma regla da el aviso del tablero de Atocha tal como se leía: «DATO | S RE |
+FERE | NTES», con «FERE» llenando su módulo hasta la última columna y la N
+pasando al siguiente.
 
 ## Lo que no se sabe
 

@@ -1,7 +1,7 @@
 import { aegLcd, aegLcdCaps, layoutModules, writable, type SegmentFont } from '../../hardware';
 import { boardTime, clockTime, destinationsOf, nameLadder, text, type Service, type View } from '../../model';
 import type { AegFrame } from './def';
-import { MODULES, SHORT, TALL } from './geometry';
+import { CALLS_FROM, MODULES, SHORT, TALL } from './geometry';
 
 /** The word before the destination on the top line, as several of the photographs show it. */
 export const LEAD = 'DESTINO ';
@@ -71,7 +71,7 @@ export function present(view: View): AegFrame {
   const where = pick(forms, aegLcd, textAt);
 
   const product = aegLcdCaps.fold(service.product?.shortName ?? text(service.product?.name)).trim();
-  const callsAt = after(product, aegLcdCaps, 1);
+  const callsAt = after(product, aegLcdCaps, CALLS_FROM);
   const names = service.here?.activity === 'passes' ? [] : callNames(service);
   const calls = pick(
     Array.from({ length: names.length }, (_, i) => names.slice(0, names.length - i).join(', ')),

@@ -3,7 +3,7 @@ import {
   bestTime, clockTime, confirmedPlatform, delayMinutes, destinationsOf, nameLadder, platformDigits, portionsOf, text, type EventTime, type Place, type Service, type View,
 } from '../../model';
 import type { BoardFrame, BoardOptions, BoardRow, Mode } from './def';
-import { GROUPS, MODULE, ROWS } from './geometry';
+import { GROUPS, LAYOUT, MODULE, ROWS } from './geometry';
 
 /** Below this many minutes late, the board says nothing. */
 const SHOW_DELAY = 5;
@@ -20,7 +20,7 @@ const eventOf = (service: Service, mode: Mode): EventTime | undefined =>
 /** Whether a text is written whole in `modules` modules. */
 export function fits(value: string, modules: number): boolean {
   const wanted = Array.from(aegLcd.fold(value)).filter((char) => char !== ' ').length;
-  return layoutModules(value, aegLcd, writable(MODULE), modules).length >= wanted;
+  return layoutModules(value, aegLcd, writable(MODULE), modules, LAYOUT).length >= wanted;
 }
 
 /** The longest name of a place that fits the column. */

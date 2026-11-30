@@ -132,8 +132,9 @@ va en Univers: en negrita lo castellano y en redonda lo inglés.
 Debajo van cinco filas de once módulos de cristal líquido: dos para el tren,
 tres para el destino o la procedencia, uno para la hora, uno para la vía y
 cuatro para las observaciones. Los módulos de una columna se tocan, y entre una
-columna y la siguiente queda una franja de la cara; en el primer plano de
-Atocha, la hora y la vía se tocan también, sin franja entre ellas.
+columna y la siguiente, y entre una fila y la siguiente, queda una franja gris,
+más oscura que la cara; en el primer plano de Atocha, la hora y la vía se
+tocan también, sin franja entre ellas.
 
 Cada módulo tiene 19 columnas y escribe mayúsculas y
 minúsculas, con tildes. El tren se escribe con su tipo y su número seguidos,
@@ -153,9 +154,6 @@ los accesos a los andenes. En Atocha solo se ve uno, de cerca.
 - **Qué traducción lleva «Procedencia»** en los tableros de llegadas: no se
   lee en ninguna toma.
 - **Qué se escribía en las observaciones**: no se ve ninguna escrita.
-- **Por qué alguna palabra se parte** en un sitio distinto del que da la
-  regla de la familia: en el aviso de Atocha, «FERE» y «NTES» van en módulos
-  distintos.
 - **Cuándo se colgaron y cuándo se retiraron.**
 
 Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

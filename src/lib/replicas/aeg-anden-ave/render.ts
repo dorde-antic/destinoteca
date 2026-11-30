@@ -4,7 +4,7 @@ import { aegLogo, aegLogoWidth } from '../aeg/aeg-logo';
 import { CRYSTAL, frameBack, frameFront, MARK, SHEET } from '../aeg/housing';
 import { fields, runNodes, updateRun, type ModuleRun } from '../aeg/modules';
 import {
-  BEZEL, BOARD_WIDTH, CLOCK_WIDTH, GAP, GLASS_AT, GLASS_HEIGHT, GLASS_WIDTH, HEIGHT, INNER_RADIUS, MARK_HEIGHT, MARK_RIGHT, MODULES, OPENING_LINE,
+  BEZEL, BOARD_WIDTH, CALLS_FROM, CLOCK_WIDTH, GAP, GLASS_AT, GLASS_HEIGHT, GLASS_WIDTH, HEIGHT, INNER_RADIUS, MARK_HEIGHT, MARK_RIGHT, MODULES, OPENING_LINE,
   PAD_X, RADIUS, ROW_TOPS, SEAM, SHORT, SPREAD, TALL, WIDTH,
 } from './geometry';
 import { clockBox } from './clock';
@@ -25,14 +25,15 @@ const layoutOf = (run: ModuleRun) => (text: string, modules: number): Placed[] =
 /**
  * What the controller writes. Every field starts at a module: the time takes
  * the first and the destination follows at the second; the kind of train
- * takes the first of its line and what follows it starts at the next module
- * it leaves free.
+ * takes the first of its line and what follows it starts at the third, or
+ * at the first module after that it leaves free («TALGO 200 | | VIA AVE» at
+ * Atocha, the second module empty).
  */
 export function written(frame: AegFrame): Placed[][] {
   const [top, middle, bottom] = RUNS as [ModuleRun, ModuleRun, ModuleRun];
   return [
     fields([frame.time ?? '', frame.text ?? ''], top, layoutOf(top), [0, 1]),
-    fields([frame.product ?? '', frame.calls ?? ''], middle, layoutOf(middle), [0, 1]),
+    fields([frame.product ?? '', frame.calls ?? ''], middle, layoutOf(middle), [0, CALLS_FROM]),
     fields([frame.extra ?? ''], bottom, layoutOf(bottom)),
   ];
 }
