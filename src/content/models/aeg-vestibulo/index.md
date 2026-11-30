@@ -126,7 +126,8 @@ en la [familia](../../familias/aeg-ave/)), y por eso se les atribuyen.
 La cara es blanca. Arriba lleva impreso el título, «Salidas» o «Llegadas», en
 azul y en grande, con su traducción al inglés al lado; debajo, los rótulos de
 las columnas, en castellano y, en pequeño, en inglés: «Tren», «Destino» o
-«Procedencia», «Hora», «Vía» (impreso sin tilde) y «Observaciones».
+«Procedencia», «Hora», «Vía» (impreso sin tilde) y «Observaciones». Lo impreso
+va en Univers: en negrita lo castellano y en redonda lo inglés.
 
 Debajo van cinco filas de once módulos de cristal líquido: dos para el tren,
 tres para el destino o la procedencia, uno para la hora, uno para la vía y

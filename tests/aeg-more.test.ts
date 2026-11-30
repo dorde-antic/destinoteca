@@ -8,6 +8,7 @@ import { renderToString as renderSmall, written as writtenSmall, RUNS as SMALL_R
 import { aegVestibulo, frameSchema as boardFrame, fromFlat, toFlat, type BoardOptions } from '../src/lib/replicas/aeg-vestibulo/def';
 import { GROUPS, MODULES, ROWS } from '../src/lib/replicas/aeg-vestibulo/geometry';
 import { present as presentBoard } from '../src/lib/replicas/aeg-vestibulo/presenter';
+import { LEGEND_OUTLINES } from '../src/lib/replicas/aeg-vestibulo/legends-data';
 import { renderToString as renderBoard, written as writtenBoard } from '../src/lib/replicas/aeg-vestibulo/render';
 import { getReplica } from '../src/lib/replicas/registry';
 
@@ -107,8 +108,13 @@ describe('the concourse board', () => {
 
   it('prints its legends by mode, and is registered under an id that never changes', () => {
     const frame = fromFlat(defaults(boardFrame));
-    expect(renderBoard(frame, departures)).toContain('>Salidas<');
-    expect(renderBoard(frame, { mode: 'arrivals' } as BoardOptions)).toContain('>Procedencia<');
+    // In Univers, drawn from its outlines: no legend falls back to a font of the viewer's.
+    const out = renderBoard(frame, departures);
+    const back = renderBoard(frame, { mode: 'arrivals' } as BoardOptions);
+    expect(out).toContain(LEGEND_OUTLINES['bold:Salidas']!.d);
+    expect(back).toContain(LEGEND_OUTLINES['bold:Procedencia']!.d);
+    expect(out).not.toContain('<text');
+    expect(back).not.toContain('<text');
     expect(getReplica('aeg-vestibulo')).toBe(aegVestibulo);
     expect(aegVestibulo.selection({ mode: 'arrivals' }).events).toBe('arrivals');
   });

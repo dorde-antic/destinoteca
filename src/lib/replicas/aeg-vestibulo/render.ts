@@ -1,4 +1,5 @@
-import { aegLcd, h, helveticaWidth, layoutModules, toDocument, toDom, writable, type Placed, type VNode } from '../../hardware';
+import { aegLcd, h, helveticaWidth, layoutModules, num, toDocument, toDom, writable, type Placed, type VNode } from '../../hardware';
+import { LEGEND_OUTLINES } from './legends-data';
 import type { BoardFrame, BoardOptions, BoardRow } from './def';
 import { CRYSTAL, FRAME } from '../aeg/housing';
 import { runNodes, updateRun, type ModuleRun } from '../aeg/modules';
@@ -61,9 +62,16 @@ export function describe(frame: BoardFrame): string {
   return [...rows, frame.message ?? ''].filter(Boolean).join(' · ');
 }
 
-/** Printed text, set to the width Helvetica gives it so that it looks the same everywhere. */
+/**
+ * A printed legend, in Univers, the face of the board's printed sheet:
+ * drawn from its outlines (legends-data.ts), so that it looks the same
+ * everywhere. A legend that has none is set in Helvetica to Helvetica's
+ * width.
+ */
 function print(value: string, x: number, baseline: number, cap: number, fill: string, bold: boolean): VNode | undefined {
   if (!value) return undefined;
+  const outline = LEGEND_OUTLINES[`${bold ? 'bold' : 'regular'}:${value}`];
+  if (outline) return h('path', { d: outline.d, transform: `translate(${num(x)} ${num(baseline)}) scale(${num(cap)})`, fill });
   const size = cap / CAP;
   return h(
     'text',
