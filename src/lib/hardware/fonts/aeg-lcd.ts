@@ -42,25 +42,45 @@ import type { SegmentFont } from '../lcd-panel';
  *   right-hand triangle); the L's foot and the outer corners of O, C, D, G,
  *   B, S, J and U are cut by the arches of a and g.
  * - Many letters have a wider form, a column wider, which fills a module a
- *   word breaks out of: B C D E G I J L O P R S, b, and the hyphen.
- * - Lower case stands from band c, ascenders to the top; no descender has
- *   been seen on these modules, and they are drawn without one.
+ *   word breaks out of: B C D E G I J L O P R S, b, and the hyphen were
+ *   seen in both widths (AEG_SEEN_WIDE); the wide forms of the others are
+ *   drawn to match.
+ * - Lower case stands from band c, ascenders to the top. The column has a
+ *   descender band (h) under the line; no photograph shows it lit, but the
+ *   utility model's y runs into it, and so do the y and the comma here.
  *
- * AEG_SEEN lists the characters that can be made out in a picture and
- * AEG_RECONSTRUCTED the ones drawn to match them.
+ * Where each glyph comes from:
+ *
+ * - AEG_SEEN: characters made out in a photograph of these modules.
+ * - AEG_PATENT: characters drawn in Fig. 1 of DE 85 17 845 U1 (the M, the
+ *   y and the 2), read segment by segment.
+ * - AEG_RECONSTRUCTED: neither; drawn to match the others, in the column's
+ *   own strokes. Nothing here says they looked like this.
+ *
+ * A seen character's shape is not always read whole from its photograph:
+ * pieces the pictures are too coarse to settle (the corners of a and g, the
+ * side triangles of a thin bar) were drawn to keep the face smooth, and the
+ * whole face was checked glyph by glyph against the photographs by the
+ * archive's maintainer.
  */
 
-/** Characters legible in at least one picture. */
+/** Characters legible in at least one photograph of these modules. */
 export const AEG_SEEN = [
   'A', 'B', 'C', 'D', 'E', 'F', 'G', 'I', 'J', 'L', 'M', 'N', 'O', 'P', 'R', 'S', 'T', 'U', 'V', 'Z',
   'a', 'b', 'c', 'd', 'e', 'i', 'j', 'l', 'n', 'o', 'r', 't', 'u', 'v', 'z', 'ó',
   '0', '1', '2', '3', '4', '5', '8', ':', '-', '.', ' ',
 ] as const;
 
-/** Drawn to match the ones above, never read from a picture. */
+/** Characters seen in their wide form too. */
+export const AEG_SEEN_WIDE = ['B', 'C', 'D', 'E', 'G', 'I', 'J', 'L', 'O', 'P', 'R', 'S', 'b', '-'] as const;
+
+/** Characters drawn in Fig. 1 of the utility model DE 85 17 845 U1. */
+export const AEG_PATENT = ['M', 'y', '2'] as const;
+
+/** Drawn to match the ones above, neither photographed nor in the patent. */
 export const AEG_RECONSTRUCTED = [
   'H', 'K', 'Q', 'W', 'X', 'Y',
-  'f', 'g', 'h', 'k', 'm', 'p', 'q', 's', 'w', 'x', 'y', 'ñ', 'á', 'é', 'í', 'ú', 'ü',
+  'f', 'g', 'h', 'k', 'm', 'p', 'q', 's', 'w', 'x', 'ñ', 'á', 'é', 'í', 'ú', 'ü',
   '6', '7', '9', ',', '/', "'", '(', ')', '+',
 ] as const;
 

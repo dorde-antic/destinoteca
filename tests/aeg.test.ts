@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AEG_RECONSTRUCTED, AEG_SEEN, aegColumns, aegLcd, aegLcdCaps, de8517845, layoutModules, moduleInk, moduleWidth, type Placed } from '../src/lib/hardware';
+import { AEG_PATENT, AEG_RECONSTRUCTED, AEG_SEEN, AEG_SEEN_WIDE, aegColumns, aegLcd, aegLcdCaps, de8517845, layoutModules, moduleInk, moduleWidth, type Placed } from '../src/lib/hardware';
 import type { Service, View } from '../src/lib/model';
 import { defaults } from '../src/lib/params';
 import { aegAndenAve, optionsSchema, type AegOptions } from '../src/lib/replicas/aeg-anden-ave/def';
@@ -60,9 +60,16 @@ describe('the AEG faces', () => {
   });
 
   it('keeps what can be made out apart from what was drawn to match', () => {
-    expect(AEG_SEEN.filter((char) => (AEG_RECONSTRUCTED as readonly string[]).includes(char))).toEqual([]);
-    expect(AEG_SEEN).toContain('B');
-    expect(AEG_RECONSTRUCTED).toContain('W');
+    const grounded = new Set<string>([...AEG_SEEN, ...AEG_PATENT]);
+    const made = new Set<string>(AEG_RECONSTRUCTED);
+    expect([...made].filter((char) => grounded.has(char))).toEqual([]);
+    // Every glyph of the face is accounted for, one way or the other.
+    const all = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzáéíóúüñ0123456789:.,-/()+\''];
+    for (const char of all) if (aegColumns(char)) expect(grounded.has(char) || made.has(char), char).toBe(true);
+    for (const char of [...grounded, ...made]) if (char !== ' ') expect(aegColumns(char), char).toBeDefined();
+    // A wide form seen in a photograph belongs to a face that has one.
+    for (const char of AEG_SEEN_WIDE) expect(aegColumns(char, true), char).toBeDefined();
+    expect(AEG_PATENT).toContain('y');
   });
 
   it('writes the short modules in capitals, and the tall ones as they are given, with their accents', () => {
