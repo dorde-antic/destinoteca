@@ -22,8 +22,9 @@ import type { SegmentFont } from '../lcd-panel';
  *
  * - The top arm is band a, the E's middle arm band d, the A's crossbar band
  *   e, the foot band g.
- * - The A is four columns: its legs start under c's arch, so their tops
- *   slope, and its two middle columns rise to a point where they meet.
+ * - The A is four columns: each leg reaches up through c's arch into b's
+ *   inner triangle, so its top slopes up towards the middle, and the two
+ *   middle columns rise to a point where they meet.
  * - The V is the A turned over: its legs end in a stair of d, e and f, and
  *   its middle columns lean in to the foot.
  * - The N's middle column is a stair from b down to f.
@@ -86,7 +87,7 @@ const TB = or(T, B);
 const TMB = or(T, M, B);
 
 const GLYPHS: Record<string, Glyph> = {
-  A: g(['... ... .## ### ## ### ###', '.## ### #.. ... ## ... ...', '##. ### ..# ... ## ... ...', '... ... ##. ### ## ### ###']),
+  A: g(['... ..# .## ### ## ### ###', '.## ### #.. ... ## ... ...', '##. ### ..# ... ## ... ...', '... #.. ##. ### ## ### ###']),
   B: widen([F, TMB, '##. ### ### ... .# ### ##.']),
   C: widen([OL, TB, '##. ... ... ... .. ... ##.']),
   D: widen([F, TB, OR]),
