@@ -88,8 +88,14 @@ export const WIDTH = MARGIN * 2 + MODULES * MODULE_WIDTH + COLUMNS.slice(0, -1).
 export const rowTop = (row: number): number => HEADER + row * (MODULE_HEIGHT + ROW_GAP);
 export const HEIGHT = rowTop(ROWS - 1) + MODULE_HEIGHT + BOTTOM;
 
-/** The printed header: baselines and sizes, in C, read in the close shot of Atocha. */
-export const TITLE = { baseline: 10.6 * C, cap: 6.7 * C, x: 3.9 * C };
-export const TITLE_EN = { cap: 3.0 * C, x: 53 * C };
+/**
+ * The printed header: baselines and sizes, in C, read in the close shot of
+ * Atocha. The title is sized by its length in that shot, measured against
+ * the distance from «Tren» to «Destino»: «Salidas» takes 0.96 of it and
+ * «DEPARTURES» 0.93, whose capitals then stand as tall as the headings', as
+ * the shot shows them.
+ */
+export const TITLE = { baseline: 10.6 * C, cap: 8.0 * C, x: 3.9 * C };
+export const TITLE_EN = { cap: 4.0 * C, x: 53 * C };
 export const HEADING = { baseline: 18.9 * C, cap: 3.9 * C };
 export const HEADING_EN = { baseline: 23 * C, cap: 1.7 * C };
