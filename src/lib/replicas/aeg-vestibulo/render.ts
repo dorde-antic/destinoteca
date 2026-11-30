@@ -4,7 +4,7 @@ import type { BoardFrame, BoardOptions, BoardRow } from './def';
 import { CRYSTAL, FRAME } from '../aeg/housing';
 import { runNodes, updateRun, type ModuleRun } from '../aeg/modules';
 import {
-  COLUMNS, GROUP_X, GROUPS, HEADING, HEADING_EN, HEIGHT, LAYOUT, MARGIN, MODULE, MODULE_HEIGHT, MODULES, ROWS, rowTop, SEAM, TITLE, TITLE_EN, WIDTH, type Column,
+  BORDER, COLUMNS, GROUP_X, GROUPS, HEADING, HEADING_EN, HEIGHT, LAYOUT, MARGIN, MODULE, MODULE_HEIGHT, MODULES, ROWS, rowTop, SEAM, TITLE, TITLE_EN, WIDTH, type Column,
 } from './geometry';
 
 const FONT = 'Helvetica, Arial, Liberation Sans, sans-serif';
@@ -18,7 +18,7 @@ const GREY = '#6d7689';
 /** The modules' dark edges, where two meet and at the ends of a group. */
 const EDGE = '#909284';
 /**
- * The strips between two groups and between two rows: grey, between the
+ * The strips between two groups and between two rows, and round them all: grey, between the
  * face and the modules' glass, about a third of the way from the glass to
  * the face (0.30 in the Atocha photograph) and a little cooler than either.
  */
@@ -105,7 +105,13 @@ function scene(frame: BoardFrame, options: BoardOptions, refs?: SVGElement[][][]
   return [
     h('rect', { x: 0.4, y: 0.4, width: WIDTH - 0.8, height: HEIGHT - 0.8, fill: FACE, stroke: FACE_EDGE, 'stroke-width': 0.8 }),
     h('g', { 'font-family': FONT }, header(options)),
-    h('rect', { x: MARGIN, y: rowTop(0), width: WIDTH - 2 * MARGIN, height: rowTop(ROWS - 1) + MODULE_HEIGHT - rowTop(0), fill: GRID }),
+    h('rect', {
+      x: MARGIN - BORDER,
+      y: rowTop(0) - BORDER,
+      width: WIDTH - 2 * MARGIN + 2 * BORDER,
+      height: rowTop(ROWS - 1) + MODULE_HEIGHT - rowTop(0) + 2 * BORDER,
+      fill: GRID,
+    }),
     ...RUNS.flatMap((runs, row) => runs.flatMap((run, i) => runNodes(run, text[row]?.[i] ?? [], CRYSTAL, refs?.[row]?.[i]))),
   ];
 }

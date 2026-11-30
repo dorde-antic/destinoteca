@@ -53,6 +53,13 @@ export const GROUP_GAP = 1.65 * C;
 export const SEAM = 0.45 * C;
 export const ROW_GAP = 1.35 * C;
 /**
+ * The grey strip round the whole of the modules. In the Atocha photograph it
+ * is about as wide as the strip between two rows at the left and at the
+ * bottom; it is drawn narrower, as the English headings stand close above
+ * the modules.
+ */
+export const BORDER = 0.6 * C;
+/**
  * The modules of a group meet at a thin dark line, which keeps nothing
  * apart: two characters on either side of it keep one blank column between
  * them, as they would inside a module.
