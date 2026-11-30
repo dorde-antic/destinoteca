@@ -47,10 +47,10 @@ export const MODULE: ModuleSpec = { columns: 24, colPitch: PITCH, capHeight: CAP
 export const MODULE_WIDTH = MODULE.columns * MODULE.colPitch;
 export const MODULE_HEIGHT = MODULE.marginTop + MODULE.capHeight + MODULE.marginBottom;
 
-/** The strip of sheet between two rows, and the line between two modules: a hairline cut from their glass, narrower than the glass outside their last columns, and the sheet they stand apart by (about half a column pitch in all, so that the modules read apart). */
+/** The strip of sheet between two rows, and the line between two modules: a hairline cut from their glass, narrower than the glass outside their last columns, and the sheet they stand apart by (about a column pitch in all, so that the characters on either side do not read as one word: a choice for legibility, not a measure). */
 export const ROW_GAP = 0.6 * C;
 export const SEAM = 0.1 * C;
-export const SPREAD = 0.45 * C;
+export const SPREAD = 0.95 * C;
 /** The sheet past the modules, inside its line. */
 export const SHEET_PAD = { x: 0.4 * C, top: 0.6 * C, bottom: 2 * C };
 

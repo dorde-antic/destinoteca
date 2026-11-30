@@ -35,8 +35,9 @@ import type { ModuleSpec } from '../../hardware';
  *   drawing of the utility model DE 85 17 845 U1 has it. The light line
  *   where two modules of a row meet is at the limit of what the photographs
  *   resolve (no more than half a column pitch in the print of the Talgo
- *   200 at Atocha). It is drawn about half a column pitch wide, the most
- *   those prints allow, so that the modules read apart.
+ *   200 at Atocha). It is drawn about a column pitch wide, wider than
+ *   that, so that the characters on either side of it do not read as one
+ *   word: a choice for legibility, not a measure.
  *
  * No unit has been measured: there are no sizes here, only proportions.
  */
@@ -68,7 +69,7 @@ export const TALL: ModuleSpec = {
  */
 export const ROW_GAP = 0.5 * U;
 export const SEAM = 0.1 * U;
-export const SPREAD = 0.5 * U;
+export const SPREAD = 0.95 * U;
 
 /** The glass past the modules: at each side, above and below. */
 export const PAD_X = 3.5 * U;
