@@ -45,6 +45,13 @@ import type { SegmentFont } from '../lcd-panel';
  *   word breaks out of: B C D E G I J L O P R S, b, and the hyphen were
  *   seen in both widths (AEG_SEEN_WIDE); the wide forms of the others are
  *   drawn to match.
+ * - In the modules that write capitals only, T and A stand with no blank
+ *   column between them, either way round: the T's arm runs over the A's
+ *   sloping top. «TALGO 200» on the Atocha photograph of the Talgo 200
+ *   fills one module of 33 columns, which it does only so (the
+ *   maintainer's reading of that print). The modules that write lower case
+ *   too keep them apart, as «DATOS» on the Atocha board shows. No other
+ *   pair is known to be set closer.
  * - Lower case stands from band c, ascenders to the top. The column has a
  *   descender band (h) under the line; no photograph shows it lit, but the
  *   utility model's y runs into it, and so do the y and the comma here.
@@ -241,7 +248,11 @@ for (const [char, base, mark] of [
   TABLE.set(char, { ordinary, wide: undefined });
 }
 
-function face(id: string, upper: boolean, space: number): SegmentFont {
+/** Pairs of a word set with no blank column between them, in the capitals-only modules. */
+export const AEG_KERNED = ['TA', 'AT'] as const;
+const KERNED = new Set<string>(AEG_KERNED);
+
+function face(id: string, upper: boolean, space: number, kerned: ReadonlySet<string> = new Set()): SegmentFont {
   const lower = (char: string) => (upper && char !== char.toUpperCase() ? undefined : TABLE.get(char));
   return {
     id,
@@ -250,11 +261,12 @@ function face(id: string, upper: boolean, space: number): SegmentFont {
     glyph: (char) => lower(char)?.ordinary,
     wide: (char) => lower(char)?.wide,
     fold: folder(upper),
+    kern: (left, right) => (kerned.has(left + right) ? 0 : 1),
   };
 }
 
 /** The modules that write capitals only: the platform display's two lower rows and the small display. */
-export const aegLcdCaps = face('aeg-lcd-caps', true, 1);
+export const aegLcdCaps = face('aeg-lcd-caps', true, 1, KERNED);
 /** The modules that write lower case too: the platform display's top row and the concourse boards. */
 export const aegLcd = face('aeg-lcd', false, 3);
 

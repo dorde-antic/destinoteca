@@ -93,6 +93,8 @@ export interface SegmentFont {
   wide(char: string): readonly string[] | undefined;
   /** Text as the modules would spell it (case, accents they lack). */
   fold(text: string): string;
+  /** Blank columns between two characters of a word, where a pair is set closer than `spacing`. */
+  kern?(left: string, right: string): number;
 }
 
 /** Where one character goes: its module, the column it starts at inside it, and which of its forms. */
@@ -108,13 +110,17 @@ export const columnsOf = (font: SegmentFont, placed: Pick<Placed, 'char' | 'wide
 
 const widthOf = (font: SegmentFont, char: string): number => font.glyph(char)?.length ?? 0;
 
+/** Blank columns between two characters of one word. */
+const between = (font: SegmentFont, left: string, right: string): number => font.kern?.(left, right) ?? font.spacing;
+
 /**
  * A text laid out over a run of modules, as the photographs show the
  * controller doing it.
  *
- * Characters follow one another one blank column apart, each in its
- * ordinary form. A word that does not fit in what is left of a module, but
- * would fit in a whole one, starts the next module («VIAJE | INAGUR…»). A
+ * Characters follow one another one blank column apart (some pairs of a
+ * word closer, as the face's `kern` says), each in its ordinary form. A
+ * word that does not fit in what is left of a module, but would fit in a
+ * whole one, starts the next module («VIAJE | INAGUR…»). A
  * word too long for that is broken at the last character that fits, and the
  * module it breaks out of is then filled to its last column by giving its
  * characters their wider forms, from the left, one after another, as far as
@@ -145,20 +151,23 @@ export function layoutModules(text: string, font: SegmentFont, columns: number, 
     const chars = Array.from(token).filter((char) => font.glyph(char));
     if (chars.length === 0) continue;
     let begun = false;
+    let previous: string | undefined;
     for (const char of chars) {
       const w = widthOf(font, char);
-      const gap = at > 0 ? font.spacing : 0;
-      if (at + gap + w > columns) {
+      const gap = () => (at === 0 ? 0 : previous === undefined ? font.spacing : between(font, previous, char));
+      if (at + gap() + w > columns) {
         // A module is broken out of only if the word began in it.
         if (begun) broken.add(module);
         module++;
         at = 0;
+        previous = undefined;
         if (module >= modules) break;
       }
-      const start = at + (at > 0 ? font.spacing : 0);
+      const start = at + gap();
       out.push({ char, module, at: start, wide: false });
       at = start + w;
       begun = true;
+      previous = char;
     }
   }
   for (const m of broken) justify(out.filter((p) => p.module === m), font, columns);

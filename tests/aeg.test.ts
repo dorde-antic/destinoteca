@@ -91,6 +91,19 @@ describe('text over the modules', () => {
     expect(modules(layoutModules('DESTINO', aegLcd, 24, 2), 2)).toEqual(['D+E+S+TIN', 'O']);
   });
 
+  it('sets T and A with no blank column between them, so that «TALGO 200» fills one module', () => {
+    const placed = layoutModules('TALGO 200', aegLcdCaps, 33, 2);
+    expect(modules(placed, 2)).toEqual(['TALGO200', '']);
+    const [t, a, l] = placed;
+    expect(a!.at).toBe(t!.at + aegLcdCaps.glyph('T')!.length);
+    expect(l!.at).toBe(a!.at + aegLcdCaps.glyph('A')!.length + 1);
+    const last = placed[placed.length - 1]!;
+    expect(last.at + aegLcdCaps.glyph('0')!.length).toBe(33);
+    expect(layoutModules('AT', aegLcdCaps, 33, 1)[1]!.at).toBe(4);
+    // The modules that write lower case keep them apart: «DATOS» on the Atocha board.
+    expect(layoutModules('AT', aegLcd, 19, 1)[1]!.at).toBe(5);
+  });
+
   it('fills a broken module to its last column', () => {
     for (const p of [layoutModules('BADAJOZ', aegLcdCaps, 24, 2)]) {
       const first = p.filter((q) => q.module === 0);
