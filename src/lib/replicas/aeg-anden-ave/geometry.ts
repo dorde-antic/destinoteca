@@ -35,9 +35,9 @@ import type { ModuleSpec } from '../../hardware';
  *   drawing of the utility model DE 85 17 845 U1 has it. The light line
  *   where two modules of a row meet is at the limit of what the photographs
  *   resolve (no more than half a column pitch in the print of the Talgo
- *   200 at Atocha). It is drawn about a column pitch wide, wider than
- *   that, so that the characters on either side of it do not read as one
- *   word: a choice for legibility, not a measure.
+ *   200 at Atocha). It is drawn about a column pitch wide, as the
+ *   photograph of the smaller unit at Ciudad Real shows its own (0.9 of a
+ *   column pitch), and as wide as the strip between two rows.
  *
  * No unit has been measured: there are no sizes here, only proportions.
  */
@@ -50,31 +50,39 @@ const SEGMENT = 0.87;
 /** Every module is as wide as 35 U. */
 const WIDE = 35 * U;
 
+/**
+ * Where two modules meet, side by side or one above the other, the sheet
+ * shows between them as wide as a column pitch of the lower rows. Above and
+ * below, that strip is taken from the glass outside the bands
+ * (`TRIM` from each side), so that the bands stay where they were
+ * measured. Side by side it is a hairline cut from the two glasses,
+ * narrower than the glass outside their last columns, and the sheet they
+ * stand apart by.
+ */
+export const JOIN = 1.05 * U;
+export const ROW_GAP = JOIN;
+export const SEAM = 0.1 * U;
+export const SPREAD = JOIN - SEAM;
+/** The strip as drawn before, between two rows (0.5 U), and half what it grew by. */
+const TRIM = (JOIN - 0.5 * U) / 2;
+
 /** The two rows below: 33 columns, capitals 4.7 columns tall, the band high in the module. */
-export const SHORT: ModuleSpec = { columns: 33, colPitch: WIDE / 33, capHeight: 5 * U, segment: SEGMENT, marginTop: 1.75 * U, marginBottom: 2.75 * U };
+export const SHORT: ModuleSpec = { columns: 33, colPitch: WIDE / 33, capHeight: 5 * U, segment: SEGMENT, marginTop: 1.75 * U - TRIM, marginBottom: 2.75 * U - TRIM };
 /** The top row: 24 columns, capitals 5.2 columns tall, the band in the middle of a taller module. */
 export const TALL: ModuleSpec = {
   columns: 24,
   colPitch: WIDE / 24,
   capHeight: 5.21 * (WIDE / 24),
   segment: SEGMENT,
-  marginTop: 3.5 * U,
-  marginBottom: 3.65 * U,
+  marginTop: 3.5 * U - TRIM,
+  marginBottom: 3.65 * U - TRIM,
 };
 
-/**
- * The strip of sheet between two rows of modules, and the line between two
- * modules of a row: a hairline cut from their glass, narrower than the
- * glass outside their last columns, and the sheet they stand apart by.
- */
-export const ROW_GAP = 0.5 * U;
-export const SEAM = 0.1 * U;
-export const SPREAD = 0.95 * U;
 
 /** The glass past the modules: at each side, above and below. */
 export const PAD_X = 3.5 * U;
-export const PAD_TOP = 5.25 * U;
-export const PAD_BOTTOM = 5.25 * U;
+export const PAD_TOP = 5.25 * U + TRIM;
+export const PAD_BOTTOM = 5.25 * U + TRIM;
 
 export const MODULE_WIDTH = SHORT.columns * SHORT.colPitch;
 const tallHeight = TALL.marginTop + TALL.capHeight + TALL.marginBottom;

@@ -40,19 +40,32 @@ import type { ModuleSpec } from '../../hardware';
 /** The column pitch, in the drawing's units. */
 export const C = 3;
 
-/** 24 columns in the width 25 C, capitals 5.2 columns tall, in a module as tall as 10.4 C, the band 1.9 C from its top. */
+/** 24 columns in the width 25 C, capitals 5.2 columns tall, in a module 10.4 C tall with the band 1.9 C below its top, less what `TRIM` gives the strip between rows. */
 const PITCH = (25 * C) / 24;
 const CAP = 5.23 * PITCH;
-export const MODULE: ModuleSpec = { columns: 24, colPitch: PITCH, capHeight: CAP, segment: 0.87, marginTop: 1.9 * C, marginBottom: 10.4 * C - CAP - 1.9 * C };
+
+/**
+ * Where two modules meet, side by side or one above the other, the sheet
+ * shows between them about a column pitch wide (0.9 of one, between the
+ * two modules of a row in the photograph). Between two rows that strip is
+ * taken from the glass outside the bands (`TRIM` from each side), so that
+ * the bands stay where they were measured; side by side it is a hairline
+ * cut from the two glasses, narrower than the glass outside their last
+ * columns, and the sheet they stand apart by.
+ */
+export const JOIN = 1.05 * C;
+export const ROW_GAP = JOIN;
+export const SEAM = 0.1 * C;
+export const SPREAD = JOIN - SEAM;
+/** Half of what the strip between two rows grew by, from the 0.6 C drawn before. */
+const TRIM = (JOIN - 0.6 * C) / 2;
+
+export const MODULE: ModuleSpec = { columns: 24, colPitch: PITCH, capHeight: CAP, segment: 0.87, marginTop: 1.9 * C - TRIM, marginBottom: 10.4 * C - CAP - 1.9 * C - TRIM };
 export const MODULE_WIDTH = MODULE.columns * MODULE.colPitch;
 export const MODULE_HEIGHT = MODULE.marginTop + MODULE.capHeight + MODULE.marginBottom;
 
-/** The strip of sheet between two rows, and the line between two modules: a hairline cut from their glass, narrower than the glass outside their last columns, and the sheet they stand apart by (about a column pitch in all, so that the characters on either side do not read as one word: a choice for legibility, not a measure). */
-export const ROW_GAP = 0.6 * C;
-export const SEAM = 0.1 * C;
-export const SPREAD = 0.95 * C;
 /** The sheet past the modules, inside its line. */
-export const SHEET_PAD = { x: 0.4 * C, top: 0.6 * C, bottom: 2 * C };
+export const SHEET_PAD = { x: 0.4 * C, top: 0.6 * C + TRIM, bottom: 2 * C + TRIM };
 
 export const SHEET_WIDTH = 2 * MODULE_WIDTH + SPREAD + 2 * SHEET_PAD.x;
 export const SHEET_HEIGHT = 4 * MODULE_HEIGHT + 3 * ROW_GAP + SHEET_PAD.top + SHEET_PAD.bottom;
