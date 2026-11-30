@@ -69,8 +69,8 @@ y debajo, un margen de otro tono.
 
 Un módulo no escribe con puntos, sino con columnas de segmentos iguales,
 separadas por una raya fina. Varias columnas juntas forman una letra, y cada
-letra ocupa las que necesita: la I una, la mayoría tres, la A cuatro, la M
-cinco. Los segmentos de una columna se tocan, y encendidos juntos se ven como
+letra ocupa las que necesita: la I una, la mayoría tres, la A y la M
+cuatro. Los segmentos de una columna se tocan, y encendidos juntos se ven como
 una sola pieza. No todos se separan por rayas horizontales: algunos lo hacen
 por diagonales o por arcos, y así salen los hombros de la A, el pie de la V,
 el trazo central de la N y de la Z o las esquinas redondeadas de la O.
