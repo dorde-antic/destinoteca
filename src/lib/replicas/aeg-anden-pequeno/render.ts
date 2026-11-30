@@ -4,12 +4,12 @@ import { aegLogo, aegLogoWidth } from '../aeg/aeg-logo';
 import { CRYSTAL, frameBack, frameFront, MARK, SHEET } from '../aeg/housing';
 import { runNodes, updateRun, type ModuleRun } from '../aeg/modules';
 import {
-  GLASS_AT, GLASS_HEIGHT, GLASS_WIDTH, HEIGHT, INNER_RADIUS, MARK_HEIGHT, MARK_RIGHT, MODULE, OPENING_LINE, RADIUS, ROWS, SEAM, SHEET_AT, SHEET_HEIGHT,
+  GLASS_AT, GLASS_HEIGHT, GLASS_WIDTH, HEIGHT, INNER_RADIUS, MARK_HEIGHT, MARK_RIGHT, MODULE, OPENING_LINE, RADIUS, ROWS, SEAM, SHEET_AT, SPREAD, SHEET_HEIGHT,
   SHEET_WIDTH, WIDTH, BEZEL, C,
 } from './geometry';
 
 /** The four rows of modules. */
-export const RUNS: ModuleRun[] = ROWS.map((row) => ({ spec: MODULE, font: aegLcdCaps, x: row.x, y: row.y, count: row.count, seam: SEAM }));
+export const RUNS: ModuleRun[] = ROWS.map((row) => ({ spec: MODULE, font: aegLcdCaps, x: row.x, y: row.y, count: row.count, seam: SEAM, spread: SPREAD }));
 
 /** The glass round the sheet is a touch greyer than the sheet. */
 const GLASS = '#dddcd2';

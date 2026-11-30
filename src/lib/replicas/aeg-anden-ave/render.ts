@@ -5,7 +5,7 @@ import { CRYSTAL, frameBack, frameFront, MARK, SHEET } from '../aeg/housing';
 import { fields, runNodes, updateRun, type ModuleRun } from '../aeg/modules';
 import {
   BEZEL, BOARD_WIDTH, CLOCK_WIDTH, GAP, GLASS_AT, GLASS_HEIGHT, GLASS_WIDTH, HEIGHT, INNER_RADIUS, MARK_HEIGHT, MARK_RIGHT, MODULES, OPENING_LINE,
-  PAD_X, RADIUS, ROW_TOPS, SEAM, SHORT, TALL, WIDTH,
+  PAD_X, RADIUS, ROW_TOPS, SEAM, SHORT, SPREAD, TALL, WIDTH,
 } from './geometry';
 import { clockBox } from './clock';
 
@@ -17,6 +17,7 @@ export const RUNS: ModuleRun[] = ROW_TOPS.map((top, i) => ({
   y: GLASS_AT.y + top,
   count: MODULES,
   seam: SEAM,
+  spread: SPREAD,
 }));
 
 const layoutOf = (run: ModuleRun) => (text: string, modules: number): Placed[] => layoutModules(text, run.font, writable(run.spec), modules);

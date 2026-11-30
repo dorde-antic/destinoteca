@@ -47,13 +47,14 @@ export const MODULE: ModuleSpec = { columns: 24, colPitch: PITCH, capHeight: CAP
 export const MODULE_WIDTH = MODULE.columns * MODULE.colPitch;
 export const MODULE_HEIGHT = MODULE.marginTop + MODULE.capHeight + MODULE.marginBottom;
 
-/** The strip of sheet between two rows, and the hairline between two modules. */
+/** The strip of sheet between two rows, and the line between two modules: a hairline cut from their glass, narrower than the glass outside their last columns, and the sheet they stand apart by (about half a column pitch in all, so that the modules read apart). */
 export const ROW_GAP = 0.6 * C;
-export const SEAM = 0.3 * C;
+export const SEAM = 0.1 * C;
+export const SPREAD = 0.45 * C;
 /** The sheet past the modules, inside its line. */
 export const SHEET_PAD = { x: 0.4 * C, top: 0.6 * C, bottom: 2 * C };
 
-export const SHEET_WIDTH = 2 * MODULE_WIDTH + 2 * SHEET_PAD.x;
+export const SHEET_WIDTH = 2 * MODULE_WIDTH + SPREAD + 2 * SHEET_PAD.x;
 export const SHEET_HEIGHT = 4 * MODULE_HEIGHT + 3 * ROW_GAP + SHEET_PAD.top + SHEET_PAD.bottom;
 
 /** The glass around the sheet. */
@@ -73,7 +74,7 @@ export const SHEET_AT = { x: GLASS_AT.x + (GLASS_WIDTH - SHEET_WIDTH) / 2, y: GL
 
 /** The top-left corner of each row's first module: the top one centred. */
 export const ROWS = [0, 1, 2, 3].map((i) => ({
-  x: SHEET_AT.x + SHEET_PAD.x + (i === 0 ? MODULE_WIDTH / 2 : 0),
+  x: SHEET_AT.x + SHEET_PAD.x + (i === 0 ? (MODULE_WIDTH + SPREAD) / 2 : 0),
   y: SHEET_AT.y + SHEET_PAD.top + i * (MODULE_HEIGHT + ROW_GAP),
   count: i === 0 ? 1 : 2,
 }));

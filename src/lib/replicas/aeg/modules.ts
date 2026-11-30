@@ -12,8 +12,13 @@ export interface ModuleRun {
   x: number;
   y: number;
   count: number;
-  /** The hairline between two modules. */
+  /** The hairline between two modules, cut from the edges of their glass. */
   seam: number;
+  /**
+   * Sheet left between two modules besides the hairline: the modules stand
+   * this much further apart, and what they write moves with them.
+   */
+  spread?: number;
   /**
    * What shows in that hairline, and at the run's two ends: by default
    * whatever is drawn behind the run; a colour here is the modules' own
@@ -23,9 +28,9 @@ export interface ModuleRun {
 }
 
 /** The left edge of module `i` of a run. */
-export const moduleX = (run: ModuleRun, i: number): number => run.x + i * moduleWidth(run.spec);
+export const moduleX = (run: ModuleRun, i: number): number => run.x + i * (moduleWidth(run.spec) + (run.spread ?? 0));
 
-export const runWidth = (run: ModuleRun): number => run.count * moduleWidth(run.spec);
+export const runWidth = (run: ModuleRun): number => run.count * moduleWidth(run.spec) + (run.count - 1) * (run.spread ?? 0);
 
 /** What the run writes, module by module. */
 function inks(run: ModuleRun, placed: readonly Placed[]): string[] {

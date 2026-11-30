@@ -35,7 +35,8 @@ import type { ModuleSpec } from '../../hardware';
  *   drawing of the utility model DE 85 17 845 U1 has it. The light line
  *   where two modules of a row meet is at the limit of what the photographs
  *   resolve (no more than half a column pitch in the print of the Talgo
- *   200 at Atocha); it is kept a hairline.
+ *   200 at Atocha). It is drawn about half a column pitch wide, the most
+ *   those prints allow, so that the modules read apart.
  *
  * No unit has been measured: there are no sizes here, only proportions.
  */
@@ -60,9 +61,14 @@ export const TALL: ModuleSpec = {
   marginBottom: 3.65 * U,
 };
 
-/** The strip of sheet between two rows of modules, and the hairline between two modules of a row. */
+/**
+ * The strip of sheet between two rows of modules, and the line between two
+ * modules of a row: a hairline cut from their glass, narrower than the
+ * glass outside their last columns, and the sheet they stand apart by.
+ */
 export const ROW_GAP = 0.5 * U;
-export const SEAM = 0.3 * U;
+export const SEAM = 0.1 * U;
+export const SPREAD = 0.5 * U;
 
 /** The glass past the modules: at each side, above and below. */
 export const PAD_X = 3.5 * U;
@@ -76,7 +82,7 @@ const shortHeight = SHORT.marginTop + SHORT.capHeight + SHORT.marginBottom;
 /** The top of each row of modules, from the glass's top edge. */
 export const ROW_TOPS = [PAD_TOP, PAD_TOP + tallHeight + ROW_GAP, PAD_TOP + tallHeight + shortHeight + 2 * ROW_GAP] as const;
 
-export const GLASS_WIDTH = MODULES * MODULE_WIDTH + 2 * PAD_X;
+export const GLASS_WIDTH = MODULES * MODULE_WIDTH + (MODULES - 1) * SPREAD + 2 * PAD_X;
 export const GLASS_HEIGHT = ROW_TOPS[2] + shortHeight + PAD_BOTTOM;
 
 /**
