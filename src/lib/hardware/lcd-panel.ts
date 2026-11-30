@@ -1,39 +1,31 @@
 import { h, num, type VNode } from './svg';
-import type { ProportionalFont } from './fonts/proportional';
+import { de8517845Segments, readColumn } from './de8517845';
+import type { Point } from './geascript/types';
 
 /**
  * Liquid-crystal modules whose characters are written in columns of
  * segments, as against lcd-modules.ts, where one glass holds one character.
  *
  * A module is a strip of glass with a band that writes, a margin above and
- * below it in a slightly different shade, and a row of columns across the
- * band. Each column is a stack of segments, one per row, that touch one
- * another: lit together they read as one bar, while the columns stay apart.
- * So a vertical stroke is a continuous bar and a horizontal one a row of
- * separate dots, which is how these characters look in every photograph.
- * A run of lit segments does not always end square: it can end cut on the
- * diagonal of a segment, so that strokes that lean are made of pieces a
- * column wide: the sloping shoulders of the A, the foot of the V, the middle of the N
- * and the Z show it, in a close shot in a film of the Fundación de los
- * Ferrocarriles Españoles and in the stills of the small display.
+ * below it in a slightly different shade, and a row of identical columns
+ * across the band, a narrow clear strip between two of them. Each column is
+ * the one of Licentia's (AEG's) utility model DE 85 17 845 U1 of 1985
+ * (see de8517845/): 22 segments in eight bands, some cut by diagonals and
+ * pointed arches, so that strokes that lean or curve are made of pieces a
+ * column wide. Lit together, the segments of a column read as one shape:
+ * the cuts between them are too fine to see in any photograph.
  *
- * Reconciled over all the pictures, the cuts fall in every row and both
- * ways within one row (the A needs one in each direction in neighbouring
- * columns), and a character starts at any column, so one column must be
- * able to show either. Most cuts run over two segments, a column across in
- * two rows: that is what makes the inner strokes of the V and the A, and the
- * middle of the N, look slanted although each piece stays in its column.
- * The column drawn here can be cut along a diagonal over one segment or over
- * two, either way; the pieces of a segment touch, as the segments do, and
- * lit together read as one. Which cuts a real column has cannot all be
- * counted in a picture: this is a reconstruction.
+ * The column is the model's: the heights of its bands put the E's middle
+ * arm, the A's crossbar and the foot of the letters where the photographs
+ * of the AVE's modules put them, and its pitch is as wide for its height.
+ * That the modules were built to it is what the measures suggest, not
+ * what a document says.
  *
- * The columns of two modules side by side keep one pitch, and every column
- * can write; but in every picture the controller leaves the first column of
- * each module blank, so that two modules never write against each other.
- * Text runs from module to module, a character never straddling two; the
- * controller fills the modules as described at `layoutModules`, over the
- * columns after that first one.
+ * The columns of two modules butted together keep one pitch, and every
+ * column writes; the strip between two modules is as narrow as the one
+ * between two columns. Text runs from module to module, a character never
+ * straddling two; the controller fills the modules as described at
+ * `layoutModules`.
  *
  * Nothing here lights. The crystal is dark where it is switched and every
  * other part is its own flat colour.
@@ -42,14 +34,11 @@ import type { ProportionalFont } from './fonts/proportional';
 export interface ModuleSpec {
   /** Columns of the module, every one of which can write. */
   columns: number;
-  /** Columns the controller leaves blank at the head of every module: one in every picture. */
-  lead: number;
-  rows: number;
   /** Horizontal distance between two columns, in the drawing's units. */
   colPitch: number;
-  /** Height of one segment: the segments of a column touch. */
-  rowPitch: number;
-  /** Width of a segment, as a share of the column pitch. */
+  /** Height of a capital: the column's bands a to g. The descender (h) is not on these modules' glass. */
+  capHeight: number;
+  /** Width of a column's segments, as a share of the column pitch. */
   segment: number;
   /** Glass above and below the band that writes. */
   marginTop: number;
@@ -73,9 +62,9 @@ export interface Box {
 }
 
 export const moduleWidth = (spec: ModuleSpec): number => spec.columns * spec.colPitch;
-/** The columns the controller writes in, after the ones it leaves blank. */
-export const writable = (spec: ModuleSpec): number => spec.columns - spec.lead;
-export const bandHeight = (spec: ModuleSpec): number => spec.rows * spec.rowPitch;
+/** The columns the controller writes in: all of them. */
+export const writable = (spec: ModuleSpec): number => spec.columns;
+export const bandHeight = (spec: ModuleSpec): number => spec.capHeight;
 export const moduleHeight = (spec: ModuleSpec): number => spec.marginTop + bandHeight(spec) + spec.marginBottom;
 
 /** The module's glass with its top-left corner at `at`, and the band inside it. */
@@ -87,24 +76,23 @@ export function moduleBoxes(spec: ModuleSpec, at: { x: number; y: number }): { g
 // --- Faces ---------------------------------------------------------------------
 
 /**
- * A face for these modules: every glyph has its ordinary form, and some have
- * a wider one, which the controller uses to fill a module that a word runs
- * out of (see `layoutModules`).
+ * A face for these modules: every glyph is a list of columns, each a string
+ * of the column's 22 segments (see de8517845/), and some glyphs have a wider
+ * form, which the controller uses to fill a module that a word runs out of
+ * (see `layoutModules`).
  */
-export interface SegmentFont extends ProportionalFont {
+export interface SegmentFont {
+  id: string;
+  /** Blank columns between two characters. */
+  spacing: number;
+  /** Columns of a space, not counting the spacing on either side. */
+  space: number;
+  /** The columns of the ordinary form, or undefined for a character the face lacks. */
+  glyph(char: string): readonly string[] | undefined;
   /** The wider form, when the glyph has one. */
-  wide(char: string): number[] | undefined;
-  /**
-   * The glyph's rows, one character per segment: `#` lit whole, `.` not lit;
-   * for a segment split by its own diagonal, the half that is lit: `J` ◢,
-   * `L` ◣, `7` ◥, `F` ◤; and for a diagonal that runs over two segments, the
-   * part of each that is lit: `d` `j` (rising, on the right), `f` `p`
-   * (rising, on the left), `y` `q` (falling, on the right), `b` `l`
-   * (falling, on the left), upper segment first; and for a segment with a
-   * corner cut off, which corner: `r` top left, `s` top right, `t` bottom
-   * left, `u` bottom right. Without it every lit segment is lit whole.
-   */
-  shape?(char: string, wide: boolean): string[] | undefined;
+  wide(char: string): readonly string[] | undefined;
+  /** Text as the modules would spell it (case, accents they lack). */
+  fold(text: string): string;
 }
 
 /** Where one character goes: its module, the column it starts at inside it, and which of its forms. */
@@ -115,7 +103,7 @@ export interface Placed {
   wide: boolean;
 }
 
-export const columnsOf = (font: SegmentFont, placed: Pick<Placed, 'char' | 'wide'>): number[] | undefined =>
+export const columnsOf = (font: SegmentFont, placed: Pick<Placed, 'char' | 'wide'>): readonly string[] | undefined =>
   (placed.wide ? font.wide(placed.char) : undefined) ?? font.glyph(placed.char);
 
 const widthOf = (font: SegmentFont, char: string): number => font.glyph(char)?.length ?? 0;
@@ -130,11 +118,12 @@ const widthOf = (font: SegmentFont, char: string): number => font.glyph(char)?.l
  * word too long for that is broken at the last character that fits, and the
  * module it breaks out of is then filled to its last column by giving its
  * characters their wider forms, from the left, one after another, as far as
- * they go: «REGION|A», «BADAJ|OZ», «DESTIN|O SEVI|LLA SJ». The last module a
- * text reaches, and one a word leaves before writing anything in it
- * («VIAJE | INAGUR|AL»), keep the ordinary forms.
+ * they go: «REGION|A», «BADAJ|OZ». The last module a text reaches, and one a
+ * word leaves before writing anything in it, keep the ordinary forms.
  * No character is ever drawn across two modules; what does not fit in the
- * last one is not written.
+ * last one is not written. Some lines in the photographs break otherwise
+ * (the notice of the Atocha board writes four characters to a module): this
+ * is the rule most of them follow, not all.
  */
 export function layoutModules(text: string, font: SegmentFont, columns: number, modules: number): Placed[] {
   const out: Placed[] = [];
@@ -193,91 +182,61 @@ function justify(placed: Placed[], font: SegmentFont, columns: number): void {
   }
 }
 
-/**
- * What part of a segment is lit, by the character that stands for it in a
- * glyph: its outline down the left side and down the right, as points
- * across and down the segment, from 0 to 1.
- */
-type Outline = { left: readonly (readonly [number, number])[]; right: readonly (readonly [number, number])[] };
-const edges = (left: [number, number][], right: [number, number][]): Outline => ({ left, right });
-const CELLS: Record<string, Outline> = {
-  '#': edges([[0, 0], [0, 1]], [[1, 0], [1, 1]]),
-  // Half of a segment, on one side of its own diagonal.
-  J: edges([[1, 0], [0, 1]], [[1, 0], [1, 1]]), // ◢
-  L: edges([[0, 0], [0, 1]], [[0, 0], [1, 1]]), // ◣
-  7: edges([[0, 0], [1, 1]], [[1, 0], [1, 1]]), // ◥
-  F: edges([[0, 0], [0, 1]], [[1, 0], [0, 1]]), // ◤
-  // Part of a diagonal that runs over two segments, rising to the right (/):
-  // the upper segment and the lower, lit on its right or on its left.
-  d: edges([[1, 0], [0.5, 1]], [[1, 0], [1, 1]]),
-  j: edges([[0.5, 0], [0, 1]], [[1, 0], [1, 1]]),
-  f: edges([[0, 0], [0, 1]], [[1, 0], [0.5, 1]]),
-  p: edges([[0, 0], [0, 1]], [[0.5, 0], [0, 1]]),
-  // And falling to the right (\\): upper and lower, lit on the right or on the left.
-  y: edges([[0, 0], [0.5, 1]], [[1, 0], [1, 1]]),
-  q: edges([[0.5, 0], [1, 1]], [[1, 0], [1, 1]]),
-  b: edges([[0, 0], [0, 1]], [[0, 0], [0.5, 1]]),
-  l: edges([[0, 0], [0, 1]], [[0.5, 0], [1, 1]]),
-  // A segment with one corner cut off, half its width by half its height.
-  r: edges([[0.5, 0], [0, 0.5], [0, 1]], [[1, 0], [1, 1]]), // top left
-  s: edges([[0, 0], [0, 1]], [[0.5, 0], [1, 0.5], [1, 1]]), // top right
-  t: edges([[0, 0], [0, 0.5], [0.5, 1]], [[1, 0], [1, 1]]), // bottom left
-  u: edges([[0, 0], [0, 1]], [[1, 0], [1, 0.5], [0.5, 1]]), // bottom right
-};
-
-/** The rows of a placed character: from its shapes, or whole segments where it lights. */
-function rowsOf(font: SegmentFont, p: Placed): string[] | undefined {
-  const shaped = font.shape?.(p.char, p.wide);
-  if (shaped) return shaped;
-  const columns = columnsOf(font, p);
-  if (!columns) return undefined;
-  return Array.from({ length: font.rows }, (_, r) => columns.map((bits) => (bits & (1 << r) ? '#' : '.')).join(''));
+/** The column's segments for a capital this tall, cached: every module of one kind draws the same. */
+const shapes = new Map<number, Point[][]>();
+function segmentsFor(spec: ModuleSpec): Point[][] {
+  const width = spec.segment * spec.colPitch;
+  const key = spec.capHeight / width;
+  let out = shapes.get(key);
+  if (!out) {
+    out = de8517845Segments(key);
+    shapes.set(key, out);
+  }
+  return out;
 }
 
-/**
- * The switched segments of what one module writes, as one path: each run of
- * lit segments in a column is one piece, its ends cut square or on the
- * diagonal of a segment split in two.
- */
+const lit = new Map<string, boolean[]>();
+function bitsOf(column: string): boolean[] {
+  let out = lit.get(column);
+  if (!out) {
+    out = readColumn(column);
+    lit.set(column, out);
+  }
+  return out;
+}
+
+/** The switched segments of what one module writes, as one path. */
 export function moduleInk(placed: readonly Placed[], font: SegmentFont, spec: ModuleSpec, band: Box): string {
   const width = spec.segment * spec.colPitch;
   const inset = (spec.colPitch - width) / 2;
-  // The segments of a column touch; only the ends of a run are pulled in a hair.
-  const trim = spec.rowPitch * 0.04;
+  const segments = segmentsFor(spec);
   let d = '';
   for (const p of placed) {
-    const rows = rowsOf(font, p);
-    if (!rows) continue;
-    const columns = rows[0]?.length ?? 0;
-    for (let c = 0; c < columns; c++) {
-      const x = band.x + (spec.lead + p.at + c) * spec.colPitch + inset;
-      const cell = (r: number) => CELLS[rows[r]?.[c] ?? '.'];
-      let r = 0;
-      while (r < rows.length) {
-        if (!cell(r)) {
-          r++;
-          continue;
-        }
-        let end = r;
-        while (end + 1 < rows.length && cell(end + 1)) end++;
-        // Down the right edge, then up the left one.
-        const right: string[] = [];
-        const left: string[] = [];
-        for (let i = r; i <= end; i++) {
-          const shape = cell(i)!;
-          const top = band.y + i * spec.rowPitch + (i === r ? trim : 0);
-          const bottom = band.y + (i + 1) * spec.rowPitch - (i === end ? trim : 0);
-          const at = ([u, v]: readonly [number, number]) => `${num(x + u * width)} ${num(top + v * (bottom - top))}`;
-          right.push(...shape.right.map(at));
-          left.unshift(...shape.left.map(at).reverse());
-        }
-        d += `M${[...right, ...left].join('L')}z`;
-        r = end + 1;
-      }
-    }
+    const columns = columnsOf(font, p);
+    if (!columns) continue;
+    columns.forEach((column, c) => {
+      const x = band.x + (p.at + c) * spec.colPitch + inset;
+      const bits = bitsOf(column);
+      segments.forEach((segment, i) => {
+        if (!bits[i]) return;
+        d += `M${segment.map(([sx, sy]) => `${num(x + sx * width)} ${num(band.y + sy * width)}`).join('L')}z`;
+      });
+    });
   }
   return d;
 }
+
+/**
+ * Path attributes for the ink. Lit segments of a column touch: a hairline
+ * of the ink's own colour round each closes the seams anti-aliasing would
+ * leave between them, as the crystal shows none.
+ */
+export const inkAttrs = (spec: ModuleSpec, ink: string): Record<string, string | number> => ({
+  fill: ink,
+  stroke: ink,
+  'stroke-width': num(spec.colPitch * 0.03),
+  'stroke-linejoin': 'round',
+});
 
 /** One module: its glass, its band, and what it writes, which `ref` can rewrite later. */
 export function moduleNodes(
@@ -292,6 +251,6 @@ export function moduleNodes(
   return [
     h('rect', { ...glass, fill: look.margin }),
     h('rect', { ...band, fill: look.band }),
-    h('path', { d: moduleInk(placed, font, spec, band), fill: look.ink }, [], ref),
+    h('path', { d: moduleInk(placed, font, spec, band), ...inkAttrs(spec, look.ink) }, [], ref),
   ];
 }

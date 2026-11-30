@@ -10,6 +10,7 @@ export const site: Record<string, string> = {
   'site.nav.manufacturers': 'Fabricantes',
   'site.nav.operators': 'Operadores',
   'site.nav.technologies': 'Tecnologías',
+  'site.nav.related': 'Relacionados',
   'site.nav.contribute': 'Contribuir',
   'site.nav.about': 'Acerca de',
   'site.nav.label': 'Secciones',

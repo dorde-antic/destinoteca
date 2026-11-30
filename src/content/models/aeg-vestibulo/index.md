@@ -84,7 +84,7 @@ photos:
     caption: >-
       Dos módulos de cerca, en una película de la Fundación de los
       Ferrocarriles Españoles. No se dice de qué tablero son; por el número de
-      columnas y las letras de siete segmentos, son como los de este.
+      columnas y la forma de las letras, son como los de este.
     author: Fundación de los Ferrocarriles Españoles
     sourceUrl: https://www.youtube.com/watch?v=ol_iIjvX5YU
     source: YouTube, «Bienvenidos al AVE»
@@ -133,7 +133,7 @@ tres para el destino o la procedencia, uno para la hora, uno para la vía y
 cuatro para las observaciones. Los módulos de una columna se tocan, y entre una
 columna y la siguiente queda una franja de la cara.
 
-Cada módulo tiene 20 columnas de siete segmentos y escribe mayúsculas y
+Cada módulo tiene 19 columnas y escribe mayúsculas y
 minúsculas, con tildes. El tren se escribe con su tipo y su número seguidos,
 sin espacio, y el destino a veces con una parada, unida con un guion. En el
 tablero de Atocha la última fila lleva un aviso que la cruza de lado a lado,

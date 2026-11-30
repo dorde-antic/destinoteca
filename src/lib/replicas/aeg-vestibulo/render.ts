@@ -1,4 +1,4 @@
-import { aegLcd7, h, helveticaWidth, layoutModules, toDocument, toDom, writable, type Placed, type VNode } from '../../hardware';
+import { aegLcd, h, helveticaWidth, layoutModules, toDocument, toDom, writable, type Placed, type VNode } from '../../hardware';
 import type { BoardFrame, BoardOptions, BoardRow } from './def';
 import { CRYSTAL } from '../aeg/housing';
 import { runNodes, updateRun, type ModuleRun } from '../aeg/modules';
@@ -30,10 +30,10 @@ const HEADINGS: Record<Exclude<Column, 'place'>, readonly [string, string]> = {
 
 /** Every group of every row, as a run of modules. */
 export const RUNS: ModuleRun[][] = Array.from({ length: ROWS }, (_, row) =>
-  COLUMNS.map((column) => ({ spec: MODULE, font: aegLcd7, x: GROUP_X[column], y: rowTop(row), count: GROUPS[column], seam: SEAM })),
+  COLUMNS.map((column) => ({ spec: MODULE, font: aegLcd, x: GROUP_X[column], y: rowTop(row), count: GROUPS[column], seam: SEAM })),
 );
 
-const layout = (value: string, modules: number): Placed[] => layoutModules(value ?? '', aegLcd7, writable(MODULE), modules);
+const layout = (value: string, modules: number): Placed[] => layoutModules(value ?? '', aegLcd, writable(MODULE), modules);
 
 /** What a row writes, group by group: each field in its own group, or the message across all eleven modules. */
 export function writtenRow(row: BoardRow | undefined, message?: string): Placed[][] {

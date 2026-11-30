@@ -34,7 +34,7 @@ const text = (placed: { char: string; module: number }[], module: number): strin
 describe('the small platform display', () => {
   it('has one module on top and three rows of two, each writing 24 columns', () => {
     expect(SMALL_RUNS.map((run) => run.count)).toEqual([1, 2, 2, 2]);
-    expect(MODULE.columns).toBe(25);
+    expect(MODULE.columns).toBe(24);
     expect(SMALL_WIDTH / SMALL_HEIGHT).toBeGreaterThan(1);
     expect(SMALL_WIDTH / SMALL_HEIGHT).toBeLessThan(1.3);
   });

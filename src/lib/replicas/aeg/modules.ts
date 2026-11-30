@@ -1,4 +1,4 @@
-import { h, moduleBoxes, moduleInk, moduleWidth, type ModuleLook, type ModuleSpec, type Placed, type SegmentFont, type VNode } from '../../hardware';
+import { h, inkAttrs, moduleBoxes, moduleInk, moduleWidth, type ModuleLook, type ModuleSpec, type Placed, type SegmentFont, type VNode } from '../../hardware';
 
 /**
  * A run of liquid-crystal modules butted side by side, as AEG's units hang
@@ -43,7 +43,7 @@ export function runNodes(run: ModuleRun, placed: readonly Placed[], look: Module
     glass.push(h('rect', { x: boxes.glass.x + half, y: boxes.glass.y, width: boxes.glass.width - run.seam, height: boxes.glass.height, fill: look.margin }));
     glass.push(h('rect', { x: boxes.band.x + half, y: boxes.band.y, width: boxes.band.width - run.seam, height: boxes.band.height, fill: look.band }));
   }
-  const ink = inks(run, placed).map((d, i) => h('path', { d, fill: look.ink }, [], refs ? (element) => (refs[i] = element) : undefined));
+  const ink = inks(run, placed).map((d, i) => h('path', { d, ...inkAttrs(run.spec, look.ink) }, [], refs ? (element) => (refs[i] = element) : undefined));
   return [...glass, ...ink];
 }
 

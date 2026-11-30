@@ -24,4 +24,6 @@ export { pageIbericaLed12 } from './fonts/page-iberica-led-12';
 export { mpElectronicsAdif, MP_ADVANCE, MP_SEEN_IN_PHOTOGRAPHS } from './fonts/mp-electronics-adif';
 export { ikusiLcd, ikusiRows, IKUSI_COLS, IKUSI_ROWS, IKUSI_SEEN, IKUSI_RECONSTRUCTED } from './fonts/ikusi-lcd';
 export { ikusi7x9, ikusi7x9Rows, IKUSI_7X9_COLS, IKUSI_7X9_ROWS, IKUSI_7X9_READ, IKUSI_7X9_SEEN, IKUSI_7X9_RECONSTRUCTED } from './fonts/ikusi-7x9';
-export { aegLcd5, aegLcd5Small, aegLcd7, aegLcd7Tall, aegRows, AEG_SEEN, AEG_RECONSTRUCTED } from './fonts/aeg-lcd';
+export { aegLcd, aegLcdCaps, aegColumns, AEG_SEEN, AEG_RECONSTRUCTED } from './fonts/aeg-lcd';
+export * as de8517845 from './de8517845/index';
+export * as geascript from './geascript/index';

@@ -334,3 +334,18 @@ estación de León, con indicadores en los andenes. No son los
 de hoy.
 
 **Falta:** quién los fabricó, y fotografías.
+
+### Indicador de paletas de Nürnberg Nordbahnhof (Alemania)
+
+En la antigua estación del norte de Núremberg hay, desde 2019, una obra de
+arte de Alexander Laner hecha con un indicador de andén de paletas retirado
+de Deutsche Bahn, colgado de un mástil con su reloj. Su caja, azul y de
+esquinas redondeadas, con el reloj en otra caja igual al lado, se parece mucho
+a la de los [indicadores de cristal líquido de AEG del AVE](../catalogo/aeg-anden-ave/).
+Hay una [fotografía de Mezgrman](https://commons.wikimedia.org/wiki/File:Alexander_Laner_Nordbahnhof.jpg)
+(CC BY-SA 4.0) en Wikimedia Commons, y la ciudad lo describe en su
+[página del proyecto](https://www.nuernberg.de/internet/symposion_urbanum/projekte_su_2019.html).
+
+**Falta:** quién hizo el indicador y su caja, cuándo, y dónde estuvo en
+servicio; y si AEG usó la misma caja para pantallas de paletas y de cristal
+líquido.

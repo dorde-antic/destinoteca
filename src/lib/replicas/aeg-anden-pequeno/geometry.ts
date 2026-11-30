@@ -1,20 +1,19 @@
 import type { ModuleSpec } from '../../hardware';
 
 /*
- * One unit, in C, the column pitch of its modules, scaled for drawing.
+ * One unit, in C, a twenty-fifth of the width of one of its modules,
+ * scaled for drawing.
  *
  * Measured in the stills of RTVE's «Viajeros al tren» (1999) at Ciudad
  * Real, stacked frame on frame, the camera looking up at the unit:
  *
  * - Four rows of modules: one alone on top, centred, and three rows of two.
- * - Every module has 25 columns, which keep one pitch across the meeting of
- *   two modules; the controller writes in the 24 after the first, and
- *   «BADAJ» or «REGION» fill those to the last. So, as wide as a tall module
- *   of the platform display.
- * - The capitals are five segments tall, as in the short modules: the E has
- *   three rows of dots one segment tall. The band that writes is as tall as
- *   they are. Seen from below, a segment is 1.09 times as tall as the
- *   column pitch, so in fact somewhat more: 1.3 is taken.
+ * - Every module has 24 columns, which keep one pitch across the meeting of
+ *   two modules (24.0 and 24.1 pitches between two joints), and «BADAJ» or
+ *   «REGION» fill them to the last: as wide as a tall module of the
+ *   platform display, written the same way.
+ * - The capitals are 5.2 column pitches tall, with the E's arms and the A's
+ *   crossbar at the heights of every other module.
  * - The modules sit in a light sheet with a thin dark line round it, in the
  *   middle of a much larger glass; around that, the blue frame, as wide on
  *   every side, with AEG's mark at the bottom right. The whole is a little
@@ -26,9 +25,12 @@ import type { ModuleSpec } from '../../hardware';
 /** The column pitch, in the drawing's units. */
 export const C = 3;
 
-export const MODULE: ModuleSpec = { columns: 25, lead: 1, rows: 5, colPitch: C, rowPitch: 1.3 * C, segment: 0.87, marginTop: 1.95 * C, marginBottom: 1.95 * C };
+/** 24 columns in the width 25 C, capitals 5.2 columns tall, in a module as tall as 10.4 C. */
+const PITCH = (25 * C) / 24;
+const CAP = 5.23 * PITCH;
+export const MODULE: ModuleSpec = { columns: 24, colPitch: PITCH, capHeight: CAP, segment: 0.87, marginTop: (10.4 * C - CAP) / 2, marginBottom: (10.4 * C - CAP) / 2 };
 export const MODULE_WIDTH = MODULE.columns * MODULE.colPitch;
-export const MODULE_HEIGHT = MODULE.marginTop + MODULE.rows * MODULE.rowPitch + MODULE.marginBottom;
+export const MODULE_HEIGHT = MODULE.marginTop + MODULE.capHeight + MODULE.marginBottom;
 
 /** The strip of sheet between two rows, and the hairline between two modules. */
 export const ROW_GAP = 0.6 * C;

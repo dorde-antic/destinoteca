@@ -62,8 +62,8 @@ Es poco más ancha que alta. Bajo el cristal, rodeada de un margen ancho, hay
 una lámina clara con una raya oscura alrededor, y en ella los módulos: uno
 solo arriba, centrado, y tres filas de dos debajo.
 
-Los módulos tienen 25 columnas, como los de la fila de arriba del indicador
-alargado, pero escriben mayúsculas de cinco segmentos, más altos que anchos.
+Los módulos tienen 24 columnas, como los de la fila de arriba del indicador
+alargado, y escriben solo mayúsculas.
 La banda que escribe es tan alta como las letras.
 
 El módulo de arriba lleva la hora del tren. Debajo van el tipo de tren, el

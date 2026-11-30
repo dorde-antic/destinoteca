@@ -1,7 +1,8 @@
 import type { ModuleSpec } from '../../hardware';
 
 /*
- * One board, in C, the column pitch of its modules, scaled for drawing.
+ * One board, in C, a twentieth of the width of one of its modules, scaled
+ * for drawing.
  *
  * Measured in the stills of RTVE's «Viajeros al tren» (1999), above all a
  * close shot of a departures board at Madrid-Puerta de Atocha, stacked
@@ -15,12 +16,10 @@ import type { ModuleSpec } from '../../hardware';
  *   destination (or origin) in three, the time in one, the platform in one
  *   and the remarks in four. The groups stand a little apart; the modules of
  *   a group meet at a hairline.
- * - A module has 20 columns; the controller leaves the first blank, and
- *   «Albac», «Córdo» and «Cuenc» fill the other 19 exactly. The joint
- *   between two modules falls at the left edge of that blank column. Its characters are
- *   seven segments tall, with lower case, and are five column pitches tall,
- *   so a segment is 0.71 of the pitch: the same proportions as the tall
- *   modules of AEG's platform display.
+ * - A module has 19 columns (19.4 pitches between two joints, with the
+ *   joint's own strip), and «Albac», «Córdo» and «Cuenc» fill them
+ *   exactly. Its characters, with lower case, are about 5.4 column pitches
+ *   tall, close to the tall modules of AEG's platform display.
  * - The module's band is as tall as the characters; the glass above and
  *   below it is 1.8 C, and 2.3 C of the face shows between two rows.
  *
@@ -29,9 +28,12 @@ import type { ModuleSpec } from '../../hardware';
 
 export const C = 2;
 
-export const MODULE: ModuleSpec = { columns: 20, lead: 1, rows: 7, colPitch: C, rowPitch: C / 1.4, segment: 0.87, marginTop: 1.8 * C, marginBottom: 1.8 * C };
+/** 19 columns in the width 20 C, capitals 5.4 columns tall, in a module as tall as 8.6 C. */
+const PITCH = (20 * C) / 19;
+const CAP = 5.4 * PITCH;
+export const MODULE: ModuleSpec = { columns: 19, colPitch: PITCH, capHeight: CAP, segment: 0.87, marginTop: (8.6 * C - CAP) / 2, marginBottom: (8.6 * C - CAP) / 2 };
 export const MODULE_WIDTH = MODULE.columns * MODULE.colPitch;
-export const MODULE_HEIGHT = MODULE.marginTop + MODULE.rows * MODULE.rowPitch + MODULE.marginBottom;
+export const MODULE_HEIGHT = MODULE.marginTop + MODULE.capHeight + MODULE.marginBottom;
 
 /** The columns of a row, left to right, in modules. */
 export const GROUPS = { train: 2, place: 3, time: 1, platform: 1, remarks: 4 } as const;

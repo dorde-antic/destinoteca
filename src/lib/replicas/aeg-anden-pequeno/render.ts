@@ -1,4 +1,4 @@
-import { aegLcd5Small, h, layoutModules, toDocument, toDom, writable, type Placed, type VNode } from '../../hardware';
+import { aegLcdCaps, h, layoutModules, toDocument, toDom, writable, type Placed, type VNode } from '../../hardware';
 import type { AegSmallFrame } from './def';
 import { aegLogo, aegLogoWidth } from '../aeg/aeg-logo';
 import { CRYSTAL, frameBack, frameFront, MARK, SHEET } from '../aeg/housing';
@@ -9,7 +9,7 @@ import {
 } from './geometry';
 
 /** The four rows of modules. */
-export const RUNS: ModuleRun[] = ROWS.map((row) => ({ spec: MODULE, font: aegLcd5Small, x: row.x, y: row.y, count: row.count, seam: SEAM }));
+export const RUNS: ModuleRun[] = ROWS.map((row) => ({ spec: MODULE, font: aegLcdCaps, x: row.x, y: row.y, count: row.count, seam: SEAM }));
 
 /** The glass round the sheet is a touch greyer than the sheet. */
 const GLASS = '#dddcd2';
@@ -18,7 +18,7 @@ const SHEET_LINE = '#8d8f84';
 /** What each row writes: the time, the kind of train, the destination and the route, each from its row's first module. */
 export function written(frame: AegSmallFrame): Placed[][] {
   return [frame.time, frame.product, frame.destination, frame.route].map((value, i) =>
-    layoutModules(value ?? '', aegLcd5Small, writable(MODULE), RUNS[i]!.count),
+    layoutModules(value ?? '', aegLcdCaps, writable(MODULE), RUNS[i]!.count),
   );
 }
 

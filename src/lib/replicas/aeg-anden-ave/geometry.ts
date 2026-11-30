@@ -1,47 +1,55 @@
 import type { ModuleSpec } from '../../hardware';
 
 /*
- * One unit. Everything is measured in U, the column pitch of a short module,
- * scaled so that the drawing keeps the size it has always had (and with it
- * the frame and the clock, drawn in those units).
+ * One unit. Everything is measured in U, a fifth of the height of a capital
+ * in the two lower rows, scaled so that the drawing keeps the size it has
+ * always had (and with it the frame and the clock, drawn in those units).
  *
- * The glass holds three rows of five modules. Counted in the pictures:
+ * The glass holds three rows of five modules, all as wide as one another.
+ * Measured in the pictures (stills of the films of the Fundación de los
+ * Ferrocarriles Españoles and RTVE, where the edges of the modules are
+ * sharp):
  *
- * - The short modules of the two rows below have 35 columns, and write
- *   capitals five segments tall in the 34 after the first, which the
- *   controller always leaves blank (see lcd-panel.ts); the columns one U apart and the segments as tall as
- *   that: «CORDOBA» in ordinary letters (28 columns) takes 82 % of one in the
- *   photograph of Atocha with two AVE, and «PROCEDE» in wide ones fills one
- *   in the film of the Fundación de los Ferrocarriles Españoles.
- * - The tall modules of the top row are as wide as the short ones but have
- *   25 columns (24 written), 1.4 U apart (1.38 measured against the short ones in the
- *   film), seven segments tall; so their band is 7 U to the short ones' 5
- *   (26 and 18 pixels in the photograph of Atocha).
- * - The columns of two modules keep one pitch across the joint: so a module
- *   is 35 U wide, short or tall.
+ * - The modules of the two rows below have 33 columns and write capitals
+ *   4.7 columns tall; the ones of the top row 24 columns, 1.375 times as far
+ *   apart (1.375 and 1.372 in two stills), with capitals 5.2 of their
+ *   columns tall. A module is a whole number of columns wide, its last
+ *   column one pitch from the next module's first; the strip between two
+ *   modules is no wider than the one between two columns.
  * - In the frontal photograph of La Cartuja the glass is 42.6 U tall for its
  *   177 U across; from its top edge to the top row's band, 7.9 U; between
  *   that band and the next, 5.5; between the two short ones, 5; and from the
  *   last band to the bottom edge, 7.1. The glass runs a little past the
  *   modules at each side.
- * - The segments are a little narrower than the column pitch: the gap
- *   between two columns is about a tenth of it, as the close shot of «AVE»
- *   and «LANZ…» in a film of the Fundación de los Ferrocarriles Españoles
- *   shows.
+ * - The columns are a little narrower than their pitch: the gap between two
+ *   is about a tenth of it, as the close shot of «AVE» and «LANZ» in a film
+ *   of the Fundación de los Ferrocarriles Españoles shows, and as the
+ *   drawing of the utility model DE 85 17 845 U1 has it.
  *
  * No unit has been measured: there are no sizes here, only proportions.
  */
 
-/** The column pitch of a short module, in the drawing's units. */
+/** A fifth of a capital of the lower rows, in the drawing's units. */
 export const U = 1.875;
 
 export const MODULES = 5;
 const SEGMENT = 0.87;
+/** Every module is as wide as 35 U. */
+const WIDE = 35 * U;
 
-/** The top row: 25 columns seven segments tall. */
-export const TALL: ModuleSpec = { columns: 25, lead: 1, rows: 7, colPitch: 1.4 * U, rowPitch: U, segment: SEGMENT, marginTop: 2.25 * U, marginBottom: 2.75 * U };
-/** The two rows below: 35 columns five segments tall. */
-export const SHORT: ModuleSpec = { columns: 35, lead: 1, rows: 5, colPitch: U, rowPitch: U, segment: SEGMENT, marginTop: 2.25 * U, marginBottom: 2.25 * U };
+/** The two rows below: 33 columns, capitals 4.7 columns tall. */
+export const SHORT: ModuleSpec = { columns: 33, colPitch: WIDE / 33, capHeight: 5 * U, segment: SEGMENT, marginTop: 2.25 * U, marginBottom: 2.25 * U };
+const tallCap = 5.21 * (WIDE / 24);
+const tallSpare = (tallCap - 7 * U) / 2;
+/** The top row: 24 columns, capitals 5.2 columns tall. */
+export const TALL: ModuleSpec = {
+  columns: 24,
+  colPitch: WIDE / 24,
+  capHeight: tallCap,
+  segment: SEGMENT,
+  marginTop: 2.25 * U - tallSpare,
+  marginBottom: 2.75 * U - tallSpare,
+};
 
 /** The strip of sheet between two rows of modules, and the hairline between two modules of a row. */
 export const ROW_GAP = 0.5 * U;
@@ -53,8 +61,8 @@ export const PAD_TOP = 5.65 * U;
 export const PAD_BOTTOM = 4.85 * U;
 
 export const MODULE_WIDTH = SHORT.columns * SHORT.colPitch;
-const tallHeight = TALL.marginTop + TALL.rows * TALL.rowPitch + TALL.marginBottom;
-const shortHeight = SHORT.marginTop + SHORT.rows * SHORT.rowPitch + SHORT.marginBottom;
+const tallHeight = TALL.marginTop + TALL.capHeight + TALL.marginBottom;
+const shortHeight = SHORT.marginTop + SHORT.capHeight + SHORT.marginBottom;
 
 /** The top of each row of modules, from the glass's top edge. */
 export const ROW_TOPS = [PAD_TOP, PAD_TOP + tallHeight + ROW_GAP, PAD_TOP + tallHeight + shortHeight + 2 * ROW_GAP] as const;

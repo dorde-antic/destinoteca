@@ -1,4 +1,4 @@
-import { aegLcd7, layoutModules, writable } from '../../hardware';
+import { aegLcd, layoutModules, writable } from '../../hardware';
 import {
   bestTime, clockTime, confirmedPlatform, delayMinutes, destinationsOf, nameLadder, platformDigits, portionsOf, text, type EventTime, type Place, type Service, type View,
 } from '../../model';
@@ -19,8 +19,8 @@ const eventOf = (service: Service, mode: Mode): EventTime | undefined =>
 
 /** Whether a text is written whole in `modules` modules. */
 export function fits(value: string, modules: number): boolean {
-  const wanted = Array.from(aegLcd7.fold(value)).filter((char) => char !== ' ').length;
-  return layoutModules(value, aegLcd7, writable(MODULE), modules).length >= wanted;
+  const wanted = Array.from(aegLcd.fold(value)).filter((char) => char !== ' ').length;
+  return layoutModules(value, aegLcd, writable(MODULE), modules).length >= wanted;
 }
 
 /** The longest name of a place that fits the column. */

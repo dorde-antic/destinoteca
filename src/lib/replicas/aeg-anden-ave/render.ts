@@ -1,4 +1,4 @@
-import { aegLcd5, aegLcd7Tall, h, layoutModules, toDocument, toDom, writable, type Placed, type VNode } from '../../hardware';
+import { aegLcd, aegLcdCaps, h, layoutModules, toDocument, toDom, writable, type Placed, type VNode } from '../../hardware';
 import type { AegFrame, AegOptions } from './def';
 import { aegLogo, aegLogoWidth } from '../aeg/aeg-logo';
 import { CRYSTAL, frameBack, frameFront, MARK, SHEET } from '../aeg/housing';
@@ -12,7 +12,7 @@ import { clockBox } from './clock';
 /** The three rows of modules, where they sit on the glass. */
 export const RUNS: ModuleRun[] = ROW_TOPS.map((top, i) => ({
   spec: i === 0 ? TALL : SHORT,
-  font: i === 0 ? aegLcd7Tall : aegLcd5,
+  font: i === 0 ? aegLcd : aegLcdCaps,
   x: GLASS_AT.x + PAD_X,
   y: GLASS_AT.y + top,
   count: MODULES,

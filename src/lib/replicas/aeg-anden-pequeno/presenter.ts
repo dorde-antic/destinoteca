@@ -1,4 +1,4 @@
-import { aegLcd5Small, layoutModules, writable } from '../../hardware';
+import { aegLcdCaps, layoutModules, writable } from '../../hardware';
 import { boardTime, clockTime, destinationsOf, nameLadder, text, type Service, type View } from '../../model';
 import type { AegSmallFrame } from './def';
 import { MODULE } from './geometry';
@@ -13,12 +13,12 @@ export function blank(): AegSmallFrame {
   return { time: '', product: '', destination: '', route: '' };
 }
 
-const fold = (value: string): string => aegLcd5Small.fold(value).trim();
+const fold = (value: string): string => aegLcdCaps.fold(value).trim();
 
 /** Whether a text is written whole in a row of two modules. */
 export function fits(value: string): boolean {
   const wanted = Array.from(fold(value)).filter((char) => char !== ' ').length;
-  return layoutModules(value, aegLcd5Small, writable(MODULE), 2).length >= wanted;
+  return layoutModules(value, aegLcdCaps, writable(MODULE), 2).length >= wanted;
 }
 
 /** The longest of several forms that fits a row; the shortest if none does. */

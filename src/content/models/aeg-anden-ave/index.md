@@ -225,9 +225,9 @@ una raya clara. Los de la fila de arriba son más altos y escriben letras
 bastante mayores. Cada módulo tiene una banda que escribe y, encima y debajo,
 un margen de un tono algo distinto.
 
-Los módulos de las dos filas de abajo tienen 35 columnas, y escriben
-mayúsculas de cinco segmentos de alto. Los de arriba, del mismo ancho, tienen
-25 columnas, más separadas, y sus letras tienen siete segmentos de alto: la
+Los módulos de las dos filas de abajo tienen 33 columnas, y escriben
+mayúsculas. Los de arriba, del mismo ancho, tienen 24 columnas, más
+separadas, y sus letras son bastante mayores: la
 fila de arriba escribe en mayúsculas o en minúsculas según la fotografía.
 Cómo son las columnas de segmentos, y cómo reparte el controlador el texto
 entre los módulos, se cuenta en la [familia](../../familias/aeg-ave/).
@@ -267,9 +267,10 @@ que podría ser de Ikusi y que todavía no tiene ficha.
 - **Dónde se filmaron** las dos tomas de la película de la Fundación de los
   Ferrocarriles Españoles: el tren que la pantalla anuncia procede de
   Sevilla, así que no es Santa Justa.
-- **Por qué alguna palabra se parte** en un sitio distinto del que da la
-  regla que se cuenta en la familia: en el primer plano de esa película,
-  «PROCEDE» llena un módulo entero con todas sus letras ensanchadas.
+- **Cómo se reparte «PROCEDE…»** en el primer plano de esa película: sus
+  letras empiezan cada cinco columnas, y la palabra siguiente queda fuera
+  del encuadre, así que no se sabe si el controlador ensanchó las letras o
+  escribía en casillas fijas.
 - **De quién son algunas fotografías.** Varias se han tomado de medios que las
   publican sin decir el autor.
 
