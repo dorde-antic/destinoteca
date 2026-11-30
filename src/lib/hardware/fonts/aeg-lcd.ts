@@ -31,13 +31,12 @@ import type { SegmentFont } from '../lcd-panel';
  *   b1, b2, c1) and crossbar (e), the R's leg (e1, f1, f2, g2, g3), the G's
  *   spur (c3, d3), the colon (c2 and f), and the wide E, whose middle arm
  *   stops at its third column.
- * - Strokes that lean across several columns are stairs of the column's own
- *   pieces: «/» is b3, c2, c3 and d1 in one column, d2, d3, e and f1 in the
- *   next, f2 and f3 in the next; «\» the same, mirrored (Z, X, Y, K, M, W,
- *   2, 4, the slash).
- * - The V is the A turned over: its legs end in a stair of d, e and f, and
- *   its middle columns lean in to the foot.
- * - The N's middle column is a stair from b down to f.
+ * - The face is smooth: a stroke that leans stays in one column and follows
+ *   its diagonals and arches on both sides (BS and FS below), as the N's
+ *   middle column does in «LANZ»; nothing is drawn as a stair.
+ * - The V is the A turned over: its legs end on the diagonals of d and f,
+ *   and its middle columns lean in to the foot.
+ * - The N's middle column is one leaning stroke from b down to f.
  * - The E's middle arm ends half a column short at its foot (d without its
  *   right-hand triangle); the L's foot and the outer corners of O, C, D, G,
  *   B, S, J and U are cut by the arches of a and g.
@@ -79,6 +78,15 @@ const xF = '... ... ### ### ## ### ###';
 const xT = '... ... ### ... .. ... ...';
 const xOL = '... ... .## ### ## ### .##';
 const xOR = '... ... ##. ### ## ### ##.';
+/**
+ * A stroke leaning down to the right inside one column, smooth on both
+ * sides: its upper edge follows b's diagonal and c's arch, its lower edge
+ * d's diagonal, the split of e and f's diagonal (the N's middle column in
+ * «LANZ»). FS leans the other way; FSL runs on into a and g.
+ */
+const BS = '... #.. ##. .## .# ..# ...';
+const FS = '... ..# .## ##. #. #.. ...';
+const FSL = '..# ..# .## ##. #. #.. ##.';
 
 /** The segments lit in any of the columns given, one column. */
 function or(...columns: string[]): string {
@@ -107,10 +115,10 @@ const GLYPHS: Record<string, Glyph> = {
   H: g([F, M, F]),
   I: g([F], ['### ... ... ... .. ... ###', F, '### ... ... ... .. ... ###']),
   J: widen(['... ... ... ... .. ### .##', B, '### ### ### ### ## ### ##.']),
-  K: g([F, '... ... ... ### ## ... ...', '.## ..# .## #.. .. ##. .##']),
+  K: g([F, '..# ..# .## ##. ## ..# .##']),
   L: widen([F, B, '... ... ... ... .. ... ##.']),
-  M: g([F, '##. #.. ##. ..# .. ... ...', '... ... ... ### .. ... ...', '.## ..# .## #.. .. ... ...', F]),
-  N: g([F, '... #.. ##. ### .# ..# ...', F]),
+  M: g([F, '#.. #.. ##. .## .. ... ...', M, '..# ..# .## ##. .. ... ...', F]),
+  N: g([F, BS, F]),
   O: widen([OL, TB, OR]),
   P: widen([F, or(T, M), '##. ### ### ##. .. ... ...']),
   Q: g([OL, or(TB, '... ... ... ... .# ..# ...'), '##. ### ### ### ## ### ###']),
@@ -118,12 +126,12 @@ const GLYPHS: Record<string, Glyph> = {
   S: widen(['.## ### ### ### .. ... .##', TMB, '##. ... ... ### ## ### ##.']),
   T: g([T, F, T]),
   U: g(['### ### ### ### ## ### .##', B, '### ### ### ### ## ### ##.']),
-  V: g(['### ### ### .## .# ..# ...', '... ... ... #.. #. ### .##', '... ... ... ..# .# ### ##.', '### ### ### ##. #. #.. ...']),
-  W: g([F, '... ... ... ... .# .## ##.', '... ... ... ### ## ... ...', '... ... ... ... #. ##. .##', F]),
-  X: g(['##. #.. ##. ..# .. .## ##.', '... ... ... ### ## #.# ...', '.## ..# .## #.. .. ##. .##']),
-  Y: g(['##. #.. ##. ..# .. ... ...', '... ... ... ### ## ### ###', '.## ..# .## #.. .. ... ...']),
-  // The Z's stroke is a stair across its three columns: b3, c and d1 in the last; d2, d3, e and f1 in the middle; f2, f3 in the first.
-  Z: g(['### ... ... ... .. .## ###', '### ... ... .## ## #.. ###', '### ..# .## #.. .. ... ###']),
+  V: g(['### ### ### .## .# ..# ...', '... ... ... #.. #. ##. .##', '... ... ... ..# .# .## ##.', '### ### ### ##. #. #.. ...']),
+  W: g([F, '... ... ... ##. #. #.. ##.', M, '... ... ... .## .# ..# .##', F]),
+  // Each column holds one bent stroke, «>» then «<», meeting in the middle.
+  X: g(['#.. #.. ##. .## ## #.. ##.', '..# ..# .## ##. ## ..# .##']),
+  Y: g(['#.. #.. ##. .## .. ... ...', '... ... ... ### ## ### ###', '..# ..# .## ##. .. ... ...']),
+  Z: g([TB, or(T, B, FS), TB]),
 
   a: g([xOL, or(xT, '... ... ... ... .. ... ##.'), '... ... ##. ### ## ### ###']),
   b: widen([F, or(xT, B), xOR]),
@@ -136,7 +144,7 @@ const GLYPHS: Record<string, Glyph> = {
   h: g([F, xT, '... ... ##. ### ## ### ###']),
   i: g(['### ... ### ### ## ### ###']),
   j: g(['... ... ... ... .. ... .##', '### ... ### ### ## ### ##.']),
-  k: g([F, '... ... ... ### ## ... ...', '... ... .## #.. .. ##. .##']),
+  k: g([F, '... ... ..# ##. ## ..# .##']),
   l: g([F, B]),
   m: g([xF, xT, xF, xT, '... ... ##. ### ## ### ###']),
   n: g([xF, xT, '... ... ##. ### ## ### ###']),
@@ -148,15 +156,15 @@ const GLYPHS: Record<string, Glyph> = {
   s: g(['... ... .## ### ## ... .##', or(xT, X, B), '... ... ##. ... ## ### ##.']),
   t: g(['... ... ### ... .. ... ...', '.## ### ### ### ## ### .##', '... ... ### ... .. ... ##.']),
   u: g(['... ... ### ### ## ### .##', B, xF]),
-  v: g(['... ... ### .## .# ..# ...', '... ... ... #.. #. ### .##', '... ... ... ..# .# ### ##.', '... ... ### ##. #. #.. ...']),
+  v: g(['... ... ### .## .# ..# ...', '... ... ... #.. #. ##. .##', '... ... ... ..# .# .## ##.', '... ... ### ##. #. #.. ...']),
   w: g(['... ... ### ### ## ### .##', B, '... ... ... ### ## ### ###', B, '... ... ### ### ## ### ##.']),
-  x: g(['... ... ##. ..# .. .## ##.', '... ... ... ### ## #.# ...', '... ... .## #.. .. ##. .##']),
+  x: g(['... ... ##. .## ## #.. ##.', '... ... .## ##. ## ..# .##']),
   y: g(['... ... ### ### .. ... ...', or(M, B), '... ... ### ### ## ### ##.']),
-  z: g(['... ... ### ... .. .## ###', '... ... ### .## ## #.. ###', '... ... ### #.. .. ... ###']),
+  z: g([or(xT, B), or(xT, B, '... ... ... ##. #. #.. ...'), or(xT, B)]),
 
   0: g([OL, TB, OR]),
   1: g(['.## ### #.. ... .. ... ...', F]),
-  2: g(['.## ### ... ... .. .## ###', '### ... ... .## ## #.. ###', '##. ### ### #.. .. ... ###']),
+  2: g(['.## ##. ... ... .. ..# ###', or(T, B, '... ... ..# ##. #. #.. ...'), '##. ### ### ... .. ... ###']),
   3: g(['.## ... ... ... .. ... .##', TMB, OR]),
   4: g(['... ... .## ### ## ... ...', '.#. ##. #.. ... ## ... ...', F]),
   5: g(['### ### ### ### .. ... .##', TMB, '### ... ... ### ## ### ##.']),
@@ -168,7 +176,7 @@ const GLYPHS: Record<string, Glyph> = {
   '.': g([B]),
   ',': g([B]),
   '-': g([M, M], [M, M, M]),
-  '/': g(['... ... ... ... .. .## ##.', '... ... ... .## ## #.. ...', '.## ..# .## #.. .. ... ...']),
+  '/': g([FSL]),
   "'": g(['### ### ... ... .. ... ...']),
   '(': g(['.## ### ### ### ## ### .##', '##. ... ... ... .. ... ##.']),
   ')': g(['.## ... ... ... .. ... .##', '##. ### ### ### ## ### ##.']),
