@@ -131,7 +131,8 @@ las columnas, en castellano y, en pequeño, en inglés: «Tren», «Destino» o
 Debajo van cinco filas de once módulos de cristal líquido: dos para el tren,
 tres para el destino o la procedencia, uno para la hora, uno para la vía y
 cuatro para las observaciones. Los módulos de una columna se tocan, y entre una
-columna y la siguiente queda una franja de la cara.
+columna y la siguiente queda una franja de la cara; en el primer plano de
+Atocha, la hora y la vía se tocan también, sin franja entre ellas.
 
 Cada módulo tiene 19 columnas y escribe mayúsculas y
 minúsculas, con tildes. El tren se escribe con su tipo y su número seguidos,

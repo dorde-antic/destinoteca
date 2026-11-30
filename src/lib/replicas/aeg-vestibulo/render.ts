@@ -1,6 +1,6 @@
 import { aegLcd, h, helveticaWidth, layoutModules, toDocument, toDom, writable, type Placed, type VNode } from '../../hardware';
 import type { BoardFrame, BoardOptions, BoardRow } from './def';
-import { CRYSTAL } from '../aeg/housing';
+import { CRYSTAL, FRAME } from '../aeg/housing';
 import { runNodes, updateRun, type ModuleRun } from '../aeg/modules';
 import {
   COLUMNS, GROUP_X, GROUPS, HEADING, HEADING_EN, HEIGHT, MODULE, MODULES, ROWS, rowTop, SEAM, TITLE, TITLE_EN, WIDTH, type Column,
@@ -11,9 +11,11 @@ const FONT = 'Helvetica, Arial, Liberation Sans, sans-serif';
 const CAP = 0.718;
 const FACE = '#eceee8';
 const FACE_EDGE = '#a3a69e';
-const BLUE = '#1f3a93';
-const NAVY = '#1c2b66';
+/** The printed blue, the platform displays' frame blue (see ../aeg/housing). */
+const BLUE = FRAME;
 const GREY = '#6d7689';
+/** The modules' dark edges, where two meet and at the ends of a group. */
+const EDGE = '#909284';
 
 /** The printed words, by mode: the title, and each column's heading with its English. */
 const LEGENDS = {
@@ -30,7 +32,7 @@ const HEADINGS: Record<Exclude<Column, 'place'>, readonly [string, string]> = {
 
 /** Every group of every row, as a run of modules. */
 export const RUNS: ModuleRun[][] = Array.from({ length: ROWS }, (_, row) =>
-  COLUMNS.map((column) => ({ spec: MODULE, font: aegLcd, x: GROUP_X[column], y: rowTop(row), count: GROUPS[column], seam: SEAM })),
+  COLUMNS.map((column) => ({ spec: MODULE, font: aegLcd, x: GROUP_X[column], y: rowTop(row), count: GROUPS[column], seam: SEAM, seamFill: EDGE })),
 );
 
 const layout = (value: string, modules: number): Placed[] => layoutModules(value ?? '', aegLcd, writable(MODULE), modules);
@@ -74,11 +76,11 @@ function header(options: BoardOptions): VNode[] {
   const legends = LEGENDS[options.mode === 'arrivals' ? 'arrivals' : 'departures'];
   const nodes = [
     print(legends.title[0], TITLE.x, TITLE.baseline, TITLE.cap, BLUE, true),
-    print(legends.title[1], TITLE_EN.x, TITLE.baseline, TITLE_EN.cap, NAVY, false),
+    print(legends.title[1], TITLE_EN.x, TITLE.baseline, TITLE_EN.cap, BLUE, false),
     ...COLUMNS.flatMap((column) => {
       const [es, en] = column === 'place' ? legends.place : HEADINGS[column];
       const x = GROUP_X[column] + 0.4 * MODULE.colPitch;
-      return [print(es, x, HEADING.baseline, HEADING.cap, NAVY, true), print(en, x, HEADING_EN.baseline, HEADING_EN.cap, GREY, false)];
+      return [print(es, x, HEADING.baseline, HEADING.cap, BLUE, true), print(en, x, HEADING_EN.baseline, HEADING_EN.cap, GREY, false)];
     }),
   ];
   return nodes.filter((node): node is VNode => node !== undefined);

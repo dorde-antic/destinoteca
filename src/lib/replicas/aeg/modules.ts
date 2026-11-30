@@ -14,6 +14,12 @@ export interface ModuleRun {
   count: number;
   /** The hairline between two modules. */
   seam: number;
+  /**
+   * What shows in that hairline, and at the run's two ends: by default
+   * whatever is drawn behind the run; a colour here is the modules' own
+   * dark edges, as the concourse boards show them.
+   */
+  seamFill?: string;
 }
 
 /** The left edge of module `i` of a run. */
@@ -38,6 +44,10 @@ function inks(run: ModuleRun, placed: readonly Placed[]): string[] {
 export function runNodes(run: ModuleRun, placed: readonly Placed[], look: ModuleLook, refs?: SVGElement[]): VNode[] {
   const glass: VNode[] = [];
   const half = run.seam / 2;
+  if (run.seamFill) {
+    const first = moduleBoxes(run.spec, { x: run.x, y: run.y }).glass;
+    glass.push(h('rect', { x: run.x, y: run.y, width: runWidth(run), height: first.height, fill: run.seamFill }));
+  }
   for (let i = 0; i < run.count; i++) {
     const boxes = moduleBoxes(run.spec, { x: moduleX(run, i), y: run.y });
     glass.push(h('rect', { x: boxes.glass.x + half, y: boxes.glass.y, width: boxes.glass.width - run.seam, height: boxes.glass.height, fill: look.margin }));

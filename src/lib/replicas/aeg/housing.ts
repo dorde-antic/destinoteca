@@ -2,9 +2,9 @@ import { h, num, type ModuleLook, type VNode } from '../../hardware';
 
 /*
  * What AEG's units on the AVE share: a blue frame with rounded corners, an
- * opening whose corners are rounded with it, concentric, a dark line running
- * round where the frame meets the glass, AEG's mark printed light on the
- * frame, and the colours of the liquid crystal.
+ * opening with rounded corners of its own, a dark line running round where
+ * the frame meets the glass, AEG's mark printed light on the frame, and the
+ * colours of the liquid crystal.
  */
 
 export interface Box {
@@ -14,9 +14,17 @@ export interface Box {
   height: number;
 }
 
-/** The frame, flat: no light is drawn, only the colours the parts are. */
-export const FRAME = '#2b3570';
-export const FRAME_EDGE = '#1a2149';
+/**
+ * The frame, flat: no light is drawn, only the colours the parts are. Its
+ * hue is 218 to 228 degrees in every photograph that shows it (La Cartuja,
+ * the slide and the film of the Fundación de los Ferrocarriles Españoles,
+ * the first trip at Atocha, RTVE at Ciudad Real); the slide, the one taken
+ * on colour film in daylight, gives the saturation and the depth, between
+ * #2a4589 and #162e6d. The printed blue of the concourse boards, of the
+ * same hue in RTVE's close shot at Atocha, is this one too.
+ */
+export const FRAME = '#203d88';
+export const FRAME_EDGE = '#15285a';
 /** The dark line where the frame meets the glass. */
 export const OPENING = '#0c0e16';
 export const MARK = '#d2d5dc';
@@ -27,10 +35,12 @@ export const SHEET = '#e9e7dd';
 /**
  * The crystal is a pale grey-green: the band that writes, and a shade apart
  * from it the glass above and below. One tone for every module: nothing here
- * ages or lights apart.
+ * ages or lights apart. The band is 0.78 to 0.91 as bright as the glass
+ * round it in La Cartuja, RTVE's Ciudad Real and Atocha, and the film of
+ * the Fundación (0.87 here).
  */
 export const CRYSTAL: ModuleLook = {
-  band: '#c3c6b1',
+  band: '#b1b4a1',
   margin: '#cdd0bd',
   ink: '#24271f',
 };

@@ -3,7 +3,7 @@ import type { ModuleSpec } from '../../hardware';
 /*
  * One unit. Everything is measured in U, a fifth of the height of a capital
  * in the two lower rows, scaled so that the drawing keeps the size it has
- * always had (and with it the frame and the clock, drawn in those units).
+ * always had.
  *
  * The glass holds three rows of five modules, all as wide as one another.
  * Measured in the pictures (stills of the films of the Fundación de los
@@ -14,17 +14,28 @@ import type { ModuleSpec } from '../../hardware';
  *   4.7 columns tall; the ones of the top row 24 columns, 1.375 times as far
  *   apart (1.375 and 1.372 in two stills), with capitals 5.2 of their
  *   columns tall. A module is a whole number of columns wide, its last
- *   column one pitch from the next module's first; the strip between two
- *   modules is no wider than the one between two columns.
- * - In the frontal photograph of La Cartuja the glass is 42.6 U tall for its
- *   177 U across; from its top edge to the top row's band, 7.9 U; between
- *   that band and the next, 5.5; between the two short ones, 5; and from the
- *   last band to the bottom edge, 7.1. The glass runs a little past the
- *   modules at each side.
+ *   column one pitch from the next module's first.
+ * - The rows, measured from one join to the next in the frontal photograph
+ *   of La Cartuja and in the close shot of the film of the Fundación (where
+ *   the camera looks up, the heights are read against the capitals): a
+ *   lower row takes 10.2 and 10.25 U; the top row 1.45 and 1.51 times as
+ *   much, about 15 U. The band of a lower row sits high in its module:
+ *   about 2 U of glass above it and 3 U below, in both pictures; the top
+ *   row's, in the middle, 3.5 U above and 3.9 below.
+ * - In La Cartuja, from the dark line round the opening to the modules,
+ *   5.4 U above and 5.6 below (5.1 and 5.0 in the close shot), and the
+ *   glass runs past the modules at each side: 3.5 U at the right end, which
+ *   the camera faces, 6.5 at the left, where the frame's inner side shows
+ *   (2.1 U at the left in the close shot, taken from that side, where the
+ *   frame hides some): 3.5 U is kept. The opening, from the middle of its
+ *   dark line, is about 4.0 times as wide as it is tall.
  * - The columns are a little narrower than their pitch: the gap between two
  *   is about a tenth of it, as the close shot of «AVE» and «LANZ» in a film
  *   of the Fundación de los Ferrocarriles Españoles shows, and as the
- *   drawing of the utility model DE 85 17 845 U1 has it.
+ *   drawing of the utility model DE 85 17 845 U1 has it. The light line
+ *   where two modules of a row meet is at the limit of what the photographs
+ *   resolve (no more than half a column pitch in the print of the Talgo
+ *   200 at Atocha); it is kept a hairline.
  *
  * No unit has been measured: there are no sizes here, only proportions.
  */
@@ -37,18 +48,16 @@ const SEGMENT = 0.87;
 /** Every module is as wide as 35 U. */
 const WIDE = 35 * U;
 
-/** The two rows below: 33 columns, capitals 4.7 columns tall. */
-export const SHORT: ModuleSpec = { columns: 33, colPitch: WIDE / 33, capHeight: 5 * U, segment: SEGMENT, marginTop: 2.25 * U, marginBottom: 2.25 * U };
-const tallCap = 5.21 * (WIDE / 24);
-const tallSpare = (tallCap - 7 * U) / 2;
-/** The top row: 24 columns, capitals 5.2 columns tall. */
+/** The two rows below: 33 columns, capitals 4.7 columns tall, the band high in the module. */
+export const SHORT: ModuleSpec = { columns: 33, colPitch: WIDE / 33, capHeight: 5 * U, segment: SEGMENT, marginTop: 1.75 * U, marginBottom: 2.75 * U };
+/** The top row: 24 columns, capitals 5.2 columns tall, the band in the middle of a taller module. */
 export const TALL: ModuleSpec = {
   columns: 24,
   colPitch: WIDE / 24,
-  capHeight: tallCap,
+  capHeight: 5.21 * (WIDE / 24),
   segment: SEGMENT,
-  marginTop: 2.25 * U - tallSpare,
-  marginBottom: 2.75 * U - tallSpare,
+  marginTop: 3.5 * U,
+  marginBottom: 3.65 * U,
 };
 
 /** The strip of sheet between two rows of modules, and the hairline between two modules of a row. */
@@ -56,9 +65,9 @@ export const ROW_GAP = 0.5 * U;
 export const SEAM = 0.3 * U;
 
 /** The glass past the modules: at each side, above and below. */
-export const PAD_X = 1.5 * U;
-export const PAD_TOP = 5.65 * U;
-export const PAD_BOTTOM = 4.85 * U;
+export const PAD_X = 3.5 * U;
+export const PAD_TOP = 5.25 * U;
+export const PAD_BOTTOM = 5.25 * U;
 
 export const MODULE_WIDTH = SHORT.columns * SHORT.colPitch;
 const tallHeight = TALL.marginTop + TALL.capHeight + TALL.marginBottom;
@@ -70,19 +79,23 @@ export const ROW_TOPS = [PAD_TOP, PAD_TOP + tallHeight + ROW_GAP, PAD_TOP + tall
 export const GLASS_WIDTH = MODULES * MODULE_WIDTH + 2 * PAD_X;
 export const GLASS_HEIGHT = ROW_TOPS[2] + shortHeight + PAD_BOTTOM;
 
-/** The frame around the glass, the same on all four sides. */
-export const BEZEL = 9;
 /**
- * The frame's rounded corners, and the opening's, concentric with them: the
- * frame is then of one width all the way round, corners included. The
- * radius is kept well above the frame's width, so that the opening turns
- * roundly too; with an opening almost square against a round outer corner,
- * the frame reads as if it narrowed there, which the photographs do not
- * show.
+ * The frame around the glass, the same on all four sides: in La Cartuja,
+ * from its edge to the middle of the dark line, 0.137 of the opening's
+ * height (15 to 16.5 of 115 pixels); in the slide of the Fundación at
+ * Atocha, the blue alone 0.10 to 0.13 of it.
  */
-export const RADIUS = 13;
-export const INNER_RADIUS = RADIUS - BEZEL;
-/** The dark line around the opening, where the frame meets the glass. */
+export const BEZEL = 11.5;
+/**
+ * The frame's rounded corners, and the opening's. Fitted to the corners in
+ * La Cartuja: the outer radius is 1.35 times the frame's width, and the
+ * opening's, at the middle of its dark line, 0.8 times it — rounder than
+ * concentric corners would be, as the close shot of the Fundación shows
+ * too.
+ */
+export const RADIUS = 15.5;
+export const INNER_RADIUS = 9.3;
+/** The dark line around the opening, where the frame meets the glass: 0.035 of the opening's height. */
 export const OPENING_LINE = 3;
 
 /** The display's own box. */
@@ -93,10 +106,12 @@ export const HEIGHT = GLASS_HEIGHT + 2 * BEZEL;
  * The clock hangs in a box of its own, bolted to the display's: as tall as
  * it, a little wider than it is tall, with the same frame and the same
  * margin, its own box touching the display's. Measured in the photograph of
- * La Cartuja, where the two are 486 and 160 wide and both 136 tall.
+ * La Cartuja, from the outer edges of the frames: the display 494 pixels
+ * wide and 146.5 tall, the clock 164 wide and 144 to 146.5 tall (1.07 in
+ * the slide of the Fundación, taken more from the side).
  */
 export const CLOCK_HEIGHT = HEIGHT;
-export const CLOCK_WIDTH = Math.round(HEIGHT * 1.18 * 10) / 10;
+export const CLOCK_WIDTH = Math.round(HEIGHT * 1.12 * 10) / 10;
 /** The two boxes touch: their frames are bolted side by side. */
 export const GAP = 0;
 
@@ -105,6 +120,10 @@ export const WIDTH = BOARD_WIDTH + GAP + CLOCK_WIDTH;
 /** The glass's top-left corner, inside the frame. */
 export const GLASS_AT = { x: BEZEL, y: BEZEL };
 
-/** The maker's mark on the frame, under the glass and ending just before the corner turns. */
+/**
+ * The maker's mark on the frame, under the glass: in La Cartuja it ends 0.13
+ * of the opening's height short of the opening's right edge, and is about
+ * 0.04 of it tall.
+ */
 export const MARK_HEIGHT = 3.6;
-export const MARK_RIGHT = BOARD_WIDTH - RADIUS - 2;
+export const MARK_RIGHT = BEZEL + GLASS_WIDTH - 11;

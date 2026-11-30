@@ -14,24 +14,30 @@ import type { ModuleSpec } from '../../hardware';
  *   modules.
  * - Each row is eleven modules in five groups: the train in two, the
  *   destination (or origin) in three, the time in one, the platform in one
- *   and the remarks in four. The groups stand a little apart; the modules of
- *   a group meet at a hairline.
+ *   and the remarks in four. The groups stand a little apart, 2.1 C from
+ *   one module's edge to the next, with the face between; the modules of a
+ *   group meet at a dark line about 0.45 C wide, the modules' own edges.
+ *   The time and the platform are the exception: in all five rows of the
+ *   close shot they meet at such a line, with no face between.
  * - A module has 19 columns (19.4 pitches between two joints, with the
  *   joint's own strip), and «Albac», «Córdo» and «Cuenc» fill them
  *   exactly. Its characters, with lower case, are about 5.4 column pitches
  *   tall, close to the tall modules of AEG's platform display.
  * - The module's band is as tall as the characters; the glass above and
- *   below it is 1.8 C, and 2.3 C of the face shows between two rows.
+ *   below it is 2.2 and 2.1 C, and 1.35 C of the face shows between two
+ *   rows (the rows 11.25 C apart). Lit from above, the face casts a dark
+ *   line on the top of each module; it is light, not a part, and is not
+ *   drawn.
  *
  * No unit has been measured: there are no sizes here, only proportions.
  */
 
 export const C = 2;
 
-/** 19 columns in the width 20 C, capitals 5.4 columns tall, in a module as tall as 8.6 C. */
+/** 19 columns in the width 20 C, capitals 5.4 columns tall, with 2.15 C of glass above and below them. */
 const PITCH = (20 * C) / 19;
 const CAP = 5.4 * PITCH;
-export const MODULE: ModuleSpec = { columns: 19, colPitch: PITCH, capHeight: CAP, segment: 0.87, marginTop: (8.6 * C - CAP) / 2, marginBottom: (8.6 * C - CAP) / 2 };
+export const MODULE: ModuleSpec = { columns: 19, colPitch: PITCH, capHeight: CAP, segment: 0.87, marginTop: 2.15 * C, marginBottom: 2.15 * C };
 export const MODULE_WIDTH = MODULE.columns * MODULE.colPitch;
 export const MODULE_HEIGHT = MODULE.marginTop + MODULE.capHeight + MODULE.marginBottom;
 
@@ -42,10 +48,12 @@ export const COLUMNS = Object.keys(GROUPS) as Column[];
 export const MODULES = Object.values(GROUPS).reduce((a, b) => a + b, 0);
 export const ROWS = 5;
 
-/** Between two groups, and the hairline between two modules of a group. */
-export const GROUP_GAP = 1.1 * C;
-export const SEAM = 0.25 * C;
-export const ROW_GAP = 2.3 * C;
+/** Between two groups, and the dark line between two modules of a group. */
+export const GROUP_GAP = 1.65 * C;
+export const SEAM = 0.45 * C;
+export const ROW_GAP = 1.35 * C;
+/** The groups that butt on the next one, as a group's own modules do, with no face between. */
+const BUTTED: ReadonlySet<Column> = new Set(['time']);
 
 /** The face past the modules at the sides and at the bottom, and the printed header above them. */
 export const MARGIN = 2.8 * C;
@@ -58,12 +66,12 @@ export const GROUP_X: Record<Column, number> = (() => {
   let x = MARGIN;
   for (const column of COLUMNS) {
     out[column] = x;
-    x += GROUPS[column] * MODULE_WIDTH + GROUP_GAP;
+    x += GROUPS[column] * MODULE_WIDTH + (BUTTED.has(column) ? 0 : GROUP_GAP);
   }
   return out;
 })();
 
-export const WIDTH = MARGIN * 2 + MODULES * MODULE_WIDTH + (COLUMNS.length - 1) * GROUP_GAP;
+export const WIDTH = MARGIN * 2 + MODULES * MODULE_WIDTH + COLUMNS.slice(0, -1).filter((column) => !BUTTED.has(column)).length * GROUP_GAP;
 export const rowTop = (row: number): number => HEADER + row * (MODULE_HEIGHT + ROW_GAP);
 export const HEIGHT = rowTop(ROWS - 1) + MODULE_HEIGHT + BOTTOM;
 
