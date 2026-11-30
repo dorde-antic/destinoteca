@@ -28,12 +28,13 @@ import type { SegmentFont } from '../lcd-panel';
  *   ten instances agree, read segment by segment on the small display of
  *   Ciudad Real and the board of Atocha.
  * - Read the same way: the 1's flag (a2, a3, b, c1), the 4's diagonal (a2,
- *   b1, b2, c1) and crossbar (e), the R's leg (e1, f1, f2, g2, g3), the G's
- *   spur (c3, d3), the colon (c2 and f), and the wide E, whose middle arm
+ *   b1, b2, c1) and crossbar (e), the R's leg (e1, f1, f2, g2, g3), the colon (c2 and f), and the wide E, whose middle arm
  *   stops at its third column.
- * - The face is smooth: a stroke that leans stays in one column and follows
- *   its diagonals and arches on both sides (BS and FS below), as the N's
- *   middle column does in «LANZ»; nothing is drawn as a stair.
+ * - The face is smooth: a stroke that leans follows the column's diagonals
+ *   and arches on both sides, as the N's middle column does in «LANZ»; no
+ *   piece hangs from another by a point, and the only sharp corners left are
+ *   where a leaning stroke is cut by the edge of its column, which the
+ *   column cannot avoid.
  * - The V is the A turned over: its legs end on the diagonals of d and f,
  *   and its middle columns lean in to the foot.
  * - The N's middle column is one leaning stroke from b down to f.
@@ -122,7 +123,7 @@ const GLYPHS: Record<string, Glyph> = {
   D: widen([F, TB, OR]),
   E: g([F, TMB, or(T, '... ... ... ##. .. ... ...', B)], [F, TMB, or(T, '... ... ... ##. .. ... ...', B), '##. ... ... ... .. ... ##.']),
   F: g([F, or(T, M), or(T, '... ... ... ##. .. ... ...')]),
-  G: g([OL, '### ... ... ..# .. ... ###', '##. ... ... ### ## ### ##.'], [OL, TB, '### ... ... ..# .. ... ###', '##. ... ... ### ## ### ##.']),
+  G: g([OL, TMB, '##. ... ... ### ## ### ##.'], [OL, TB, TMB, '##. ... ... ### ## ### ##.']),
   H: g([F, M, F]),
   I: g([F], ['### ... ... ... .. ... ###', F, '### ... ... ... .. ... ###']),
   J: widen(['... ... ... ... .. ### .##', B, '### ### ### ### ## ### ##.']),
@@ -132,7 +133,7 @@ const GLYPHS: Record<string, Glyph> = {
   N: g([F, BS, F]),
   O: widen([OL, TB, OR]),
   P: widen([F, or(T, M), '##. ### ### ##. .. ... ...']),
-  Q: g([OL, or(TB, '... ... ... ... .# ..# ...'), '##. ### ### ### ## ### ###']),
+  Q: g([OL, or(TB, '... ... ... ... .# .## ...'), '##. ### ### ### ## ### ###']),
   R: g([F, or(T, M), '##. ### ### ##. #. ##. .##'], [F, or(T, M), or(T, M), '##. ### ### ##. #. ##. .##']),
   S: widen(['.## ### ### ### .. ... .##', TMB, '##. ... ... ### ## ### ##.']),
   T: g([T, F, T]),
@@ -141,7 +142,7 @@ const GLYPHS: Record<string, Glyph> = {
   W: g([F, DL, '... ... .#. ### ## ### ...', '... ... ... #.. #. ##. .##', F]),
   X: g([GT, LT]),
   Y: g(['... #.. ##. .## .. ... ...', '... ... ... ### ## ### ###', '... ..# .## ##. .. ... ...']),
-  Z: g([TB, or(T, B, DL), or(T, B, DU)]),
+  Z: g([TB, or(T, B, DL), or(T, B, '... .## .## ##. #. ... ...')]),
 
   a: g([xOL, or(xT, '... ... ... ... .. ... ##.'), '... ... ##. ### ## ### ###']),
   b: widen([F, or(xT, B), xOR]),
@@ -215,13 +216,13 @@ function folder(upper: boolean): (text: string) => string {
       .join('');
 }
 
-/** Accented lower case: the letter with its mark over band a/b of its middle column. */
+/** Accented lower case: the letter with its mark in band a of its middle column, clear of the letter below. */
 for (const [char, base, mark] of [
-  ['á', 'a', '.## .#. ...'],
-  ['é', 'e', '.## .#. ...'],
-  ['í', 'i', '.## .#. ...'],
-  ['ó', 'o', '.## .#. ...'],
-  ['ú', 'u', '.## .#. ...'],
+  ['á', 'a', '.## ... ...'],
+  ['é', 'e', '.## ... ...'],
+  ['í', 'i', '.## ... ...'],
+  ['ó', 'o', '.## ... ...'],
+  ['ú', 'u', '.## ... ...'],
   ['ü', 'u', '.#. ... ...'],
 ] as const) {
   const glyph = TABLE.get(base)!;
