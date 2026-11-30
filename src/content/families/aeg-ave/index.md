@@ -28,8 +28,15 @@ references:
     date: '1985-06-14'
     url: https://patents.google.com/patent/DE8517845U1/de
     note: >-
-      Modelo de utilidad de AEG: la columna de 22 segmentos. Los dibujos, en
-      https://oierlauzi.github.io/destinoteca/documentos/de8517845u1-dibujos.pdf
+      Modelo de utilidad de AEG con la columna de 22 segmentos que, con toda
+      probabilidad, es la de los módulos del AVE.
+  - title: DE 85 17 845 U1, figuras 1 y 2
+    author: Licentia Patent-Verwaltungs-GmbH
+    date: '1985-06-14'
+    url: https://oierlauzi.github.io/destinoteca/documentos/de8517845u1-dibujos.pdf
+    note: >-
+      Los dibujos del modelo, copiados del DPMA: la columna de 22 segmentos y
+      un módulo con una M, una y y un 2 escritos en ella.
   - title: Geavision. LCD Komponenten / LCD Components
     author: AEG Gesellschaft für moderne Informationssysteme
     date: '2007'
@@ -90,7 +97,10 @@ las esquinas cortadas están a la misma altura y tienen la misma forma.
 ### De dónde viene la columna
 
 En 1985 Licentia, la sociedad que guardaba las patentes de AEG, registró en
-Alemania el modelo de utilidad DE 85 17 845 U1, una pantalla de cristal
+Alemania el modelo de utilidad
+[DE 85 17 845 U1](https://patents.google.com/patent/DE8517845U1/de)
+([dibujos](https://oierlauzi.github.io/destinoteca/documentos/de8517845u1-dibujos.pdf)),
+una pantalla de cristal
 líquido para estaciones, aeropuertos y ferias hecha de módulos que se ponen
 uno junto a otro. Cada módulo tiene columnas verticales iguales, de 22
 segmentos repartidos en ocho bandas: un arco apuntado arriba, dos diagonales,
@@ -104,9 +114,9 @@ fotografías ponen los trazos de los módulos del AVE: el brazo de arriba de la
 E ocupa el 15 % de alto de la letra, el brazo del medio del 42 al 58 %, la
 barra de la A del 57 al 68 % y el pie desde el 85 %. Lo mismo ocurre con
 el ancho: una letra mide unas cinco columnas de alto, en el dibujo y en las
-fotografías. Ningún
-documento dice, de todos modos, que los cristales del AVE se hicieran con
-ella.
+fotografías. Es, con toda probabilidad, la columna de estos módulos, y la
+que usan las réplicas; ningún documento dice, de todos modos, que los
+cristales del AVE se hicieran con ella.
 
 Años después AEG vendía otra columna con la misma idea, la *Geascript
 Proportional* de 24 segmentos de su catálogo de 2007. No es la del AVE: sus
