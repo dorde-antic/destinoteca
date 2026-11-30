@@ -49,3 +49,15 @@ describe('Geascript Proportional', () => {
     expect(columns[3]!.some(Boolean)).toBe(false);
   });
 });
+
+describe('the Geascript cell layouts', () => {
+  it('have the segments the brochure draws, and every glyph one bit per segment', () => {
+    const counts = [12, 38, 95, 112];
+    geascript.GEASCRIPT_CELL_FONTS.forEach((font, i) => {
+      expect(font.layout.segments, font.id).toHaveLength(counts[i]!);
+      for (const char of font.documented) expect(font.glyph(char), `${font.id} ${char}`).toHaveLength(counts[i]!);
+    });
+    expect(geascript.geascript38.glyph('A')!.filter(Boolean).length).toBeGreaterThan(10);
+    expect(geascript.geascript7Plus.documented).toContain('8');
+  });
+});
