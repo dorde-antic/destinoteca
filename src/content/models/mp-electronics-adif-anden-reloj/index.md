@@ -45,6 +45,8 @@ variants:
 locations:
   - site: es/alcazar-de-san-juan
     status: in-service
+  - site: es/barcelona-sants
+    status: in-service
 photos:
   - id: alcazar-de-san-juan
     src: ./alcazar-de-san-juan.jpg
@@ -58,6 +60,30 @@ photos:
     sourceUrl: https://maps.app.goo.gl/Zztvoae2x7iE432w9
     source: Google Maps
     license: rights-reserved-credited
+  - id: sants-via-2
+    src: ./sants-via-2.jpg
+    alt: >-
+      Un cartel de andén con un reloj redondo a la izquierda, colgado en un
+      andén subterráneo junto a un tren morado de líneas naranjas y verdes.
+    caption: >-
+      Barcelona Sants, vía 2, con el reloj a la izquierda y la vía a la
+      derecha, junto a un tren de Avlo.
+    place: Barcelona Sants
+    author: Usuario de Google Maps
+    sourceUrl: 'https://www.google.com/maps/place/Barcelona-Sants/@41.3784694,2.1399016,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgICG0omJSg!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FANWiy9RspKntp-apLG3R_qBz_T-JQU3M8OLdNhy-HGbnqFBBnhAhaQFE0vsN0vHdkavjstu2dICm8G1UGfzEShVnPPhzhuUow1Zyo77UF-nIC9ioV8HdztY90pKijQ0FTAjgL7XvT1vF%3Dw203-h152-k-no!7i4608!8i3456!4m16!1m8!3m7!1s0x12a498863a0819fd:0xfdb69df66dad168c!2sSants,+Sants-Montju%C3%AFc,+Barcelona!3b1!8m2!3d41.3754426!4d2.1355003!16s%2Fm%2F02rg8xp!3m6!1s0x12a49880d4cf5639:0x3a7c2d44a50f178f!8m2!3d41.37896!4d2.13983!10e5!16s%2Fm%2F03c2wrl'
+    source: Google Maps
+    license: rights-reserved-credited
+  - id: sants-via-3
+    src: ./sants-via-3.jpg
+    alt: >-
+      Un cartel de andén con un reloj redondo a la derecha, colgado de dos
+      barras sobre un andén subterráneo por el que caminan viajeros con maletas.
+    caption: Barcelona Sants, vía 3, con la vía a la izquierda y el reloj a la derecha.
+    place: Barcelona Sants
+    author: Usuario de Google Maps
+    sourceUrl: 'https://www.google.com/maps/place/Barcelona-Sants/@41.37896,2.13983,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhBk-S7CFLbT0OFnc9ECY9VL!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FANWiy9TSyXxUq5vRW8-z3O6qlrbXGXfiYsDVw8OSv6R9EfY_5BILU0REEl9-8cWnXaUJEO1XD_C5JTW5WKTvSWixnB344jjvw83uq5l4aZw69pcQ7LJw_04CEQ2eRWru1xJNb1zUPh8bnjtHlvaM%3Dw203-h270-k-no!7i3060!8i4080!4m16!1m8!3m7!1s0x12a498863a0819fd:0xfdb69df66dad168c!2sSants,+Sants-Montju%C3%AFc,+Barcelona!3b1!8m2!3d41.3754426!4d2.1355003!16s%2Fm%2F02rg8xp!3m6!1s0x12a49880d4cf5639:0x3a7c2d44a50f178f!8m2!3d41.37896!4d2.13983!10e5!16s%2Fm%2F03c2wrl'
+    source: Google Maps
+    license: rights-reserved-credited
 replica:
   id: mp-electronics-adif-anden-reloj
 stage: stub
@@ -69,6 +95,9 @@ número de vía. El reloj es redondo, con aro metálico, y en la mayoría de las
 fotografías lleva la esfera del [reloj Festina de ADIF](../festina-adif-reloj/);
 en Alcázar de San Juan lleva en su lugar la de MP Electronics: su marca, sin
 números y con agujas sencillas, de barra.
+
+En Barcelona Sants, donde los rótulos impresos añaden el catalán, lleva la
+esfera de Festina, a un lado o al otro según la vía.
 
 Como el cartel sin reloj, se hace en dos manos: con la vía y la franja verde
 a la izquierda, y el reloj a la derecha, o al revés.

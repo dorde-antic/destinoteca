@@ -26,7 +26,9 @@ locations:
   - site: es/madrid-chamartin
     status: retired
     to: 2026
-    note: En los andenes y los vestíbulos de Cercanías. Se retiraron todos en 2026.
+    note: >-
+      En los andenes y los vestíbulos de Cercanías. Se retiraron todos en 2026;
+      los de un vestíbulo, en septiembre, y los sustituyó un videowall.
 photos:
   - id: chamartin-ecomovilidad
     src: ./chamartin-ecomovilidad.jpg
@@ -60,6 +62,30 @@ photos:
     place: Madrid Chamartín
     author: Hugo Carabaña Menéndez
     license: rights-reserved-credited
+  - id: chamartin-vestibulo
+    src: ./chamartin-vestibulo.jpg
+    alt: >-
+      Dos paneles de salidas con la cabecera verde de adif, colgados uno junto
+      al otro de una pared blanca, sobre la entrada de un vestíbulo comercial.
+    caption: >-
+      Madrid Chamartín, en un vestíbulo. Se retiraron en septiembre de 2026 y
+      los sustituyó un videowall.
+    place: Madrid Chamartín
+    author: Usuario de Google Maps
+    sourceUrl: 'https://www.google.com/maps/place/Madrid-Chamart%C3%ADn/@40.4721436,-3.6825397,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhB5ooe0IiYLG-jVcPJae4DV!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FANWiy9SIYi1uyttgk6SnWaicZ7u0yIAZAnYK-kNQJMxiUHv7RqvqO4W7rvtRIpti-2U_a9T-WlyxyYg0f3dUEIEcxQ16P4FHABvbX7WzYqY_R8aofznLc-kP_IeqUTLvJ5lmP7p1SyLADpYktsRu%3Dw203-h270-k-no!7i4344!8i5792!4m7!3m6!1s0xd4229157fead1c1:0x29eb160572bb9256!8m2!3d40.4721436!4d-3.6825397!10e5!16s%2Fg%2F120zcmlb'
+    source: Google Maps
+    license: rights-reserved-credited
+  - id: chamartin-cristal
+    src: ./chamartin-cristal.jpg
+    alt: >-
+      Un panel de salidas con la cabecera verde de adif, colgado bajo un techo
+      y visto a través de un cristal, con trenes de Cercanías al fondo.
+    caption: Madrid Chamartín, visto a través de un cristal.
+    place: Madrid Chamartín
+    author: Usuario de Google Maps
+    sourceUrl: 'https://www.google.com/maps/place/Madrid-Chamart%C3%ADn/@40.4721436,-3.6825397,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEJqKjdr24KzcFw!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FANWiy9RaxeKVNcx2DBkqPE_9AzMOmudNy3-HZqcBr-ugq5GX_BETNafrvWHXVOZFkE4qK6k2UQCcKjTiPoVVYPlqXBChJfGa3dOE3oxndGXRHXXmjE79S_sEzvdFSE0zc9OIHZJ656Q%3Dw203-h270-k-no!7i3024!8i4032!4m7!3m6!1s0xd4229157fead1c1:0x29eb160572bb9256!8m2!3d40.4721436!4d-3.6825397!10e5!16s%2Fg%2F120zcmlb'
+    source: Google Maps
+    license: rights-reserved-credited
 cover: chamartin-ecomovilidad
 replica:
   id: mp-electronics-adif-cercanias
@@ -76,7 +102,9 @@ En lugar de paneles separados para cada columna, cada una de sus doce filas
 es una sola tira de LED ámbar discretos, de siete puntos de alto, con la vía,
 el destino y el próximo tren: los minutos que faltan o la hora.
 
-En Madrid Chamartín se retiraron todos en 2026.
+En Madrid Chamartín se retiraron todos en 2026. En un vestíbulo
+colgaban dos juntos; se quitaron en septiembre y en su lugar se puso un
+videowall.
 
 ## Lo que no se sabe
 
