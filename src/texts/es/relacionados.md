@@ -1,5 +1,5 @@
 Otros sitios y proyectos que documentan carteles de información al viajero,
-hablan con ellos o los reproducen. Ninguno forma parte de este archivo; cada
+los conservan, hablan con ellos o los reproducen. Ninguno forma parte de este archivo; cada
 uno es de quien se indica.
 
 ## Ingeniería inversa y réplicas
@@ -27,6 +27,11 @@ uno es de quien se indica.
 - **[pantallas-estaciones](https://github.com/mariomnts/pantallas-estaciones)**,
   de Mario Montes. Un configurador no oficial de las pantallas de información
   de las estaciones de Adif.
+- **[Ferropanel](https://ferropanel.rubenbupe.com/)**, de Rubén Buzón
+  ([código](https://github.com/rubenbupe/adif-panel-configurator)). Otro
+  configurador de las pantallas de salidas y llegadas de las estaciones de
+  Adif, con sus datos en directo, que se filtran por estación, vía, servicio,
+  compañía e idioma.
 - **[db-fakedisplay](https://github.com/derf/db-fakedisplay)**, de derf, en
   servicio en [dbf.finalrewind.org](https://dbf.finalrewind.org/). Paneles
   de salidas de estaciones alemanas en el navegador.
@@ -55,6 +60,13 @@ uno es de quien se indica.
 
 ## Documentación y generadores
 
+- **[MetroLED](https://aitor2010aitor.github.io/-teleindicadores/)**, de
+  Aitor ([código](https://github.com/aitor2010aitor/-teleindicadores)). Una
+  web para componer y descargar teleindicadores españoles: los paneles de
+  salidas de Adif (el clásico de letras amarillas y el de alta velocidad), el
+  indicador de andén de Cercanías en Atocha, el de andén de Metro de Madrid,
+  los de Metrovalencia y las pantallas interiores de los trenes de Media
+  Distancia de Renfe y de Metro de Madrid.
 - **[Online-Zugzielanzeiger](https://anrufschranke.de/zza/)**, en
   anrufschranke.de. Generadores de indicadores de andén alemanes con datos en
   directo, entre ellos el gran tablero de cristal líquido «Typ 7» de AEG MIS,
@@ -72,6 +84,17 @@ uno es de quien se indica.
 - **[Zugzielanzeiger](https://de.wikipedia.org/wiki/Zugzielanzeiger)** y
   **[Fallblattanzeige](https://de.wikipedia.org/wiki/Fallblattanzeige)**, en
   la Wikipedia en alemán.
+
+## Museos y colecciones
+
+- **[Sala de relojes](https://museodelferrocarril.org/pdf/ColeccionPermanente/Sala_Relojes_Espa%C3%B1ol.pdf)**
+  del Museo del Ferrocarril de Madrid. Relojes de estación conservados y cómo
+  se pasaba la hora: el reloj patrón del despacho del jefe de estación movía,
+  con una transmisión que atravesaba la pared, las agujas del reloj de andén
+  de dos caras, «de cuña», que no tiene maquinaria propia.
+- **[Colección de ASAFAL](https://asafal.es/coleccion/)**, la Asociación de
+  Amigos del Ferrocarril de Almería. Su sede-museo guarda, entre otras
+  piezas, un panel luminoso de horario de trenes (F-107).
 
 ¿Falta alguno? [Abre una incidencia](https://github.com/oierlauzi/destinoteca/issues/new)
 o mira [cómo contribuir](../contribuir/).
