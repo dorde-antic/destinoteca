@@ -21,7 +21,8 @@ references:
 
 Los dos equipos se han fotografiado sobre todo en Lleida Pirineus, una de las
 estaciones de la línea de alta velocidad Madrid-Barcelona, y los carteles de
-andén también en Camp de Tarragona. Los hizo
+andén también en Camp de Tarragona y, fuera de la línea, en Tarragona. Los
+hizo
 [MP Electronics](../../fabricantes/mp-electronics/), cuya placa llevan en el
 marco.
 

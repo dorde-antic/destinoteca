@@ -164,7 +164,7 @@ function scene(frame: AveAndenFrame, options: AveAndenOptions, seconds: number, 
   const clock =
     options.dial === 'original'
       ? originalClock(a, refs?.hands)
-      : clockScene({ case: 'chrome', inlays: false, secondHand: 'dark', motion: options.motion, dial: 'festina' }, a, `${ids.unlit}-k`, refs?.hands);
+      : clockScene({ case: 'chrome', inlays: false, secondHand: 'dark', motion: options.motion, dial: options.dial === 'mp' ? 'mp' : 'festina' }, a, `${ids.unlit}-k`, refs?.hands);
   const leds = all.flatMap((panel, i) => [
     // A square window close round the LEDs, as photographed.
     h('rect', { x: panel.x - 0.6, y: panel.y - 0.6, width: panel.cols + 1.2, height: PANEL_ROWS + 1.2, fill: PANEL, stroke: BEZEL, 'stroke-width': 0.5 }),

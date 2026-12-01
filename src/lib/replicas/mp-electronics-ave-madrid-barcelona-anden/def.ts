@@ -28,7 +28,8 @@ export interface AveAndenOptions {
   face: Face;
   clockSide: ClockSide;
   regional: Regional;
-  dial: 'festina' | 'original';
+  /** The first white clock, Festina's, or MP Electronics' own dial. */
+  dial: 'festina' | 'original' | 'mp';
   motion: HandMotion;
   color: string;
   lineColor: string;
@@ -68,7 +69,11 @@ export const optionsSchema: ParamSchema = {
     },
     {
       key: 'dial', urlKey: 'esfera', type: 'select', label: 'ave.mp.opt.dial', help: 'ave.mp.opt.dial.help', default: 'original', group: 'board',
-      choices: [{ value: 'original', label: 'ave.mp.dial.original' }, { value: 'festina', label: 'ave.mp.dial.festina' }],
+      choices: [
+        { value: 'original', label: 'ave.mp.dial.original' },
+        { value: 'festina', label: 'ave.mp.dial.festina' },
+        { value: 'mp', label: 'ave.mp.dial.mp' },
+      ],
     },
     motionField('board'),
     { key: 'color', type: 'color', label: 'adif.opt.color', default: AMBER, group: 'look', choices: colorChoices },

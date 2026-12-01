@@ -1,8 +1,8 @@
 ---
 name: Teleindicador LED de andén con reloj de MP Electronics de la alta velocidad Madrid-Barcelona
 summary: >-
-  El cartel de andén de Lleida Pirineus y Camp de Tarragona: hora, tren y
-  destino en tres filas de LED, el número de vía impreso en grande y un reloj
+  El cartel de andén de Lleida Pirineus, Camp de Tarragona y Tarragona: hora,
+  tren y destino en tres filas de LED, el número de vía impreso en grande y un reloj
   de agujas. Llevó primero una cara blanca y después la de adif.
 kind: platform-indicator
 technologies:
@@ -42,6 +42,14 @@ variants:
     replicaPreset:
       cara: adif
       esfera: festina
+  - id: esfera-mp
+    name: Con esfera de MP Electronics
+    description: >-
+      Con la cara de adif y un reloj con la esfera de la propia MP
+      Electronics, sin números.
+    replicaPreset:
+      cara: adif
+      esfera: mp
   - id: reloj-derecha
     name: Reloj a la derecha
     description: Las filas a la izquierda, y a su derecha el número de vía y el reloj.
@@ -62,6 +70,8 @@ locations:
     status: in-service
   - site: es/camp-de-tarragona
     status: in-service
+  - site: es/tarragona
+    status: unknown
 photos:
   - id: lleida-2006
     src: ./lleida-2006.jpg
@@ -136,6 +146,17 @@ photos:
     sourceUrl: https://www.trenscat.com/lav/images/camptarragona/P211001062.jpg
     source: Trenscat
     license: rights-reserved-credited
+  - id: tarragona
+    src: ./tarragona.jpg
+    alt: >-
+      Bajo una marquesina, un cartel de andén de adif colgado de un pilar, con
+      las filas a la izquierda, el número de vía y un reloj a la derecha.
+    caption: Tarragona, con el reloj de esfera de MP Electronics.
+    place: Tarragona
+    author: Usuario de minube
+    sourceUrl: https://www.minube.com/rincon/estacion-de-tren-de-tarragona-a94369
+    source: minube
+    license: rights-reserved-credited
 cover: lleida-2023
 references:
   - title: Lleida Pirineus
@@ -149,7 +170,8 @@ stage: stub
 ---
 
 Es el cartel que anuncia el próximo tren de cada vía en Lleida Pirineus y en
-Camp de Tarragona, en la línea de alta velocidad Madrid-Barcelona. Lo hizo
+Camp de Tarragona, estaciones de la línea de alta velocidad Madrid-Barcelona;
+también se ha fotografiado en Tarragona, fuera de ella. Lo hizo
 [MP Electronics](../../fabricantes/mp-electronics/), como el
 [tablero de salidas](../mp-electronics-ave-madrid-barcelona-teleindicador/) del
 vestíbulo de Lleida; su placa va en el marco, bajo las filas.
@@ -173,8 +195,10 @@ Lleida hay de las dos, a veces en el mismo andén.
 
 En 2006 tenía la cara blanca, con los rótulos y el número de vía en azul; en
 2008 ya llevaba la oscura de adif. La caja, las filas y el reloj son los
-mismos: se cambió la cara. El reloj blanco de entonces lleva ahora, por lo
-menos en algunos carteles, la esfera del [reloj Festina de ADIF](../festina-adif-reloj/).
+mismos: se cambió la cara. En lugar del reloj blanco de entonces, unos
+carteles llevan ahora el [reloj Festina de ADIF](../festina-adif-reloj/) y
+otros, como uno de Tarragona, uno con la esfera de MP Electronics, sin
+números.
 
 En Camp de Tarragona la tercera fila se ha fotografiado en rojo; en Lleida,
 en ámbar.

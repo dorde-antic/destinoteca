@@ -110,6 +110,7 @@ describe('Madrid-Barcelona platform sign', () => {
     const frame = { time: '13:36', train: 'AVE 9823', destination: 'CAMP DE TARRAGONA', line: 'AVE', platform: '1' };
     const festina = renderAnden(frame, andenOptions);
     expect(festina).not.toEqual(renderAnden(frame, { ...andenOptions, dial: 'original' }));
+    expect(festina).not.toEqual(renderAnden(frame, { ...andenOptions, dial: 'mp' }));
     expect(festina).not.toEqual(renderAnden(frame, { ...andenOptions, face: 'white' }));
     expect(festina).not.toEqual(renderAnden(frame, { ...andenOptions, clockSide: 'right' }));
   });

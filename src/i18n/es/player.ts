@@ -295,9 +295,10 @@ export const player: Record<string, string> = {
   'ave.mp.clockSide.left': 'A la izquierda',
   'ave.mp.clockSide.right': 'A la derecha',
   'ave.mp.opt.dial': 'Reloj',
-  'ave.mp.opt.dial.help': 'El blanco de los primeros años, o el de Festina que lleva después.',
+  'ave.mp.opt.dial.help': 'El blanco de los primeros años; después, el de Festina o uno con la esfera de MP Electronics.',
   'ave.mp.dial.festina': 'Festina',
   'ave.mp.dial.original': 'El primero, blanco',
+  'ave.mp.dial.mp': 'MP Electronics',
 
   // --- Panel LED de Cercanías de MP Electronics para ADIF ---
   'cercanias.frame.platform': 'Vía',
