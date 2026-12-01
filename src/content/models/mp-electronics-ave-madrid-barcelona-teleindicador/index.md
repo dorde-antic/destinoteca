@@ -25,7 +25,6 @@ operators:
     from: 2005
 families:
   - mp-electronics-ave-madrid-barcelona
-  - mp-electronics-adif
 countries:
   - es
 status: in-service

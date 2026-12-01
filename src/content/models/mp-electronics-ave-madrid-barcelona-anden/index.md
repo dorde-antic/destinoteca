@@ -22,7 +22,6 @@ operators:
     role: owner
 families:
   - mp-electronics-ave-madrid-barcelona
-  - mp-electronics-adif
 countries:
   - es
 status: in-service

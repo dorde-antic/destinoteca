@@ -26,9 +26,3 @@ Se conocen estos modelos:
   próximo tren en tres filas y el número de vía junto a una franja verde. Hay
   una versión [con reloj](../../catalogo/mp-electronics-adif-anden-reloj/) y
   otra [vertical](../../catalogo/mp-electronics-adif-anden-vertical/).
-
-En la línea de alta velocidad Madrid-Barcelona hay un
-[tablero de salidas](../../catalogo/mp-electronics-ave-madrid-barcelona-teleindicador/)
-y un [cartel de andén](../../catalogo/mp-electronics-ave-madrid-barcelona-anden/)
-de otro diseño, que primero tuvieron una cara blanca y después recibieron la
-de adif. Tienen [familia propia](../mp-electronics-ave-madrid-barcelona/).
