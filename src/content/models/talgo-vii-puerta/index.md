@@ -20,6 +20,8 @@ manufacturerUnknown: true
 operators:
   - ref: renfe
     role: operator
+families:
+  - talgo-puertas
 countries:
   - es
 status: unknown
@@ -40,21 +42,16 @@ locations:
       Una fotografía de 2009, de autor desconocido, muestra uno de estos
       indicadores anunciando un Trenhotel.
 variants:
+  - id: amarillo-sobre-pardo
+    name: Amarillo sobre pardo
+    description: Los caracteres amarillos sobre casillas pardas, encendidos.
+    replicaPreset:
+      color: amarillo
   - id: naranja-sobre-gris
     name: Naranja sobre gris
     description: Los caracteres naranjas sobre casillas grises, como se ven de día.
     replicaPreset:
       color: gris
-  - id: amarillo-sobre-rojo
-    name: Amarillo sobre rojo
-    description: Los caracteres amarillos pálidos sobre casillas rojas, en una fotografía de noche de 2007.
-    replicaPreset:
-      color: rojo
-  - id: amarillo-sobre-pardo
-    name: Amarillo sobre pardo
-    description: Los caracteres amarillos sobre casillas pardas, en una fotografía de 2015.
-    replicaPreset:
-      color: amarillo
 photos:
   - id: serie-130-2007
     src: ./serie-130-2007.jpg
@@ -75,7 +72,9 @@ photos:
     alt: >-
       El mismo indicador encendido de noche: casillas de un rojo intenso y
       letras amarillas pálidas, y las tres cifras del coche a la izquierda.
-    caption: Un indicador de la serie 130 de noche, en 2007.
+    caption: >-
+      Un indicador de la serie 130 de noche, en 2007. El tono rojo es de la
+      fotografía, no del indicador.
     date: '2007'
     author: José Luis Fernández
     sourceUrl: https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgOlEr3rJE4XEk6RIswZAAXl1IFizpwliCsmkABHFMCuFuxjBaGIjavHwuEveDzWJVjXVa_7FK9DmUbwFSl6CPUrRLtYPJkqhi-RyOyj1KeTlQaknFW7O0ZkiQSDhHez_ELmN0uI6w2EPs/s640/Talgo130-1.jpg
@@ -115,11 +114,6 @@ references:
     publication: Wikipedia
     url: https://es.wikipedia.org/wiki/Serie_730_de_Renfe
     note: Su formación en 2012 con quince trenes de la serie 130.
-  - title: Geavision. LCD Komponenten / LCD Components
-    author: AEG Gesellschaft für moderne Informationssysteme
-    date: '2007'
-    url: https://www.bhb.pt/en/images/Produtos/Energia/Sistemas_Informacao/Paineis_LCD/Segmentos/BROCHURE_GEAVISION_SEGMENT_VF.pdf
-    note: El trazado de segmentos Geascript 38, en las páginas 10 y 11 (el enlace lleva a la edición de 2015).
 replica:
   id: talgo-vii-puerta
   poster:
@@ -132,33 +126,27 @@ stage: article
 ---
 
 Los coches Talgo VII de los Alvia de la serie 130 de Renfe llevan en el
-costado, junto a las puertas, una pantalla de cristal líquido con el número del
-coche y cuatro líneas de texto. Cada tren de la serie tiene once coches entre
-sus dos cabezas tractoras; los dos primeros trenes se entregaron a finales de
-2006 y la serie empezó a llevar viajeros el 6 de noviembre de 2007. Las
-fotografías más antiguas de estos indicadores son de ese año.
+costado, junto a las puertas, uno de los
+[indicadores de puerta de los coches Talgo](../../familias/talgo-puertas/).
+Cada tren de la serie tiene once coches entre sus dos cabezas tractoras; los
+dos primeros trenes se entregaron a finales de 2006 y la serie empezó a llevar
+viajeros el 6 de noviembre de 2007. Las fotografías más antiguas de estos
+indicadores son de ese año.
 
 En 2012 quince trenes de la serie 130 se convirtieron en la serie 730, con sus
 mismos coches. Una fotografía de 2009 muestra uno de estos indicadores
 anunciando un Trenhotel, que también rodaba en coches Talgo VII.
 
-Quién los hizo no se sabe. Sus líneas escriben con los mismos caracteres que
-el [indicador de puerta de los Talgo 350](../talgo-350-puerta/): los del
-Geascript 38, uno de los trazados de los cristales
-[Geavision](../../tecnologias/geavision/) de AEG.
-
 ## Cómo es
 
-Un cristal oscuro, el doble de ancho que de alto y de esquinas redondeadas, en
-un marco de goma negra con un bisel gris por dentro. Lleva impresos en
-negrita, en gris claro, «COCHE» a la izquierda y, encima de las líneas,
-«Nº DE TREN» y «HORA DE SALIDA»; las líneas no siguen esa división, y lo
-escrito va donde lo pone el tren, debajo de un rótulo o del otro.
+El cristal es el doble de ancho que de alto, y su goma negra lleva por dentro
+un bisel gris. Lleva impresos en negrita «COCHE», a la izquierda, y, encima
+de las líneas, «Nº DE TREN» y «HORA DE SALIDA»; las líneas no siguen esa
+división, y lo escrito va donde lo pone el tren, debajo de un rótulo o del
+otro.
 
-Las cuatro líneas tienen catorce casillas cada una, más separadas que en los
-Talgo 350 y tan altas, con respecto a su anchura, como las dibuja AEG. Escriben
-igual que aquellas: la «I» es una barra sin remates, y los dos puntos, el
-guion y la barra se forman con piezas sueltas.
+Las cuatro líneas tienen las casillas más separadas que en los Talgo 350, y
+tan altas, con respecto a su anchura, como las dibuja AEG.
 
 El número del coche, debajo de «COCHE», va en tres cifras más estrechas y
 altas que los caracteres de las líneas, de un cristal distinto: cada cifra es
@@ -176,23 +164,19 @@ nombres de lugar, uno en cada línea.
 
 ## Colores
 
-Como los de los Talgo 350, cambian de color de una fotografía a otra. De día,
-las casillas se ven grises y los caracteres naranjas; en una fotografía de
-noche de 2007, las casillas son rojas y los caracteres amarillos pálidos; en
-la de 2015, las casillas son pardas y los caracteres amarillos.
+Encendidos, los caracteres son amarillos sobre casillas pardas, como en las
+fotografías de 2009 y 2015. De día se ven naranjas sobre casillas grises. Una
+fotografía de noche de 2007 los muestra sobre casillas rojas, pero ese tono es
+de la fotografía.
 
 ## Lo que no se sabe
 
-- **Quién los hizo**, y si el cristal es de AEG o de otra empresa que usara
-  su trazado.
 - **Cómo está cortado el cristal de las cifras del coche.** Ninguna
   fotografía es bastante nítida para contar sus segmentos; solo se ven la
   rejilla y las diagonales. De las diez cifras, las fotografías muestran el
-  0, el 2, el 5, el 6, el 8 y el 9; el 2 solo en una muy pequeña.
+  0, el 5, el 6, el 8 y el 9 con claridad, y el 2 en una muy pequeña.
 - **Qué significan los dos lugares** del reportaje de la televisión de
   Castilla y León: si son el destino y una parada, o dos destinos.
-- **Por qué cambia el color**: si cambia con la luz, de día y de noche, o
-  porque se cambiaron los cristales o las luces de detrás.
 - **Si los llevan los coches de la serie 730** como los llevaban en la 130, y
   todos los Trenhotel.
 

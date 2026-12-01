@@ -27,7 +27,7 @@ export const optionsSchema: ParamSchema = {
   groups: [{ id: 'look', label: 'talgo.group.look' }],
   fields: [
     {
-      key: 'colour', urlKey: 'color', type: 'select', label: 'talgo.opt.colour', help: 'talgo.opt.colour.help', default: 'gris', group: 'look',
+      key: 'colour', urlKey: 'color', type: 'select', label: 'talgo.opt.colour', help: 'talgo.opt.colour.help', default: 'amarillo', group: 'look',
       choices: COLOURS.map((value) => ({ value, label: `talgovii.colour.${value}` })),
     },
     { key: 'coach', urlKey: 'coche', type: 'number', label: 'talgo.opt.coach', help: 'talgo.opt.coach.help', default: 6, min: 0, max: 999, group: 'look' },

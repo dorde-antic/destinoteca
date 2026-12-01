@@ -7,7 +7,7 @@ import { blank, present } from './presenter';
 export function drawing(frame: TalgoViiFrame, options: TalgoViiOptions): Drawing {
   return {
     door: DOOR,
-    palette: PALETTES[options.colour] ?? PALETTES.gris,
+    palette: PALETTES[options.colour] ?? PALETTES.amarillo,
     frame: { coach: String(options.coach ?? 0), lines: [frame.line1 ?? '', frame.line2 ?? '', frame.line3 ?? '', frame.line4 ?? ''] },
   };
 }

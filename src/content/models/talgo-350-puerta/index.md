@@ -20,6 +20,8 @@ manufacturerUnknown: true
 operators:
   - ref: renfe
     role: operator
+families:
+  - talgo-puertas
 countries:
   - es
 status: unknown
@@ -124,11 +126,6 @@ references:
     publication: Wikipedia
     url: https://es.wikipedia.org/wiki/Serie_112_de_Renfe
     note: La ampliación del pedido y la línea de Valencia, desde diciembre de 2010.
-  - title: Geavision. LCD Komponenten / LCD Components
-    author: AEG Gesellschaft für moderne Informationssysteme
-    date: '2007'
-    url: https://www.bhb.pt/en/images/Produtos/Energia/Sistemas_Informacao/Paineis_LCD/Segmentos/BROCHURE_GEAVISION_SEGMENT_VF.pdf
-    note: El trazado de segmentos Geascript 38, en las páginas 10 y 11 (el enlace lleva a la edición de 2015).
 replica:
   id: talgo-350-puerta
   poster:
@@ -139,66 +136,46 @@ stage: article
 ---
 
 Los AVE de las series 102 y 112 de Renfe llevan en el costado de sus coches,
-junto a las puertas, una pantalla de cristal líquido que dice al viajero en qué
-coche va a subir y qué tren es. Cada tren tiene doce coches Talgo 350 entre sus
-dos cabezas tractoras; la serie 102, de dieciséis trenes, se entregó desde
-2004, y la 112, de treinta más, entre 2008 y 2010. Las fotografías los muestran
-en los dos.
-
-Quién hizo los indicadores no se sabe. Lo que sí se sabe es de dónde sale su
-manera de escribir: sus caracteres tienen exactamente los segmentos del
-Geascript 38, uno de los trazados de los cristales
-[Geavision](../../tecnologias/geavision/) de AEG. Su primo de cuatro líneas es
-el [indicador de puerta de los Talgo VII](../talgo-vii-puerta/), con los
-mismos caracteres.
+junto a las puertas, uno de los
+[indicadores de puerta de los coches Talgo](../../familias/talgo-puertas/).
+Cada tren tiene doce coches Talgo 350 entre sus dos cabezas tractoras; la
+serie 102, de dieciséis trenes, se entregó desde 2004, y la 112, de treinta
+más, entre 2008 y 2010. Las fotografías los muestran en los dos.
 
 ## Cómo es
 
-Un cristal oscuro de esquinas muy redondeadas, enmarcado por una goma negra,
-en una abertura de la chapa blanca del coche. Lleva impresos en gris claro
+El cristal es algo menos del doble de ancho que de alto. Lleva impresos
 «N° COCHE:», arriba, y «DESTINO:», en pequeño, sobre la segunda línea. Detrás
 del primero van tres caracteres grandes con el número del coche, siempre con
-tres cifras («003»); debajo, dos líneas de catorce casillas, todas del mismo
-ancho.
+tres cifras («003»); debajo, dos líneas de catorce casillas pegadas unas a
+otras, con apenas una raya oscura entre ellas.
 
-Cada carácter es una casilla del Geascript 38: una rejilla de tres columnas y
-cinco filas cuyos cuadros están partidos en triángulos por sus diagonales, con
-las esquinas de arriba y de abajo redondeadas. Encendiendo unas piezas u otras
-salen mayúsculas y cifras de trazo grueso. En las fotografías buenas se ven
-los cortes entre las piezas como líneas finas que cruzan las letras
-encendidas, y caen donde los dibuja el catálogo de AEG. Se apartan de lo que
-el catálogo imprime la «I», que aquí es una barra sin remates, y los dos
-puntos, el guion y el punto, que el catálogo no trae y que se forman con las
-piezas del centro. Las casillas son algo más bajas que las del dibujo de AEG:
-unas 1,6 veces su anchura de alto, en lugar de 1,7.
+Las líneas y el número escriben con los mismos caracteres, de distinto tamaño.
+Las casillas son algo más bajas que las del dibujo de AEG: unas 1,6 veces su
+anchura de alto, en lugar de 1,7.
 
 ## Qué escribe
 
 La primera línea dice cuándo sale el tren, «SALIDA:» y la hora, o su número,
 «TREN:» y el número; la segunda, a dónde va. El texto empieza en la primera
-casilla y las que sobran quedan en blanco, encendidas solo con el color de
-fondo. En la inauguración del AVE a Granada la primera línea anunciaba el tren
-inaugural.
+casilla. En la inauguración del AVE a Granada la primera línea anunciaba el
+tren inaugural.
 
-## Colores
+## Colores y marcas
 
-Las fotografías muestran indicadores iguales en colores distintos. En las de
-2010 y 2012 los caracteres son amarillos verdosos sobre casillas verdes; en las
-de la inauguración del AVE a Granada, blancos sobre casillas azules; en una
-posterior, ámbar sobre un cristal oscuro. Arriba a la izquierda del cristal va
-impresa una marca de Renfe con unas líneas de letra menuda: en 2012, la
-«galleta» de 1987; en las fotografías de Granada, el logotipo de 2005.
+En las fotografías de 2010 y 2012 los caracteres son amarillos verdosos sobre
+casillas verdes; en las de la inauguración del AVE a Granada, blancos sobre
+casillas azules; en una posterior, ámbar sobre un cristal oscuro.
+
+Arriba a la izquierda del cristal va impresa una marca de Renfe con unas
+líneas de letra menuda: en 2012, la «galleta» de 1987; en las fotografías de
+Granada, el logotipo de 2005.
 
 ## Lo que no se sabe
 
-- **Quién los hizo**, y si el cristal es de AEG o de otra empresa que usara
-  su trazado.
-- **Por qué cambia el color**: si se cambiaron los cristales o las luces de
-  detrás, si son tandas distintas o si los coches de una serie y de la otra
-  los llevan diferentes.
+- **Si los coches de una serie y de la otra los llevan diferentes**, de color
+  o de marca.
 - **Qué dicen las líneas de letra menuda** que acompañan a la marca de Renfe.
-- **Qué letras escribe** fuera de las que se han fotografiado, y qué hace con
-  las tildes y la «Ñ»: el Geascript 38 no tiene fila de acentos.
 - **De quién son algunas fotografías.** La del color ámbar no se reproduce por
   no conocerse su autor.
 

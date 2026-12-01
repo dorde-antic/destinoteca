@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Service, View } from '../src/lib/model';
-import { defaults } from '../src/lib/params';
+import { decode, defaults } from '../src/lib/params';
 import { geascript } from '../src/lib/hardware';
 import { BROCHURE, cellsOf, glyph, SEEN } from '../src/lib/replicas/talgo-puerta/font';
 import { digit, RECONSTRUCTED, segments, SEEN as SEEN_DIGITS } from '../src/lib/replicas/talgo-puerta/digits';
@@ -96,9 +96,11 @@ describe('Talgo 350 door display', () => {
 });
 
 describe('Talgo VII door display', () => {
-  it('is registered and starts orange on grey', () => {
+  it('is registered and starts yellow on brown, where old links to the red of a photograph also land', () => {
     expect(getReplica('talgo-vii-puerta')).toBe(talgoViiPuerta);
-    expect(optionsVii).toMatchObject({ colour: 'gris', coach: 6 });
+    expect(optionsVii).toMatchObject({ colour: 'amarillo', coach: 6 });
+    expect(decode(talgoViiPuerta.options, new URLSearchParams('color=rojo')).colour).toBe('amarillo');
+    expect(decode(talgoViiPuerta.options, new URLSearchParams('color=gris')).colour).toBe('gris');
   });
 
   it('has four lines of fourteen, inside its glass', () => {
@@ -113,6 +115,6 @@ describe('Talgo VII door display', () => {
   it('lights more segments for more text', () => {
     const lit = (lines: string[]) => crystal(DOOR_VII, { coach: '000', lines }).on.length;
     expect(lit(['RENFE', '', '', ''])).toBeGreaterThan(lit(['', '', '', '']));
-    expect(renderVii({ line1: 'RENFE', line2: 'SERIE 130', line3: 'TALGO', line4: '21:45' }, { ...optionsVii, colour: 'rojo' })).toContain('HORA DE SALIDA');
+    expect(renderVii({ line1: 'RENFE', line2: 'SERIE 130', line3: 'TALGO', line4: '21:45' }, { ...optionsVii, colour: 'gris' })).toContain('HORA DE SALIDA');
   });
 });

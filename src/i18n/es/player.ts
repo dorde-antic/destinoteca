@@ -551,7 +551,6 @@ export const player: Record<string, string> = {
   'talgo350.mark.galleta': 'Galleta de Renfe',
   'talgo350.mark.ninguna': 'Ninguna',
   'talgo350.frame.destination': 'Destino',
-  'talgovii.colour.gris': 'Naranja sobre gris',
-  'talgovii.colour.rojo': 'Amarillo sobre rojo',
-  'talgovii.colour.amarillo': 'Amarillo sobre pardo (2015)',
+  'talgovii.colour.amarillo': 'Amarillo sobre pardo',
+  'talgovii.colour.gris': 'Naranja sobre gris (de día)',
 };

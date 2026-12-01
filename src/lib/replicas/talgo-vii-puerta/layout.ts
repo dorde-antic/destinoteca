@@ -38,14 +38,16 @@ export const DOOR: Door = {
 };
 
 /**
- * The colours of the photographs: orange on grey cells in daylight (2007,
- * and a television report), pale yellow on red at night (2007), and yellow
- * on brown in 2015.
+ * The colours of the photographs: yellow on brown cells (2015, and a
+ * photograph of 2009), and orange on grey ones in daylight (2007, and a
+ * television report). The red of a photograph taken at night in 2007 is the
+ * photograph's own, not the display's: its characters are yellow.
+ *
+ * There was once a «rojo» here; old links that ask for it get the default.
  */
 export const PALETTES = {
-  gris: { glass: '#3a393a', unlit: '#626366', unlitLine: '#5c5d60', lit: '#b2633f', litLine: '#934f33', legend: '#d0d0d0' },
-  rojo: { glass: '#2b1210', unlit: '#c2141c', unlitLine: '#b6131a', lit: '#ffd877', litLine: '#e2a957', legend: '#bebebe' },
   amarillo: { glass: '#151413', unlit: '#4b3324', unlitLine: '#463022', lit: '#d8d54d', litLine: '#adaa3b', legend: '#9c9c9c' },
+  gris: { glass: '#3a393a', unlit: '#626366', unlitLine: '#5c5d60', lit: '#b2633f', litLine: '#934f33', legend: '#d0d0d0' },
 } satisfies Record<string, Palette>;
 
 export type Colour = keyof typeof PALETTES;
