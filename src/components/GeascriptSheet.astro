@@ -182,7 +182,7 @@ const glyphInner = (sheet: Sheet, columns: readonly (readonly boolean[])[]) =>
     margin: 0;
     padding: 10px;
     list-style: none;
-    background: #c4c8b0;
+    background: #140d05;
     border-radius: var(--radius);
   }
 
@@ -194,10 +194,12 @@ const glyphInner = (sheet: Sheet, columns: readonly (readonly boolean[])[]) =>
     display: block;
     height: 3.2rem;
     width: auto;
-    fill: rgb(0 0 0 / 0.06);
+    fill: rgb(255 166 43 / 0.07);
   }
 
+  /* An amber backlit glass: the light comes through the switched segments. */
   .charset svg :global(.on) {
-    fill: #1f2419;
+    fill: #ffa62b;
+    filter: drop-shadow(0 0 0.04px #ff8c1a);
   }
 </style>
