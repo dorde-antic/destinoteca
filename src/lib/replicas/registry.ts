@@ -24,6 +24,8 @@ import { mpElectronicsAdif } from './mp-electronics-adif/def';
 import { mpElectronicsAveMadridBarcelona } from './mp-electronics-ave-madrid-barcelona/def';
 import { mpElectronicsAveMadridBarcelonaAnden } from './mp-electronics-ave-madrid-barcelona-anden/def';
 import { vestibulo2, vestibulo4 } from './page-iberica-vestibulo/def';
+import { talgo350Puerta } from './talgo-350-puerta/def';
+import { talgoViiPuerta } from './talgo-vii-puerta/def';
 import type { ReplicaDef } from './types';
 
 /**
@@ -63,6 +65,8 @@ const REGISTRY: Record<ReplicaId, ReplicaDef> = {
   'aeg-vestibulo': aegVestibulo,
   'mp-electronics-ave-madrid-barcelona': mpElectronicsAveMadridBarcelona,
   'mp-electronics-ave-madrid-barcelona-anden': mpElectronicsAveMadridBarcelonaAnden,
+  'talgo-350-puerta': talgo350Puerta,
+  'talgo-vii-puerta': talgoViiPuerta,
 };
 
 export function getReplica(id: string): ReplicaDef | undefined {
