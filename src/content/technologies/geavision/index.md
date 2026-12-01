@@ -6,11 +6,12 @@ summary: >-
   La línea de cristales de cristal líquido de AEG para paneles de
   información, de Ulm: cristales de segmentos (Geascript 7+, 38, 88 y 111),
   de columnas (Geascript Proportional) y de matriz de puntos.
+kindOf: lcd
 ---
 
 *Geavision* es el nombre con el que AEG Gesellschaft für moderne
-Informationssysteme (AEG MIS), en Ulm, vendía sus cristales de cristal
-líquido para paneles de información: estaciones, aeropuertos, aparcamientos,
+Informationssysteme (AEG MIS), en Ulm, vendía sus cristales de
+[cristal líquido](../lcd/) para paneles de información: estaciones, aeropuertos, aparcamientos,
 estadios. Cada cristal es una placa monocroma, oscura sobre claro, que se
 ilumina por detrás o se lee con luz ambiente gracias a una lámina, el
 *transflector*, que puede dar color al fondo.

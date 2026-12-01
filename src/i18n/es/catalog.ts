@@ -155,6 +155,8 @@ export const catalog: Record<string, string> = {
   'catalog.entity.successor': 'Sucesora',
   'catalog.entity.parent': 'Pertenece a',
   'catalog.entity.children': 'Redes y marcas',
+  'catalog.entity.kindOf': 'Es un tipo de',
+  'catalog.entity.kinds': 'Tipos',
   'catalog.entity.website': 'Web',
   'catalog.entity.alsoKnownAs': 'También llamado',
   'catalog.entity.familyMakers': 'Fabricantes',

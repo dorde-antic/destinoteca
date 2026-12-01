@@ -1,0 +1,203 @@
+---
+// The Geascript layouts of the Geavision technology page: for each one, its
+// segments, and the characters the brochure prints with them. Each segment is
+// defined once per layout and reused by every glyph that switches it.
+import { num } from '@/lib/hardware/svg';
+import { geascript } from '@/lib/hardware';
+import type { GeascriptCellFont, GeascriptColumnFont, SegmentLayout } from '@/lib/hardware/geascript';
+
+const { geascript7Plus, geascript38, geascript88, geascript111, geascriptProportional, segmentPath } = geascript;
+
+interface Sheet {
+  key: string;
+  name: string;
+  note: string;
+  layout: SegmentLayout;
+  /** Columns shown side by side in the segment map (the proportional column repeats). */
+  mapColumns: number;
+  pitch: number;
+  glyphs: { char: string; columns: (readonly boolean[])[] }[];
+  charsetNote: string;
+}
+
+const cell = (key: string, name: string, note: string, font: GeascriptCellFont): Sheet => ({
+  key,
+  name,
+  note,
+  layout: font.layout,
+  mapColumns: 1,
+  pitch: 1,
+  glyphs: font.documented.map((char) => ({ char, columns: [font.glyph(char)!] })),
+  charsetNote: `${font.documented.length} caracteres impresos en el catálogo.`,
+});
+
+const proportional = (font: GeascriptColumnFont): Sheet => {
+  const wideForms = font.documented.filter((char) => font.wide(char));
+  return {
+    key: 'p',
+    name: 'Geascript Proportional',
+    note: `Una columna de ${font.layout.segments.length} segmentos, repetida a lo largo del cristal.`,
+    layout: font.layout,
+    mapColumns: 3,
+    pitch: font.pitch,
+    glyphs: [
+      ...font.documented.map((char) => ({ char, columns: [...font.glyph(char)!] })),
+      ...wideForms.map((char) => ({ char, columns: [...font.wide(char)!] })),
+    ],
+    charsetNote: `${font.documented.length} caracteres impresos en el catálogo, y la forma ancha de ${wideForms.join(', ')}.`,
+  };
+};
+
+const sheets: Sheet[] = [
+  cell('7', 'Geascript 7+', `${geascript7Plus.layout.segments.length} segmentos: siete del dígito, dos barras cortas, dos puntos y el punto decimal.`, geascript7Plus),
+  cell('38', 'Geascript 38', `${geascript38.layout.segments.length} segmentos.`, geascript38),
+  cell('88', 'Geascript 88', `${geascript88.layout.segments.length} regiones tal como las dibuja el catálogo, con la fila de acentos encima.`, geascript88),
+  cell('111', 'Geascript 111', `${geascript111.layout.segments.length} regiones tal como las dibuja el catálogo, con acentos encima y partes que bajan de la línea.`, geascript111),
+  proportional(geascriptProportional),
+];
+
+const MARGIN = 0.08;
+const box = (sheet: Sheet, columns: number) => {
+  const { extent } = sheet.layout;
+  const width = extent.x + (columns - 1) * sheet.pitch + extent.width;
+  return {
+    viewBox: [extent.x - MARGIN, extent.y - MARGIN, width - extent.x + 2 * MARGIN, extent.height + 2 * MARGIN].map(num).join(' '),
+    width: width - extent.x + 2 * MARGIN,
+    height: extent.height + 2 * MARGIN,
+  };
+};
+const id = (sheet: Sheet, i: number) => `geascript-${sheet.key}-${i}`;
+const ORIGIN = { x: 0, y: 0 };
+const all = (sheet: Sheet) => `geascript-${sheet.key}-all`;
+const at = (sheet: Sheet, column: number) => (column ? ` x="${num(column * sheet.pitch)}"` : '');
+
+// Written as markup, not as Astro elements, so that the thousands of <use> carry no scoping attribute.
+const defs = (sheet: Sheet) =>
+  `<defs>${sheet.layout.segments.map((segment, i) => `<path id="${id(sheet, i)}" d="${segmentPath(segment, ORIGIN, 1)}" vector-effect="non-scaling-stroke"/>`).join('')}` +
+  `<g id="${all(sheet)}">${sheet.layout.segments.map((_, i) => `<use href="#${id(sheet, i)}"/>`).join('')}</g></defs>`;
+const mapInner = (sheet: Sheet) =>
+  Array.from({ length: sheet.mapColumns }, (_, column) => `<use href="#${all(sheet)}"${at(sheet, column)}/>`).join('');
+const glyphInner = (sheet: Sheet, columns: readonly (readonly boolean[])[]) =>
+  columns
+    .map((lit, column) => {
+      const on = lit.map((bit, i) => (bit ? `<use href="#${id(sheet, i)}"/>` : '')).join('');
+      return `<use href="#${all(sheet)}"${at(sheet, column)}/><g class="on"${column ? ` transform="translate(${num(column * sheet.pitch)} 0)"` : ''}>${on}</g>`;
+    })
+    .join('');
+---
+
+<section class="geascript" aria-labelledby="geascript">
+  <h2 id="geascript">Segmentos y caracteres</h2>
+  <p>
+    Los segmentos de cada dibujo Geascript, tomados del dibujo vectorial del catálogo de AEG, y debajo los caracteres que el
+    catálogo imprime con ellos. El cristal puede formar otros: estos son solo los que se conocen. Los dibujos van en
+    proporción, sin medidas, porque el tamaño cambia de un cristal a otro.
+  </p>
+  {
+    sheets.map((sheet) => {
+      const map = box(sheet, sheet.mapColumns);
+      return (
+        <section class="sheet" aria-labelledby={`geascript-${sheet.key}`}>
+          <h3 id={`geascript-${sheet.key}`}>{sheet.name}</h3>
+          <svg class="defs" aria-hidden="true" width="0" height="0" set:html={defs(sheet)} />
+          <figure class="map">
+            <svg
+              viewBox={map.viewBox}
+              width={num(map.width)}
+              height={num(map.height)}
+              role="img"
+              aria-label={`Los segmentos de ${sheet.name}`}
+              set:html={mapInner(sheet)}
+            />
+            <figcaption>{sheet.note}</figcaption>
+          </figure>
+          <figure class="charset">
+            <ul role="img" aria-label={`Los caracteres de ${sheet.name} que imprime el catálogo`}>
+              {sheet.glyphs.map(({ columns }) => {
+                const size = box(sheet, columns.length);
+                return (
+                  <li>
+                    <svg viewBox={size.viewBox} width={num(size.width)} height={num(size.height)} aria-hidden="true" set:html={glyphInner(sheet, columns)} />
+                  </li>
+                );
+              })}
+            </ul>
+            <figcaption>{sheet.charsetNote}</figcaption>
+          </figure>
+        </section>
+      );
+    })
+  }
+</section>
+
+<style>
+  .geascript {
+    max-width: var(--wide);
+  }
+
+  .geascript > p {
+    max-width: var(--measure);
+  }
+
+  .sheet {
+    margin-top: 28px;
+  }
+
+  .defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  figure {
+    margin: 12px 0 0;
+  }
+
+  figcaption {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .map svg {
+    display: block;
+    height: 14rem;
+    width: auto;
+    max-width: 100%;
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    fill: var(--sunken);
+    stroke: var(--ink);
+    stroke-width: 1px;
+    stroke-linejoin: round;
+  }
+
+  .charset ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 10px;
+    list-style: none;
+    background: #c4c8b0;
+    border-radius: var(--radius);
+  }
+
+  .charset li {
+    margin: 0;
+  }
+
+  .charset svg {
+    display: block;
+    height: 3.2rem;
+    width: auto;
+    fill: rgb(0 0 0 / 0.06);
+  }
+
+  .charset svg :global(.on) {
+    fill: #1f2419;
+  }
+</style>

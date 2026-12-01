@@ -2,12 +2,13 @@
 // The page of one manufacturer, operator, family or technology: what it is,
 // and every model of the catalog that belongs to it.
 import { render } from 'astro:content';
+import GeascriptSheet from '@/components/GeascriptSheet.astro';
 import ModelGrid from '@/components/ModelGrid.astro';
 import References from '@/components/References.astro';
 import { t } from '@/i18n';
 import Base from '@/layouts/Base.astro';
 import type { CollectionName } from '@/lib/catalog';
-import { countryName, getCatalog, type Family, type Manufacturer, type Operator } from '@/site/catalog';
+import { countryName, getCatalog, type Family, type Manufacturer, type Operator, type Technology } from '@/site/catalog';
 import { ENTITY_PAGES } from '@/site/entities';
 import { photoPreview } from '@/site/social';
 import { href } from '@/site/url';
@@ -50,6 +51,20 @@ if (collection === 'operators') {
     });
   }
   if (data.website) facts.push({ label: t('catalog.entity.website'), links: [{ href: data.website, text: new URL(data.website).host }] });
+}
+if (collection === 'technologies') {
+  const data = (entry as Technology).data;
+  if (data.kindOf) {
+    const broader = catalog.technology(data.kindOf.id);
+    facts.push({ label: t('catalog.entity.kindOf'), links: [{ href: href(`tecnologias/${broader.id}/`), text: broader.data.name }] });
+  }
+  const kinds = catalog.technologyKinds(id);
+  if (kinds.length > 0) {
+    facts.push({
+      label: t('catalog.entity.kinds'),
+      links: kinds.map((kind) => ({ href: href(`tecnologias/${kind.id}/`), text: kind.data.name })),
+    });
+  }
 }
 // A family carries its own sources, and is pictured, where its page is shared, by its cover entry's photograph.
 const references = collection === 'families' ? (entry as Family).data.references : [];
@@ -111,6 +126,8 @@ if (collection === 'families') {
         <Content />
       </article>
     </div>
+
+    {collection === 'technologies' && id === 'geavision' && <GeascriptSheet />}
 
     <section aria-labelledby="fichas">
       <h2 id="fichas">{t('catalog.entity.models')}</h2>

@@ -286,6 +286,8 @@ const technologies = defineCollection({
     name: z.string(),
     alsoKnownAs: z.array(z.string()).default([]),
     summary: z.string().max(300),
+    /** The broader technology this one is a kind of, such as a maker's line of liquid-crystal glass. */
+    kindOf: reference('technologies').optional(),
     aliases: z.array(id).default([]),
   }),
 });
