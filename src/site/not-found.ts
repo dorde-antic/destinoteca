@@ -16,8 +16,8 @@ export const LOST_SIGNS: readonly LostSign[] = [
   { replica: 'page-iberica-anden-continuo', frame: { via: '404', text: 'NO EXISTE', hora: '04:04', led: 'LA PAGINA QUE BUSCA NO EXISTE O HA CAMBIADO DE SITIO' } },
   { replica: 'mp-electronics-adif-anden', frame: { via: '', h1: '04:04', t1: 'ERROR 404', d1: 'NO ENCONTRADO', fila: 'LA PAGINA QUE BUSCA NO EXISTE O HA CAMBIADO DE SITIO' } },
   { replica: 'ikusi-anden-atocha', frame: { hora: '04:04', via: '', texto: 'ERROR 404', led: 'LA PAGINA QUE BUSCA NO EXISTE O HA CAMBIADO DE SITIO' } },
-  { replica: 'ikusi-euskotren-anden', frame: { hora: '04:04', texto: 'ORRIA EZ DAGO', via: '' } },
-  { replica: 'ikusi-metro-bilbao-anden', frame: { dest1: 'ORRIA EZ DAGO', par1: '', min1: '', dest2: 'PAGINA NO EXISTE', par2: '', min2: '' } },
+  { replica: 'ikusi-euskotren-anden', frame: { hora: '04:04', texto: 'ORRI OKERRA', via: '' } },
+  { replica: 'ikusi-metro-bilbao-anden', frame: { dest1: 'ORRI OKERRA', par1: '', min1: '', dest2: 'PAGINA NO EXISTE', par2: '', min2: '' } },
   { replica: 'aeg-anden-ave', frame: { hora: '04:04', texto: 'DESTINO DESCONOCIDO', tren: 'ERROR 404', paradas: 'SIN PARADAS', abajo: '', hora2: '04:04' } },
   { replica: 'aeg-anden-pequeno', frame: { hora: '04:04', tren: 'ERROR 404', destino: 'SIN DESTINO', paradas: 'VIA 404' } },
 ];
