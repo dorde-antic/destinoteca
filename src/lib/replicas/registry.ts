@@ -21,6 +21,8 @@ import { andenMp, andenMpReloj, andenMpVertical } from './mp-electronics-adif-an
 import { mpCercanias } from './mp-electronics-adif-cercanias/def';
 import { solariCercanias, solariLargo } from './solari-renfe/def';
 import { mpElectronicsAdif } from './mp-electronics-adif/def';
+import { mpElectronicsAveMadridBarcelona } from './mp-electronics-ave-madrid-barcelona/def';
+import { mpElectronicsAveMadridBarcelonaAnden } from './mp-electronics-ave-madrid-barcelona-anden/def';
 import { vestibulo2, vestibulo4 } from './page-iberica-vestibulo/def';
 import type { ReplicaDef } from './types';
 
@@ -59,6 +61,8 @@ const REGISTRY: Record<ReplicaId, ReplicaDef> = {
   'aeg-anden-ave': aegAndenAve,
   'aeg-anden-pequeno': aegAndenPequeno,
   'aeg-vestibulo': aegVestibulo,
+  'mp-electronics-ave-madrid-barcelona': mpElectronicsAveMadridBarcelona,
+  'mp-electronics-ave-madrid-barcelona-anden': mpElectronicsAveMadridBarcelonaAnden,
 };
 
 export function getReplica(id: string): ReplicaDef | undefined {

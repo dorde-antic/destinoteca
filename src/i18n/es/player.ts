@@ -283,6 +283,22 @@ export const player: Record<string, string> = {
   'anden.mp.frame.destination': 'Destino',
   'anden.mp.frame.line': 'Tercera fila',
 
+  // --- Tablero y cartel de andén de MP Electronics de la alta velocidad Madrid-Barcelona ---
+  'ave.mp.opt.face': 'Cara',
+  'ave.mp.opt.face.help': 'La blanca, de los primeros años, o la de adif, que la sustituyó entre 2006 y 2008.',
+  'ave.mp.face.adif': 'De adif',
+  'ave.mp.face.white': 'Blanca',
+  'ave.mp.opt.regional.help': 'Las fotografías de Lleida y Camp de Tarragona tienen el catalán; las de Madrid, no.',
+  'ave.mp.opt.clock': 'Reloj en la cabecera',
+  'ave.mp.opt.clock.help': 'El de Lleida; los tableros de Madrid no lo tienen.',
+  'ave.mp.opt.clockSide': 'Lado del reloj',
+  'ave.mp.clockSide.left': 'A la izquierda',
+  'ave.mp.clockSide.right': 'A la derecha',
+  'ave.mp.opt.dial': 'Reloj',
+  'ave.mp.opt.dial.help': 'El blanco de los primeros años, o el de Festina que lleva después.',
+  'ave.mp.dial.festina': 'Festina',
+  'ave.mp.dial.original': 'El primero, blanco',
+
   // --- Panel LED de Cercanías de MP Electronics para ADIF ---
   'cercanias.frame.platform': 'Vía',
   'cercanias.frame.destination': 'Destino',

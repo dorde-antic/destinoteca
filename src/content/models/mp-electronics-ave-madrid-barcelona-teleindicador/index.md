@@ -35,17 +35,24 @@ variants:
       La de las primeras fotografías: blanca, con «Sortides / Salidas» y los
       rótulos de las columnas impresos en azul, en una letra con remates, el
       catalán encima del castellano.
+    replicaPreset:
+      cara: white
   - id: adif
     name: Cara de adif
     description: >-
       Cabecera verde con «Salidas | Sortides | Departures» y el logotipo de
       adif, y los rótulos de las columnas en castellano, catalán e inglés
       sobre fondo oscuro.
+    replicaPreset: {}
   - id: sin-reloj
     name: Sin reloj
     description: >-
       Con la cara de adif, solo en castellano e inglés y sin reloj en la
       cabecera, como en dos fotografías de Madrid de hacia 2009.
+    replicaPreset:
+      reloj: false
+      lengua: ''
+      obs: REMARKS
 locations:
   - site: es/lleida-pirineus
     status: in-service
@@ -154,6 +161,8 @@ references:
     publication: Trenscat
     url: https://www.trenscat.com/renfe/lleida_ct.html
     note: Fotografías de la estación de 2005 a 2017.
+replica:
+  id: mp-electronics-ave-madrid-barcelona
 stage: stub
 ---
 

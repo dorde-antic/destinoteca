@@ -30,18 +30,31 @@ variants:
     name: Cara blanca
     description: >-
       Blanca, con los rótulos en azul, en una letra con remates, y el número
-      de vía en azul.
+      de vía en azul, y el primer reloj, blanco.
+    replicaPreset:
+      cara: white
+      esfera: original
   - id: adif
     name: Cara de adif
     description: >-
       Oscura, con los rótulos en castellano, catalán e inglés y el número de
       vía en blanco.
+    replicaPreset: {}
   - id: reloj-derecha
     name: Reloj a la derecha
     description: Las filas a la izquierda, y a su derecha el número de vía y el reloj.
+    replicaPreset:
+      lado: right
   - id: reloj-izquierda
     name: Reloj a la izquierda
     description: El reloj a la izquierda, y a su derecha el número de vía y las filas.
+    replicaPreset:
+      lado: left
+  - id: tercera-fila-roja
+    name: Tercera fila en rojo
+    description: Como se ha fotografiado en Camp de Tarragona.
+    replicaPreset:
+      colorfila: '#ff3b30'
 locations:
   - site: es/lleida-pirineus
     status: in-service
@@ -128,6 +141,8 @@ references:
     publication: Trenscat
     url: https://www.trenscat.com/renfe/lleida_ct.html
     note: Fotografías de la estación de 2005 a 2017.
+replica:
+  id: mp-electronics-ave-madrid-barcelona-anden
 stage: stub
 ---
 
