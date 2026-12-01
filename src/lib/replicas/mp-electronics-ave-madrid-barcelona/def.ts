@@ -63,8 +63,8 @@ export const optionsSchema: ParamSchema = {
   ],
   fields: [
     {
-      key: 'face', urlKey: 'cara', type: 'select', label: 'ave.mp.opt.face', help: 'ave.mp.opt.face.help', default: 'adif', group: 'board',
-      choices: [{ value: 'adif', label: 'ave.mp.face.adif' }, { value: 'white', label: 'ave.mp.face.white' }],
+      key: 'face', urlKey: 'cara', type: 'select', label: 'ave.mp.opt.face', help: 'ave.mp.opt.face.help', default: 'white', group: 'board',
+      choices: [{ value: 'white', label: 'ave.mp.face.white' }, { value: 'adif', label: 'ave.mp.face.adif' }],
     },
     {
       key: 'mode', urlKey: 'modo', type: 'select', label: 'adif.opt.mode', default: 'departures', group: 'board',
@@ -92,15 +92,15 @@ export const optionsSchema: ParamSchema = {
   ],
 };
 
-/** The example in the free-text form: the board at Lleida in 2023. */
+/** The example in the free-text form: the board at Lleida in 2006, still with its white face. */
 const EXAMPLE: AveRow[] = [
-  { time: '14:31', place: 'FIGUERES-VILAFANT', train: 'AVE 3123', platform: '2', remarks: '' },
-  { time: '15:00', place: 'MADRID PTA. ATOCHA', train: 'AVE 3142', platform: '1', remarks: 'AVANT 34842' },
-  { time: '15:04', place: 'L HOSPITALET LL.', train: 'R  15624', platform: '', remarks: '' },
-  { time: '15:15', place: 'ZARAGOZA DELICIAS', train: 'RE 15657', platform: '', remarks: '' },
-  { time: '15:30', place: 'BALAGUER', train: 'FG 15320', platform: '6C', remarks: 'TREN FGC' },
-  { time: '15:36', place: 'BARCELONA E.FRANCA', train: 'RE 30524', platform: '', remarks: '' },
-  { time: '16:25', place: 'MALAGA M. ZAMBRANO', train: 'AVE 3942', platform: '2', remarks: 'AVE 03992' },
+  { time: '10:20', place: 'BARCELONA-ESTACION', train: 'ALVIA', platform: '2', remarks: 'ALTARIA' },
+  { time: '10:30', place: 'BALAGUER', train: 'REGIONAL', platform: '4', remarks: 'TREN FGC' },
+  { time: '11:00', place: 'POBLA DE SEGUR', train: 'CHARTER', platform: '6', remarks: 'TREN DE VAPOR' },
+  { time: '11:32', place: 'MADRID-ATOCHA', train: 'ALVIA', platform: '2', remarks: 'ALVIA' },
+  { time: '12:40', place: 'BARCELONA-ESTACION', train: 'ALVIA', platform: '2', remarks: 'ALVIA' },
+  { time: '12:40', place: 'MADRID-PUERTA DE A', train: 'AVE', platform: '1', remarks: 'AVE 9874' },
+  { time: '13:10', place: 'BARCELONA SAN ANDR', train: 'REGIONAL', platform: '', remarks: 'VIA REUS/TGNA' },
 ];
 
 const KEYS: Record<keyof AveRow, string> = { time: 'h', place: 'd', train: 't', platform: 'v', remarks: 'o' };
@@ -118,7 +118,7 @@ export const frameSchema: ParamSchema = {
         group: `row${i + 1}`,
       })),
     ),
-    { key: 'wide', urlKey: 'fila', type: 'text', label: 'adif.frame.wide', default: 'ELS SEUS BITLLETS. ADIF ELS DESITJA UN BON VIATGE.' },
+    { key: 'wide', urlKey: 'fila', type: 'text', label: 'adif.frame.wide', default: 'ADIF LES DESEA UN FELIZ VIAJE. LES RECORDAMOS QUE ...' },
   ],
   groups: EXAMPLE.map((_, i) => ({ id: `row${i + 1}`, label: `adif.frame.row${i + 1}`, layout: 'row' as const })),
 };

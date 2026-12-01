@@ -4,6 +4,8 @@ import type { Ticker } from '../../player/ticker';
 import { angles, daySeconds } from '../clock-hands';
 import { clockScene, type HandRefs } from '../festina-adif/render';
 import { BEZEL, FONT_FAMILY, ledPattern, PANEL, panelBits, runsPath, UNLIT, withFaults } from '../mp-electronics-adif/render';
+import { mpMark } from '../mp-electronics-adif/mp-logo';
+import { PLATE, PLATE_MARK } from '../mp-electronics-ave-madrid-barcelona/render';
 import { legend } from '../mp-electronics-ave-madrid-barcelona/labels';
 import type { AveAndenFrame, AveAndenOptions } from './def';
 import {
@@ -172,6 +174,9 @@ function scene(frame: AveAndenFrame, options: AveAndenOptions, seconds: number, 
   return [
     defs,
     h('rect', { x: 0, y: 0, width: WIDTH, height: HEIGHT, rx: 2, fill: FRAME_COLOR[options.face], stroke: '#a9acb0', 'stroke-width': 0.6 }),
+    // MP Electronics' plate, its mark alone, on the frame under the face (Lleida, 2023).
+    h('rect', { x: FRAME + l.plateX - 3, y: HEIGHT - FRAME + 0.6, width: 6, height: 3.3, fill: PLATE }),
+    mpMark(FRAME + l.plateX, HEIGHT - FRAME + 2, 1.6, PLATE_MARK),
     h('g', { transform: `translate(${FRAME},${FRAME})` }, [
       ...face,
       h('g', { transform: `translate(${l.clock.cx - (CLOCK_BOX / 2) * scale},${l.clock.cy - (CLOCK_BOX / 2) * scale}) scale(${scale})` }, clock),

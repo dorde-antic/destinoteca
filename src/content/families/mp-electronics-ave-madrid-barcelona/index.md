@@ -21,8 +21,9 @@ references:
 
 Los dos equipos se han fotografiado sobre todo en Lleida Pirineus, una de las
 estaciones de la línea de alta velocidad Madrid-Barcelona, y los carteles de
-andén también en Camp de Tarragona. Se atribuyen a
-[MP Electronics](../../fabricantes/mp-electronics/).
+andén también en Camp de Tarragona. Los hizo
+[MP Electronics](../../fabricantes/mp-electronics/), cuya placa llevan en el
+marco.
 
 La línea llegó a Lleida en 2003, dos años antes de que se creara
 [ADIF](../../operadores/adif/), y en las primeras fotografías estos equipos
@@ -59,8 +60,6 @@ les desea».
 
 ## Lo que no se sabe
 
-- **Quién los hizo.** En el marco del tablero hay una placa pequeña, pero en
-  ninguna fotografía se puede leer. Se atribuyen a MP Electronics.
 - **Cuándo se instalaron.** Las primeras fotografías son de 2005; puede que
   estuvieran desde la apertura de la línea, en 2003.
 - **Cuándo se cambió la cara**, entre 2006 y 2008, y quién lo hizo.

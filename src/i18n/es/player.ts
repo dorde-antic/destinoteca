@@ -285,7 +285,7 @@ export const player: Record<string, string> = {
 
   // --- Tablero y cartel de andén de MP Electronics de la alta velocidad Madrid-Barcelona ---
   'ave.mp.opt.face': 'Cara',
-  'ave.mp.opt.face.help': 'La blanca, de los primeros años, o la de adif, que la sustituyó entre 2006 y 2008.',
+  'ave.mp.opt.face.help': 'La blanca, de los primeros años, anterior a adif, o la de adif, que la sustituyó entre 2006 y 2008.',
   'ave.mp.face.adif': 'De adif',
   'ave.mp.face.white': 'Blanca',
   'ave.mp.opt.regional.help': 'Las fotografías de Lleida y Camp de Tarragona tienen el catalán; las de Madrid, no.',

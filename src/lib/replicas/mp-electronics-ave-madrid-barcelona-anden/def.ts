@@ -55,11 +55,11 @@ export const optionsSchema: ParamSchema = {
   ],
   fields: [
     {
-      key: 'face', urlKey: 'cara', type: 'select', label: 'ave.mp.opt.face', help: 'ave.mp.opt.face.help', default: 'adif', group: 'board',
-      choices: [{ value: 'adif', label: 'ave.mp.face.adif' }, { value: 'white', label: 'ave.mp.face.white' }],
+      key: 'face', urlKey: 'cara', type: 'select', label: 'ave.mp.opt.face', help: 'ave.mp.opt.face.help', default: 'white', group: 'board',
+      choices: [{ value: 'white', label: 'ave.mp.face.white' }, { value: 'adif', label: 'ave.mp.face.adif' }],
     },
     {
-      key: 'clockSide', urlKey: 'lado', type: 'select', label: 'ave.mp.opt.clockSide', default: 'left', group: 'board',
+      key: 'clockSide', urlKey: 'lado', type: 'select', label: 'ave.mp.opt.clockSide', default: 'right', group: 'board',
       choices: [{ value: 'left', label: 'ave.mp.clockSide.left' }, { value: 'right', label: 'ave.mp.clockSide.right' }],
     },
     {
@@ -67,8 +67,8 @@ export const optionsSchema: ParamSchema = {
       choices: [{ value: '', label: 'adif.regional.none' }, { value: 'ca', label: 'adif.regional.ca' }],
     },
     {
-      key: 'dial', urlKey: 'esfera', type: 'select', label: 'ave.mp.opt.dial', help: 'ave.mp.opt.dial.help', default: 'festina', group: 'board',
-      choices: [{ value: 'festina', label: 'ave.mp.dial.festina' }, { value: 'original', label: 'ave.mp.dial.original' }],
+      key: 'dial', urlKey: 'esfera', type: 'select', label: 'ave.mp.opt.dial', help: 'ave.mp.opt.dial.help', default: 'original', group: 'board',
+      choices: [{ value: 'original', label: 'ave.mp.dial.original' }, { value: 'festina', label: 'ave.mp.dial.festina' }],
     },
     motionField('board'),
     { key: 'color', type: 'color', label: 'adif.opt.color', default: AMBER, group: 'look', choices: colorChoices },
@@ -83,13 +83,13 @@ export const optionsSchema: ParamSchema = {
   ],
 };
 
-// The URL keys of MP Electronics' other platform signs, where the meaning is the same.
+// The URL keys of MP Electronics' other platform signs, where the meaning is the same. The example is Lleida in 2006.
 export const frameSchema: ParamSchema = {
   fields: [
-    { key: 'time', urlKey: 'h1', type: 'text', label: 'adif.frame.time', default: '09:01', maxLength: 5 },
-    { key: 'train', urlKey: 't1', type: 'text', label: 'adif.frame.train', default: 'AVE  03082', maxLength: 10 },
-    { key: 'destination', urlKey: 'd1', type: 'text', label: 'anden.mp.frame.destination', default: 'MADRID PTA. ATOCHA', maxLength: 18 },
-    { key: 'line', urlKey: 'fila', type: 'text', label: 'anden.mp.frame.line', default: 'ZARAGOZA DELICIAS I CALATAYUD' },
+    { key: 'time', urlKey: 'h1', type: 'text', label: 'adif.frame.time', default: '13:36', maxLength: 5 },
+    { key: 'train', urlKey: 't1', type: 'text', label: 'adif.frame.train', default: 'AVE 9823', maxLength: 10 },
+    { key: 'destination', urlKey: 'd1', type: 'text', label: 'anden.mp.frame.destination', default: 'CAMP DE TARRAGONA', maxLength: 18 },
+    { key: 'line', urlKey: 'fila', type: 'text', label: 'anden.mp.frame.line', default: 'AVE' },
     { key: 'platform', urlKey: 'via', type: 'text', label: 'anden.frame.platform', default: '1', maxLength: 2 },
   ],
 };

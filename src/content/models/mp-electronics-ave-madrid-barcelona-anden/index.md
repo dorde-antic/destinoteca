@@ -38,8 +38,10 @@ variants:
     name: Cara de adif
     description: >-
       Oscura, con los rótulos en castellano, catalán e inglés y el número de
-      vía en blanco.
-    replicaPreset: {}
+      vía en blanco, y el reloj de Festina.
+    replicaPreset:
+      cara: adif
+      esfera: festina
   - id: reloj-derecha
     name: Reloj a la derecha
     description: Las filas a la izquierda, y a su derecha el número de vía y el reloj.
@@ -147,10 +149,10 @@ stage: stub
 ---
 
 Es el cartel que anuncia el próximo tren de cada vía en Lleida Pirineus y en
-Camp de Tarragona, en la línea de alta velocidad Madrid-Barcelona. Se
-atribuye a [MP Electronics](../../fabricantes/mp-electronics/), como el
+Camp de Tarragona, en la línea de alta velocidad Madrid-Barcelona. Lo hizo
+[MP Electronics](../../fabricantes/mp-electronics/), como el
 [tablero de salidas](../mp-electronics-ave-madrid-barcelona-teleindicador/) del
-mismo vestíbulo.
+vestíbulo de Lleida; su placa va en el marco, bajo las filas.
 
 ## Cómo es
 
@@ -179,7 +181,6 @@ en ámbar.
 
 ## Lo que no se sabe
 
-- **Quién lo hizo.** No se lee ninguna placa en las fotografías.
 - **Cuándo se instalaron**, y en qué otras estaciones de la línea.
 - **De quién era la esfera blanca** del reloj de los primeros años.
 - **Qué decide la tercera fila**: cuándo recorre las paradas y cuándo da

@@ -39,12 +39,15 @@ const MARGIN = 4;
 /** With the clock on the left: clock, platform, rows. With it on the right, the mirror image. */
 const CLOCK_CX = 32;
 const NUMBER_CX = 77;
+const PLATE_X = 117;
 
 export interface Layout {
   rowsX: number;
   clock: { cx: number; cy: number; diameter: number };
   /** The centre of the number, and the left edge of the stacked legend over it. */
   platform: { cx: number; legendX: number; baseline: number };
+  /** The centre of MP Electronics' plate, under the face. */
+  plateX: number;
 }
 
 export function layout(side: ClockSide): Layout {
@@ -54,5 +57,6 @@ export function layout(side: ClockSide): Layout {
     rowsX: side === 'left' ? FACE_WIDTH - MARGIN - ROWS_WIDTH : MARGIN,
     clock: { cx: mirror(CLOCK_CX), cy: FACE_HEIGHT / 2, diameter: 56 },
     platform: { cx: numberCx, legendX: numberCx - 10, baseline: 58.6 },
+    plateX: mirror(PLATE_X),
   };
 }

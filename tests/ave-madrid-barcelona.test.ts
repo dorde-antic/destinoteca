@@ -13,8 +13,11 @@ import { present as presentAnden } from '../src/lib/replicas/mp-electronics-ave-
 import { renderToString as renderAnden } from '../src/lib/replicas/mp-electronics-ave-madrid-barcelona-anden/render';
 
 const NOW = Date.UTC(2026, 10, 16, 13, 0, 0);
-const boardOptions = defaults(board.options) as AveOptions;
-const andenOptions = defaults(anden.options) as AveAndenOptions;
+const boardDefaults = defaults(board.options) as AveOptions;
+const andenDefaults = defaults(anden.options) as AveAndenOptions;
+// The face of ADIF, as photographed in 2023; the white face is the default.
+const boardOptions: AveOptions = { ...boardDefaults, face: 'adif' };
+const andenOptions: AveAndenOptions = { ...andenDefaults, face: 'adif', dial: 'festina', clockSide: 'left' };
 
 const ave: Service = {
   id: 'a',
@@ -27,6 +30,11 @@ const ave: Service = {
 const view = (services: Service[]): View => ({ now: NOW, timeZone: 'Europe/Madrid', services, total: services.length, notices: [], placement: { platforms: [], cycle: true } });
 
 describe('Madrid-Barcelona departure board', () => {
+  it('starts with the white face of the first years, and so do the platform signs', () => {
+    expect(boardDefaults.face).toBe('white');
+    expect(andenDefaults).toMatchObject({ face: 'white', dial: 'original', clockSide: 'right' });
+  });
+
   it('has the fields of the photographs, the train only 8 characters wide', () => {
     expect(CELLS.train).toBe(8);
     expect(FIELD_X.remarks + panelCols('remarks')).toBeLessThan(FACE_WIDTH);
@@ -61,7 +69,7 @@ describe('Madrid-Barcelona departure board', () => {
     expect(frame.rows[0]).toEqual({ time: '14:31', place: 'MADRID PTA. ATOCHA', train: 'AVE 3082', platform: '1', remarks: '' });
     expect(frame.clock).toBe(NOW);
     expect(frame.wide).toBe('SALIDAS/DEPARTURES');
-    expect(present(view([]), { ...boardOptions, face: 'white' }).wide).toBe('SORTIDES/SALIDAS');
+    expect(present(view([]), boardDefaults).wide).toBe('SORTIDES/SALIDAS');
     expect(fromFlat(toFlat(frame))).toEqual(frame);
   });
 

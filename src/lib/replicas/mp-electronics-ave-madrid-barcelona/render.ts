@@ -3,6 +3,7 @@ import { RealClock } from '../../model';
 import type { Ticker } from '../../player/ticker';
 import { daySeconds } from '../clock-hands';
 import { adifLogo } from '../mp-electronics-adif/adif-logo';
+import { mpMark } from '../mp-electronics-adif/mp-logo';
 import { BEZEL, BEZEL_EDGE, FONT_FAMILY, GREEN, ledPattern, PANEL, panelBits, UNLIT, withFaults } from '../mp-electronics-adif/render';
 import { clockBits } from './clock-digits';
 import type { AveFrame, AveOptions, AveRow } from './def';
@@ -42,6 +43,9 @@ const WHITE = '#f3f3ee';
 const BLUE = '#1f5aa6';
 const FRAME_COLOR: Record<Face, string> = { adif: '#d3d5d9', white: '#e6e6e0' };
 const CLOCK_WINDOW = '#181c26';
+/** MP Electronics' plate. */
+export const PLATE = '#2c2f32';
+export const PLATE_MARK = '#c98a5c';
 const CLOCK_LIT = '#86f046';
 const CLOCK_UNLIT = '#262b27';
 /** Blank columns between the end of a running text and its start again. */
@@ -163,14 +167,11 @@ function whiteFace(options: AveOptions): VNode[] {
   const t = title(options.mode, options.regional);
   const nodes: VNode[] = [h('rect', { x: 0, y: 0, width: FACE_WIDTH, height: FACE_HEIGHT, fill: WHITE })];
   const style = { 'font-family': SERIF, 'font-style': 'italic', fill: BLUE };
-  // Measured at Lleida: some 10 LEDs a letter in the title.
-  const first = t.ca ?? t.es;
-  nodes.push(fitted(10, 28, first, first.length * 10.1, { ...style, 'font-size': 21, 'font-weight': 700 }));
-  if (t.ca) {
-    const x = 10 + t.ca.length * 10.1;
-    nodes.push(h('text', { x: x + 6, y: 28, 'font-size': 21, ...style }, ['/']));
-    nodes.push(fitted(x + 16, 28, t.es, t.es.length * 9.9, { ...style, 'font-size': 21 }));
-  }
+  // One line in Times or Liberation Serif, which share their widths: at this size «Sortides / Salidas» takes
+  // some 170 LEDs, as measured at Lleida. No textLength, which the posters bake for Helvetica.
+  const spans: VNode[] = [h('tspan', { 'font-weight': 700 }, [t.ca ?? t.es])];
+  if (t.ca) spans.push(h('tspan', {}, [` / ${t.es}`]));
+  nodes.push(h('text', { x: 10, y: 28, 'font-size': 23, ...style }, spans));
   for (const column of COLUMNS) {
     const l = legend(column, options.mode, options.regional, options.remarksEn);
     const lx = FIELD_X[column] + 2;
@@ -236,6 +237,9 @@ function scene(options: AveOptions, ids: Ids, paths: string[], clock: string, re
   return [
     defs,
     h('rect', { x: 0, y: 0, width: WIDTH, height: HEIGHT, rx: 2, fill: FRAME_COLOR[options.face], stroke: '#a9acb0', 'stroke-width': 0.6 }),
+    // MP Electronics' plate at the foot of the frame, on the right: its mark alone, in copper on a dark plate, as photographed.
+    h('rect', { x: WIDTH - FRAME - 9, y: HEIGHT - FRAME + 1.8, width: 8, height: 4.4, fill: PLATE }),
+    mpMark(WIDTH - FRAME - 5, HEIGHT - FRAME + 3.7, 2.2, PLATE_MARK),
     h('g', { transform: `translate(${FRAME},${FRAME})` }, [...face, ...clockNodes, ...leds]),
   ];
 }

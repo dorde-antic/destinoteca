@@ -43,13 +43,15 @@ variants:
       Cabecera verde con «Salidas | Sortides | Departures» y el logotipo de
       adif, y los rótulos de las columnas en castellano, catalán e inglés
       sobre fondo oscuro.
-    replicaPreset: {}
+    replicaPreset:
+      cara: adif
   - id: sin-reloj
     name: Sin reloj
     description: >-
       Con la cara de adif, solo en castellano e inglés y sin reloj en la
       cabecera, como en dos fotografías de Madrid de hacia 2009.
     replicaPreset:
+      cara: adif
       reloj: false
       lengua: ''
       obs: REMARKS
@@ -168,8 +170,9 @@ stage: stub
 
 Es el tablero de salidas del vestíbulo de Lleida Pirineus, en la línea de alta
 velocidad Madrid-Barcelona. Cuelga sobre la puerta a los andenes, entre dos
-ventanales, y está ahí por lo menos desde 2005. Se atribuye a
-[MP Electronics](../../fabricantes/mp-electronics/).
+ventanales, y está ahí por lo menos desde 2005. Lo hizo
+[MP Electronics](../../fabricantes/mp-electronics/), cuya placa lleva en el
+marco, abajo a la derecha.
 
 ## Cómo es
 
@@ -202,7 +205,6 @@ solo en castellano e inglés.
 
 ## Lo que no se sabe
 
-- **Quién lo hizo.** La placa del marco no se lee en ninguna fotografía.
 - **Si los tableros de Madrid son el mismo modelo**, y en qué estación
   estaban. Por los trenes que anuncian, y por las plantas a las que manda a
   los viajeros, parecen de Madrid-Puerta de Atocha.
