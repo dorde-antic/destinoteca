@@ -1,7 +1,7 @@
 import { h, toDocument, toDom, type VNode } from '../../hardware';
 import type { Ticker } from '../../player/ticker';
 import type { FestinaFrame, FestinaOptions } from './def';
-import { mpMark, mpWord } from '../mp-electronics-adif/mp-logo';
+import { mpLogo, mpLogoWidth, mpMark, mpWord } from '../mp-electronics-adif/mp-logo';
 import { festinaMark, festinaWord } from './festina-logo';
 import { angles, daySeconds, type Angles } from '../clock-hands';
 import { C, R, SIZE } from './geometry';
@@ -67,12 +67,17 @@ function caseNodes(options: FestinaOptions, ids: { ring: string; edge: string })
 function dial(brand: FestinaOptions['dial'] = 'festina'): VNode[] {
   const nodes: VNode[] = [];
   // A bar for every minute; the hours' are wider and a little longer, and on MP Electronics' dial, narrower and much longer.
-  const mp = brand === 'mp';
+  const mp = brand === 'mp' || brand === 'mp-line';
   for (let minute = 0; minute < 60; minute++) {
     const hour = minute % 5 === 0;
     const width = hour ? r(mp ? 0.035 : 0.05) : r(0.017);
     const length = hour ? r(mp ? 0.15 : 0.095) : r(0.07);
     nodes.push(h('rect', { x: C - width / 2, y: C - r(BARS), width, height: length, fill: INK, transform: `rotate(${minute * 6} ${C} ${C})` }));
+  }
+  if (brand === 'mp-line') {
+    const cap = r(0.047);
+    nodes.push(mpLogo(C + mpLogoWidth(cap) / 2, C - r(0.42), cap, INK));
+    return nodes;
   }
   if (brand === 'mp') {
     nodes.push(mpMark(C, C - r(0.47), r(0.2), INK), mpWord(C, C + r(0.43), r(0.062), INK));
@@ -137,7 +142,7 @@ const bar = (from: number, to: number, width: number, color = INK): VNode[] => [
 
 export function clockScene(options: FestinaOptions, a: Angles, prefix: string, refs?: HandRefs): VNode[] {
   const rotate = (deg: number) => `rotate(${fmt(deg)} ${C} ${C})`;
-  const mp = options.dial === 'mp';
+  const mp = options.dial === 'mp' || options.dial === 'mp-line';
   const nodes: VNode[] = [
     ...caseNodes(options, { ring: `${prefix}-ring`, edge: `${prefix}-edge` }),
     ...dial(options.dial),

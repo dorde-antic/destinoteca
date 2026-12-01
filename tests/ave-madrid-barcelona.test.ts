@@ -111,6 +111,8 @@ describe('Madrid-Barcelona platform sign', () => {
     const festina = renderAnden(frame, andenOptions);
     expect(festina).not.toEqual(renderAnden(frame, { ...andenOptions, dial: 'original' }));
     expect(festina).not.toEqual(renderAnden(frame, { ...andenOptions, dial: 'mp' }));
+    expect(festina).not.toEqual(renderAnden(frame, { ...andenOptions, plate: 'logo' }));
+    expect(andenDefaults.plate).toBe('mark');
     expect(festina).not.toEqual(renderAnden(frame, { ...andenOptions, face: 'white' }));
     expect(festina).not.toEqual(renderAnden(frame, { ...andenOptions, clockSide: 'right' }));
   });

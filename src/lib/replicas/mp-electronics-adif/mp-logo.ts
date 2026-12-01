@@ -63,6 +63,9 @@ export function mpWord(cx: number, baseline: number, cap: number, fill: string):
   return h('path', { d: WORD, fill, transform: `translate(${cx - (WORD_WIDTH * scale) / 2},${baseline - cap}) scale(${scale})` });
 }
 
+/** How wide the whole logo is with its letters `cap` tall. */
+export const mpLogoWidth = (cap: number): number => (WORD_WIDTH * cap) / WORD_CAP + cap * 0.7 + (MARK_WIDTH * cap * 1.15) / STRIPE.height;
+
 /**
  * The logo with its right edge at `right` and its letters `cap` tall,
  * standing on `baseline`. The mark is a little taller than the letters.

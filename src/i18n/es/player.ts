@@ -299,6 +299,9 @@ export const player: Record<string, string> = {
   'ave.mp.dial.festina': 'Festina',
   'ave.mp.dial.original': 'El primero, blanco',
   'ave.mp.dial.mp': 'MP Electronics',
+  'ave.mp.opt.plate': 'MP Electronics en el marco',
+  'ave.mp.plate.mark': 'Su marca, en una placa',
+  'ave.mp.plate.logo': 'El logotipo entero',
 
   // --- Panel LED de Cercanías de MP Electronics para ADIF ---
   'cercanias.frame.platform': 'Vía',

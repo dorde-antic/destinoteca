@@ -4,7 +4,7 @@ import type { Ticker } from '../../player/ticker';
 import { angles, daySeconds } from '../clock-hands';
 import { clockScene, type HandRefs } from '../festina-adif/render';
 import { BEZEL, FONT_FAMILY, ledPattern, PANEL, panelBits, runsPath, UNLIT, withFaults } from '../mp-electronics-adif/render';
-import { mpMark } from '../mp-electronics-adif/mp-logo';
+import { mpLogo, mpLogoWidth, mpMark } from '../mp-electronics-adif/mp-logo';
 import { PLATE, PLATE_MARK } from '../mp-electronics-ave-madrid-barcelona/render';
 import { legend } from '../mp-electronics-ave-madrid-barcelona/labels';
 import type { AveAndenFrame, AveAndenOptions } from './def';
@@ -164,7 +164,7 @@ function scene(frame: AveAndenFrame, options: AveAndenOptions, seconds: number, 
   const clock =
     options.dial === 'original'
       ? originalClock(a, refs?.hands)
-      : clockScene({ case: 'chrome', inlays: false, secondHand: 'dark', motion: options.motion, dial: options.dial === 'mp' ? 'mp' : 'festina' }, a, `${ids.unlit}-k`, refs?.hands);
+      : clockScene({ case: 'chrome', inlays: false, secondHand: 'dark', motion: options.motion, dial: options.dial === 'mp' ? 'mp-line' : 'festina' }, a, `${ids.unlit}-k`, refs?.hands);
   const leds = all.flatMap((panel, i) => [
     // A square window close round the LEDs, as photographed.
     h('rect', { x: panel.x - 0.6, y: panel.y - 0.6, width: panel.cols + 1.2, height: PANEL_ROWS + 1.2, fill: PANEL, stroke: BEZEL, 'stroke-width': 0.5 }),
@@ -174,9 +174,13 @@ function scene(frame: AveAndenFrame, options: AveAndenOptions, seconds: number, 
   return [
     defs,
     h('rect', { x: 0, y: 0, width: WIDTH, height: HEIGHT, rx: 2, fill: FRAME_COLOR[options.face], stroke: '#a9acb0', 'stroke-width': 0.6 }),
-    // MP Electronics' plate, its mark alone, on the frame under the face (Lleida, 2023).
-    h('rect', { x: FRAME + l.plateX - 3, y: HEIGHT - FRAME + 0.6, width: 6, height: 3.3, fill: PLATE }),
-    mpMark(FRAME + l.plateX, HEIGHT - FRAME + 2, 1.6, PLATE_MARK),
+    // MP Electronics on the frame under the face: its mark alone on a plate (Lleida, 2023), or the whole logo (Tarragona).
+    ...(options.plate === 'logo'
+      ? [mpLogo(FRAME + l.plateX + mpLogoWidth(1.2) / 2, HEIGHT - FRAME / 2 + 0.6, 1.2, '#55595e')]
+      : [
+          h('rect', { x: FRAME + l.plateX - 3, y: HEIGHT - FRAME + 0.6, width: 6, height: 3.3, fill: PLATE }),
+          mpMark(FRAME + l.plateX, HEIGHT - FRAME + 2, 1.6, PLATE_MARK),
+        ]),
     h('g', { transform: `translate(${FRAME},${FRAME})` }, [
       ...face,
       h('g', { transform: `translate(${l.clock.cx - (CLOCK_BOX / 2) * scale},${l.clock.cy - (CLOCK_BOX / 2) * scale}) scale(${scale})` }, clock),

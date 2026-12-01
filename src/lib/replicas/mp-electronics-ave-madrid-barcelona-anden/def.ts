@@ -30,6 +30,8 @@ export interface AveAndenOptions {
   regional: Regional;
   /** The first white clock, Festina's, or MP Electronics' own dial. */
   dial: 'festina' | 'original' | 'mp';
+  /** MP Electronics on the frame: its mark alone on a plate, or the whole logo printed (Tarragona). */
+  plate: 'mark' | 'logo';
   motion: HandMotion;
   color: string;
   lineColor: string;
@@ -74,6 +76,10 @@ export const optionsSchema: ParamSchema = {
         { value: 'festina', label: 'ave.mp.dial.festina' },
         { value: 'mp', label: 'ave.mp.dial.mp' },
       ],
+    },
+    {
+      key: 'plate', urlKey: 'placa', type: 'select', label: 'ave.mp.opt.plate', default: 'mark', group: 'board',
+      choices: [{ value: 'mark', label: 'ave.mp.plate.mark' }, { value: 'logo', label: 'ave.mp.plate.logo' }],
     },
     motionField('board'),
     { key: 'color', type: 'color', label: 'adif.opt.color', default: AMBER, group: 'look', choices: colorChoices },

@@ -30,9 +30,11 @@ export interface FestinaOptions {
   /**
    * Whose mark the dial carries. Festina's clocks have the four numerals and
    * Festina's mark; the same clock built into MP Electronics' platform
-   * displays can carry MP Electronics' mark instead, and no numerals.
+   * displays can carry MP Electronics' mark instead, and no numerals:
+   * the mark over the centre and the name under it (`mp`), or the whole
+   * logo on one line under the 12 (`mp-line`, Tarragona).
    */
-  dial?: 'festina' | 'mp';
+  dial?: 'festina' | 'mp' | 'mp-line';
   [key: string]: unknown;
 }
 

@@ -46,10 +46,12 @@ variants:
     name: Con esfera de MP Electronics
     description: >-
       Con la cara de adif y un reloj con la esfera de la propia MP
-      Electronics, sin números.
+      Electronics, sin números y con su logotipo entero bajo las 12, como el
+      que lleva también el marco (Tarragona).
     replicaPreset:
       cara: adif
       esfera: mp
+      placa: logo
   - id: reloj-derecha
     name: Reloj a la derecha
     description: Las filas a la izquierda, y a su derecha el número de vía y el reloj.
