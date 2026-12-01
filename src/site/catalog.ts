@@ -137,6 +137,11 @@ export class Catalog {
     return this.operators.filter((operator) => operator.data.parent?.id === id);
   }
 
+  /** The technologies that are a kind of this one. */
+  technologyKinds(id: string): Technology[] {
+    return this.technologies.filter((technology) => technology.data.kindOf?.id === id);
+  }
+
   // --- Models as plain facts, for facets, filters and cards. ---
 
   facts(model: Model | string): ModelFacts {
@@ -342,6 +347,9 @@ export class Catalog {
     }
     for (const operator of this.operators) {
       check(`operators/${operator.id}`, this.operators, operator.data.parent, 'operator');
+    }
+    for (const technology of this.technologies) {
+      check(`technologies/${technology.id}`, this.technologies, technology.data.kindOf, 'technology');
     }
 
     // Ids and aliases must be unique within each collection that has pages.

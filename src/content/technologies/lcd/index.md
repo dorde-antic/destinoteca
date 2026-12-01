@@ -17,3 +17,6 @@ a otro. Los caracteres de una misma línea suelen verse con tonos algo
 distintos, no se sabe si porque cada módulo envejece a su manera o porque ya
 salían así de fábrica, y los que están apagados se siguen viendo como
 rectángulos tenues.
+
+AEG vendía sus cristales para paneles de información con el nombre
+[Geavision](../geavision/): de segmentos, de columnas y de matriz de puntos.
