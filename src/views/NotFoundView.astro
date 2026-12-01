@@ -1,18 +1,89 @@
 ---
 import { t } from '@/i18n';
 import Base from '@/layouts/Base.astro';
+import { getReplica } from '@/lib/replicas/registry';
+import { getCatalog } from '@/site/catalog';
+import { LOST_SIGNS, lostSignQuery } from '@/site/not-found';
 import { href } from '@/site/url';
 
 interface Props {
   locale: string;
 }
+
+// A platform sign announcing the missing page, a different one on each visit.
+// Every sign is an entry of the archive, and the caption links to it.
+const catalog = await getCatalog();
+const signs = LOST_SIGNS.map((sign) => {
+  const def = getReplica(sign.replica);
+  const model = catalog.models.find((candidate) => candidate.data.replica?.id === sign.replica);
+  if (!def || !model) throw new Error(`NotFoundView: "${sign.replica}" is not a published entry with a replica`);
+  return {
+    replica: sign.replica,
+    query: lostSignQuery(sign),
+    ratio: def.viewBox.width / def.viewBox.height,
+    name: catalog.facts(model).name,
+    href: href(`catalogo/${model.id}/`),
+  };
+});
 ---
 
 <Base title={t('site.notFound.title')}>
   <div class="container page">
+    <figure class="lost-sign" hidden data-signs={JSON.stringify(signs)}>
+      <destinoteca-replica class="lost-sign-replica" role="img" aria-label={t('site.notFound.signLabel')}></destinoteca-replica>
+      <figcaption class="lost-sign-caption muted">
+        {t('site.notFound.sign')} <a class="lost-sign-link" href=""></a>
+      </figcaption>
+    </figure>
+    <script is:inline>
+      // Picked before the first paint, so that the page does not jump.
+      (function () {
+        var figure = document.querySelector('.lost-sign');
+        if (!figure) return;
+        var signs = JSON.parse(figure.getAttribute('data-signs') || '[]');
+        var sign = signs[Math.floor(Math.random() * signs.length)];
+        if (!sign) return;
+        var replica = figure.querySelector('destinoteca-replica');
+        var link = figure.querySelector('.lost-sign-link');
+        replica.setAttribute('replica', sign.replica);
+        replica.setAttribute('query', sign.query);
+        figure.style.setProperty('--ratio', String(sign.ratio));
+        link.setAttribute('href', sign.href);
+        link.textContent = sign.name;
+        figure.hidden = false;
+      })();
+    </script>
     <p class="eyebrow">404</p>
     <h1>{t('site.notFound.title')}</h1>
     <p class="lead">{t('site.notFound.body')}</p>
     <p><a class="button is-primary" href={href('catalogo/')}>{t('site.notFound.back')}</a></p>
   </div>
 </Base>
+
+<script>
+  import { defineReplicaElement } from '@/lib/player/element';
+
+  defineReplicaElement();
+</script>
+
+<style>
+  .lost-sign {
+    --ratio: 3;
+    margin: 0 0 clamp(24px, 5vw, 40px);
+    /* As wide as the page allows, but a tall sign no taller than a wide one. */
+    width: min(100%, 40rem, calc(14rem * var(--ratio)));
+  }
+  .lost-sign-replica {
+    display: block;
+    aspect-ratio: var(--ratio);
+  }
+  .lost-sign-replica :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .lost-sign-caption {
+    margin-top: 0.5em;
+    font-size: 0.85rem;
+  }
+</style>

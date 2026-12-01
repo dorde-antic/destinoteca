@@ -25,4 +25,6 @@ export const site: Record<string, string> = {
   'site.notFound.title': 'Vía muerta',
   'site.notFound.body': 'Esta página no existe o ha cambiado de sitio.',
   'site.notFound.back': 'Volver al archivo',
+  'site.notFound.sign': 'En la pantalla:',
+  'site.notFound.signLabel': 'Un cartel de andén anuncia que la página no existe',
 };
