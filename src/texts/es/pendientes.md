@@ -335,6 +335,45 @@ de hoy.
 
 **Falta:** quién los fabricó, y fotografías.
 
+### Indicador de andén de Metrovalencia
+
+Un cartel de andén de Ferrocarrils de la Generalitat Valenciana, colgado
+del techo, con un reloj de LED rojos arriba y, debajo, las columnas «Hores»,
+«Destinació» y «Via» impresas en amarillo. Tiene dos filas de caracteres
+ámbar, con la hora, la vía y el destino de cada tren, y una franja roja
+debajo. Los caracteres parecen discos giratorios, y en la fotografía de
+Reddit varios de los del destino se ven a medio girar; el de la FGV lleva su
+logotipo bajo la franja roja.
+
+Fotografías:
+
+- Una [fotografía](https://preview.redd.it/metrovalencia-tanto-cuesta-arreglar-esto-v0-nzip5di3w8uf1.jpeg?width=1080&crop=smart&auto=webp&s=0c147d6508f11f3fe42b72462b02bf3e3ae0547d)
+  de un mensaje de Reddit sobre Metrovalencia, sin estación conocida.
+- Una [fotografía](https://thegfsojourner.com/wp-content/uploads/2023/09/PXL_20230312_072717646-772x1024.jpg)
+  de la entrada «[How to get to Castellón from Valencia](https://thegfsojourner.com/how-to-get-to-castellon-from-valencia/)»
+  del blog The GF Sojourner (septiembre de 2023), tomada en la parada de
+  Xàtiva, en el andén hacia el aeropuerto. Lleva una placa pequeña en la
+  esquina de abajo a la izquierda, que no se lee con esta resolución.
+
+**Falta:**
+
+- **El fabricante.** La placa de la esquina podría decirlo, con una fotografía mejor.
+- **La estación** de la fotografía de Reddit, y en cuántas otras paradas
+  hay carteles como este.
+- **Los autores de las fotografías**, sus fechas y sus derechos. Hasta tenerlos
+  no se incluyen en el archivo.
+- **Más fotografías**, de cerca y de frente, y saber si los discos son
+  electromagnéticos.
+
+### Equipo de FGC en un tuit
+
+Un [tuit de @martnmontn](https://x.com/martnmontn/status/2127352453746085933)
+con equipo de información de Ferrocarrils de la Generalitat de Catalunya
+(FGC).
+
+**Falta:** ver el equipo (el tuit no se pudo leer al recogerlo), la estación,
+el fabricante, y el autor de las fotografías y sus derechos.
+
 ### Indicador de paletas de Nürnberg Nordbahnhof (Alemania)
 
 En la antigua estación del norte de Núremberg hay, desde 2019, una obra de
