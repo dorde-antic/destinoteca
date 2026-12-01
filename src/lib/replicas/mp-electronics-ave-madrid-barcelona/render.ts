@@ -236,8 +236,6 @@ function scene(options: AveOptions, ids: Ids, paths: string[], clock: string, re
   return [
     defs,
     h('rect', { x: 0, y: 0, width: WIDTH, height: HEIGHT, rx: 2, fill: FRAME_COLOR[options.face], stroke: '#a9acb0', 'stroke-width': 0.6 }),
-    // The small plate at the foot of the frame, on the right; nothing on it can be read in the photographs.
-    h('rect', { x: WIDTH - FRAME - 9, y: HEIGHT - FRAME + 2, width: 7, height: 3.6, rx: 0.4, fill: '#3c4a6b' }),
     h('g', { transform: `translate(${FRAME},${FRAME})` }, [...face, ...clockNodes, ...leds]),
   ];
 }

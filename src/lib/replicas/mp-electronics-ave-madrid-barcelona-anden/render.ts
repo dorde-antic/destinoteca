@@ -172,8 +172,6 @@ function scene(frame: AveAndenFrame, options: AveAndenOptions, seconds: number, 
   return [
     defs,
     h('rect', { x: 0, y: 0, width: WIDTH, height: HEIGHT, rx: 2, fill: FRAME_COLOR[options.face], stroke: '#a9acb0', 'stroke-width': 0.6 }),
-    // A small plate on the frame under the rows; nothing on it can be read in the photographs.
-    h('rect', { x: FRAME + l.rowsX + ROWS_WIDTH / 2 - 3.5, y: HEIGHT - FRAME + 1.2, width: 7, height: 3.4, rx: 0.4, fill: '#3c4a6b' }),
     h('g', { transform: `translate(${FRAME},${FRAME})` }, [
       ...face,
       h('g', { transform: `translate(${l.clock.cx - (CLOCK_BOX / 2) * scale},${l.clock.cy - (CLOCK_BOX / 2) * scale}) scale(${scale})` }, clock),
