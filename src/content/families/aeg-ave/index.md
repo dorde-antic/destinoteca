@@ -51,116 +51,90 @@ references:
     note: Un tablero de AEG MIS gobernado con programas propios; su emulador dibuja Geascript Proportional.
 ---
 
-Cuando se abrió la línea de alta velocidad de Madrid a Sevilla, en 1992, sus
-estaciones se equiparon con pantallas de cristal líquido: indicadores de andén
-con la marca [AEG](../../fabricantes/aeg/) en el marco y, en los vestíbulos,
-tableros de salidas y de llegadas. En 1999 seguían en servicio en
+Cuando se abrió la línea de alta velocidad Madrid-Sevilla, en 1992, sus
+estaciones recibieron pantallas de cristal líquido. En los andenes colgaban
+indicadores con la marca [AEG](../../fabricantes/aeg/) en el marco; en los
+vestíbulos, tableros de salidas y de llegadas. En 1999 seguían en servicio en
 Madrid-Puerta de Atocha, Ciudad Real y Sevilla-Santa Justa.
 
-Se conocen estos equipos:
+Se conocen tres equipos:
 
-- **El [indicador de andén](../../catalogo/aeg-anden-ave/)**, alargado, de
-  tres filas de cinco módulos, con un reloj de agujas en una caja propia.
-- **El [indicador de andén pequeño](../../catalogo/aeg-anden-pequeno/)**, casi
-  cuadrado: un módulo arriba y tres filas de dos debajo.
-- **El [tablero de vestíbulo](../../catalogo/aeg-vestibulo/)**, de cinco filas
-  de once módulos, con la cara blanca y los rótulos impresos en castellano e
+- **El [indicador de andén](../../catalogo/aeg-anden-ave/)**: tres filas de
+  cinco módulos, con un reloj de agujas al lado.
+- **El [indicador de andén pequeño](../../catalogo/aeg-anden-pequeno/)**: casi
+  cuadrado, con un módulo arriba y tres filas de dos debajo.
+- **El [tablero de vestíbulo](../../catalogo/aeg-vestibulo/)**: cinco filas de
+  once módulos sobre una cara blanca, con los rótulos impresos en castellano e
   inglés.
 
 ## Los módulos
 
-Las tres pantallas están hechas de módulos de cristal líquido iguales de
-ancho, puestos uno al lado del otro, con caracteres oscuros sobre un cristal
-claro de tono gris verdoso. Cada módulo tiene una banda que escribe y, encima
-y debajo, un margen de otro tono.
+Los tres equipos están hechos de las mismas piezas: módulos de cristal líquido
+del mismo ancho, puestos en fila. Escriben en oscuro sobre un cristal gris
+verdoso. Cada módulo tiene una banda que escribe y, arriba y abajo, un margen
+de otro tono.
 
-Un módulo no escribe con puntos, sino con columnas de segmentos iguales,
-separadas por una raya fina. Varias columnas juntas forman una letra, y cada
-letra ocupa las que necesita: la I una, la mayoría tres, la A y la M
-cuatro. Los segmentos de una columna se tocan, y encendidos juntos se ven como
-una sola pieza. No todos se separan por rayas horizontales: algunos lo hacen
-por diagonales o por arcos, y así salen los hombros de la A, el pie de la V,
-el trazo central de la N y de la Z o las esquinas redondeadas de la O.
+La banda no se divide en puntos, sino en columnas estrechas de segmentos. Una
+letra junta varias columnas: la I usa una, casi todas tres, la A y la M cuatro.
+Así el texto sale con letras de ancho variable, como en un impreso. Los
+segmentos se cortan en horizontal, en diagonal o en arco, y por eso las letras
+tienen hombros redondeados y trazos inclinados.
 
-Por el número de columnas hay tres clases de módulo, todas del mismo ancho:
-
-- **De 33 columnas**: las dos filas de abajo del indicador de andén, que
-  escriben mayúsculas.
-- **De 24 columnas**, más separadas y con letras mayores: la fila de arriba
-  del indicador de andén, que escribe también minúsculas, y el indicador
-  pequeño, que solo escribe mayúsculas.
-- **De 19 columnas**: el tablero de vestíbulo, con minúsculas y tildes.
-
-Las letras son las mismas en todas: los brazos de la E, la barra de la A y
-las esquinas cortadas están a la misma altura y tienen la misma forma.
+Hay módulos de 33, 24 y 19 columnas. Los de 33 escriben solo mayúsculas, en
+las dos filas bajas del indicador de andén. Los de 24, con letras mayores, van
+en la fila de arriba de ese indicador y en el pequeño. Los de 19 son los del
+tablero, con minúsculas y tildes. El dibujo de las letras es el mismo en todos.
 
 ### De dónde viene la columna
 
-En 1985 Licentia, la sociedad que guardaba las patentes de AEG, registró en
-Alemania el modelo de utilidad
-[DE 85 17 845 U1](https://patents.google.com/patent/DE8517845U1/de)
-([dibujos](https://oierlauzi.github.io/destinoteca/documentos/de8517845u1-dibujos.pdf)),
-una pantalla de cristal
-líquido para estaciones, aeropuertos y ferias hecha de módulos que se ponen
-uno junto a otro. Cada módulo tiene columnas verticales iguales, de 22
-segmentos repartidos en ocho bandas: un arco apuntado arriba, dos diagonales,
-otro arco, otras dos diagonales, una barra partida por la mitad, dos
-diagonales más, un arco invertido y, al pie, la parte de las letras que baja
-de la línea. Con varias columnas por letra, el modelo quiere escribir con
-letras de anchos distintos, mayúsculas y minúsculas.
+En 1985 Licentia, la sociedad de patentes de AEG, registró en Alemania el
+modelo de utilidad [DE 85 17 845 U1](https://patents.google.com/patent/DE8517845U1/de)
+([dibujos](https://oierlauzi.github.io/destinoteca/documentos/de8517845u1-dibujos.pdf)).
+Describe una pantalla de cristal líquido para estaciones, aeropuertos y
+ferias, hecha de módulos que se encadenan. Cada módulo lleva columnas iguales
+de 22 segmentos, cortados por arcos y diagonales, para escribir con letras de
+ancho variable.
 
-Las alturas de esas bandas, medidas en el dibujo del modelo, caen donde las
-fotografías ponen los trazos de los módulos del AVE: el brazo de arriba de la
-E ocupa el 15 % de alto de la letra, el brazo del medio del 42 al 58 %, la
-barra de la A del 57 al 68 % y el pie desde el 85 %. Lo mismo ocurre con
-el ancho: una letra mide unas cinco columnas de alto, en el dibujo y en las
-fotografías. Es, con toda probabilidad, la columna de estos módulos, y la
-que usan las réplicas; ningún documento dice, de todos modos, que los
-cristales del AVE se hicieran con ella.
+Sus proporciones encajan con las de los módulos del AVE. Los cortes de la
+columna caen a la altura de los trazos que muestran las fotografías: los
+brazos de la E, la barra de la A, el pie de las letras. También coincide el
+alto de una letra medido en columnas. Es, con toda probabilidad, la columna de
+estos módulos, aunque ningún documento lo confirma.
 
-Años después AEG vendía otra columna con la misma idea, la *Geascript
-Proportional* de 24 segmentos de su catálogo de 2007. No es la del AVE: sus
-divisiones del medio caen más abajo, la barra de su A no está donde la de
-estos módulos, y su A, su N y su E tienen otra forma.
+Años después AEG vendía una columna parecida, la *Geascript Proportional* de
+24 segmentos de su catálogo de 2007. No es la del AVE: sus cortes caen a otras
+alturas, y la A, la N y la E salen con otra forma.
 
 ## Cómo se escribe en ellos
 
-Entre dos letras queda una columna libre. Cada dato empieza en un módulo y
-sigue en los siguientes, y ninguna letra se dibuja a caballo de dos. En las
-pantallas de andén, entre dos módulos queda una franja clara casi tan ancha
-como una columna, en la pequeña de Ciudad Real; en los tableros de vestíbulo,
-los módulos de un grupo se tocan y solo los separa una raya oscura.
+Cada dato empieza al principio de un módulo. El texto corre letra a letra, con
+una columna libre entre dos letras, y pasa al módulo siguiente aunque sea en
+mitad de una palabra. Ninguna letra queda a caballo de dos módulos.
 
-El texto se escribe letra a letra, y donde se acaba un módulo sigue en el
-siguiente aunque sea en mitad de una palabra: en la terminal de la Cartuja se
-leía «VIAJE | INAGUR | AL AV | E». Muchas letras tienen una forma más ancha,
-con una columna más, y el módulo del que sale una palabra partida suele
-llenarse hasta su última columna ensanchando sus letras de izquierda a
-derecha: en Ciudad Real se leía «BADAJ» con la B, la D y la J de cuatro
-columnas en un módulo y de tres en el siguiente.
+Muchas letras tienen una forma más ancha, con una columna de más. Cuando una
+palabra se parte, el módulo que deja atrás suele llenarse hasta el final
+ensanchando sus letras. En la Cartuja se fotografiaron palabras partidas así,
+y en Ciudad Real, las letras ensanchadas.
 
-En los tableros, donde la raya entre dos módulos no aparta nada, entre dos
-letras queda una columna libre también a uno y otro lado de ella. Con eso, la
-misma regla da el aviso del tablero de Atocha tal como se leía: «DATO | S RE |
-FERE | NTES», con «FERE» llenando su módulo hasta la última columna y la N
-pasando al siguiente.
+En los indicadores de andén, entre dos módulos queda una franja clara de casi
+una columna. En los tableros los módulos se tocan, y solo los separa una raya
+oscura; la columna libre entre letras se guarda también a uno y otro lado de
+ella. Con esa regla, el aviso del tablero de Atocha se parte justo donde se
+partía en la fotografía.
 
 ## Lo que no se sabe
 
-- **Quién hizo los tableros de vestíbulo.** No se les ha visto marca; se
-  atribuyen a AEG por escribir igual que sus indicadores.
-- **Si la columna es la del modelo de 1985.** Las fotografías solo muestran
-  los segmentos encendidos, nunca las rayas entre ellos; que coincidan las
-  alturas de los trazos es un indicio, no una prueba. Tampoco se sabe si los
-  módulos tienen la parte de las letras que baja de la línea: no se ha visto
-  ninguna.
-- **Cuántas columnas exactas** tienen los módulos de abajo del indicador de
-  andén (33 o 34) y los del tablero (19 o 20): ninguna fotografía nítida
-  muestra los dos bordes de uno de ellos.
-- **Por qué algunas líneas se parten de otra manera**, como el aviso de
-  Atocha o el «PROCEDE…» de un indicador de andén, cuya palabra siguiente no
-  se ve.
-- **Si hubo más clases de módulo** o más equipos de la misma serie.
+- **Quién hizo los tableros de vestíbulo.** No se les ve marca. Se atribuyen
+  a AEG porque escriben igual que sus indicadores.
+- **Si la columna es la del modelo de 1985.** Las fotografías muestran los
+  segmentos encendidos, nunca los cortes entre ellos. Que las alturas
+  coincidan es un indicio, no una prueba.
+- **Si los módulos escriben bajo la línea.** El modelo prevé la parte de las
+  letras que baja, pero no se ha visto en ninguna fotografía.
+- **Cuántas columnas exactas tienen** los módulos bajos del indicador de andén
+  (33 o 34) y los del tablero (19 o 20). Ninguna fotografía nítida muestra un
+  módulo entero.
+- **Si hubo más clases de módulo** u otros equipos de la serie.
 - **Cuándo se retiraron**, y qué los sustituyó.
 
 Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).
