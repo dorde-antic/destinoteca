@@ -8,6 +8,9 @@ import { geascript38, type Door, type Face, type Palette } from '../talgo-puerta
  * stretched upwards by an eighth, as a picture of three by two turned into
  * one of four by three would be: its heights are taken back by as much,
  * which makes the frame twice as wide as it is tall, as in the others.
+ * Its width and the round of its corners are those of a still of Castilla
+ * y León Televisión taken straight on, where the frame reaches about a
+ * pitch beyond the last cell.
  *
  * Four lines of fourteen characters in Geascript 38, as tall as AEG drew
  * it, under the printed «Nº DE TREN» and «HORA DE SALIDA»; and at the left,
@@ -20,9 +23,9 @@ const DIGITS: Face = { segments, squeeze: 1, height: HEIGHT, glyph: digit };
 export const CELLS = 14;
 
 export const DOOR: Door = {
-  width: 20.6,
+  width: 21,
   height: 10.35,
-  radius: 2.2,
+  radius: 2.6,
   rim: 0.22,
   bevel: 0.27,
   lines: [1.67, 3.65, 5.62, 7.6].map((y) => ({ x: 6.25, y })),
