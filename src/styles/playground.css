@@ -732,3 +732,60 @@
 .drum-add {
   margin-top: 8px;
 }
+
+.drum-picker summary {
+  cursor: pointer;
+}
+
+.drum-search {
+  display: block;
+  width: 100%;
+  margin: 8px 0 6px;
+}
+
+/* Tall enough to browse, short enough to keep the drum above it in sight. */
+.drum-options {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 20rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 2px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sunken);
+}
+
+.drum-option {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 4px 6px 4px 8px;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.drum-option[hidden] {
+  display: none;
+}
+
+.drum-option:hover,
+.drum-option[aria-selected='true'] {
+  border-color: var(--focus);
+}
+
+.drum-option[aria-selected='true'] {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.drum-none {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.9em;
+}
