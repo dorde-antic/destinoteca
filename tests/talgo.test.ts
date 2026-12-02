@@ -66,10 +66,10 @@ describe('the characters of the doors', () => {
 });
 
 describe('Talgo 350 door display', () => {
-  it('is registered, reads trains and starts white on blue with the wordmark', () => {
+  it('is registered, reads trains and starts white on blue with no mark', () => {
     expect(getReplica('talgo-350-puerta')).toBe(talgo350Puerta);
     expect(talgo350Puerta.reads).toEqual(['services']);
-    expect(options350).toMatchObject({ colour: 'azul', coach: 3, first: 'departure', mark: 'renfe' });
+    expect(options350).toMatchObject({ colour: 'azul', coach: 3, first: 'departure', mark: 'ninguna' });
   });
 
   it('fits two lines of fourteen and the coach number inside its glass', () => {
@@ -90,7 +90,7 @@ describe('Talgo 350 door display', () => {
     expect(svg).toContain('N° COCHE:');
     expect(svg).toContain('Coche 003 · SALIDA: 11:05 · VALENCIA');
     for (const colour of ['azul', 'verde', 'ambar'] as const) expect(render350(frame, { ...options350, colour })).toContain('<path');
-    expect(render350(frame, { ...options350, mark: 'ninguna' }).length).toBeLessThan(svg.length);
+    expect(render350(frame, { ...options350, mark: 'renfe' }).length).toBeGreaterThan(svg.length);
     expect(render350(frame, { ...options350, mark: 'galleta' })).not.toEqual(svg);
   });
 });

@@ -36,7 +36,7 @@ export const optionsSchema: ParamSchema = {
       choices: COLOURS.map((value) => ({ value, label: `talgo350.colour.${value}` })),
     },
     {
-      key: 'mark', urlKey: 'marca', type: 'select', label: 'talgo350.opt.mark', help: 'talgo350.opt.mark.help', default: 'renfe', group: 'look',
+      key: 'mark', urlKey: 'marca', type: 'select', label: 'talgo350.opt.mark', help: 'talgo350.opt.mark.help', default: 'ninguna', group: 'look',
       choices: MARKS.map((value) => ({ value, label: `talgo350.mark.${value}` })),
     },
     { key: 'coach', urlKey: 'coche', type: 'number', label: 'talgo.opt.coach', help: 'talgo.opt.coach.help', default: 3, min: 0, max: 999, group: 'look' },
