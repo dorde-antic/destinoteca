@@ -52,6 +52,8 @@ export interface LegendStyle {
   spacing: number;
   /** Where the English words were measured, the width each is drawn to. */
   enWidths?: { time: number; train: number; place: number };
+  /** Where the bar was measured: its font size and the stroke that thickens it, in a font with known metrics. */
+  bar?: { size: number; stroke: number };
 }
 
 /**
@@ -104,7 +106,8 @@ const PLAIN = {
   legendX: 24.5,
   rows: { x: 61.9, y: 10.8 },
   rowTops: { legend1: 5.8, time: 9, legend2: 33.8, destination: 37, line: 52.7 },
-  legend: { strong: 7.4, en: 4.6, gap: { before: 3.5, after: 2.4 }, spacing: 0, enWidths: { time: 12, train: 12.2, place: 24.7 } },
+  // The bar is about a whole LED wide and runs from the capitals' top to a little below the baseline.
+  legend: { strong: 7.4, en: 4.6, gap: { before: 3.5, after: 2.4 }, spacing: 0, enWidths: { time: 12, train: 12.2, place: 24.7 }, bar: { size: 7.2, stroke: 0.34 } },
   via: { y: 24.1, regionalDrop: 6.6, enDrop: 5.2, enWidth: 15.3 },
   number: { y: 72.2, size: 28.5, width: 23.1, stretch: 0.8 },
   logo: { right: 100.8, baseline: 80.5, cap: 2.7 },

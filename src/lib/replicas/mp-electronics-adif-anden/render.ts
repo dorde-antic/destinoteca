@@ -26,6 +26,8 @@ import {
 import type { AndenFrame, AndenOptions } from './def';
 import { layout, PANEL_ROWS, ROWS_WIDTH, TIME_COLS, TIME_TRAIN_GAP, TRAIN_COLS, type Kind, type Layout, type LegendStyle } from './geometry';
 
+/** Fonts with known metrics, for a bar drawn to measure. */
+const BAR_FONT = 'Arial, Liberation Sans, Helvetica, sans-serif';
 /** Blank columns between the end of the running line and its start again. */
 const LINE_GAP = 32;
 const CLOCK_SIZE = 240;
@@ -78,13 +80,17 @@ function legend(x: number, y: number, column: 'time' | 'train' | 'place' | 'plat
   const { strong, en, gap, spacing } = style;
   // A legend squeezed as a whole keeps its English word as set.
   const enWidth = column === 'platform' || fit !== undefined ? undefined : style.enWidths?.[column];
+  const bar = (): VNode =>
+    style.bar
+      ? h('tspan', { 'font-family': BAR_FONT, 'font-size': style.bar.size, fill: LEGEND_ES, stroke: LEGEND_ES, 'stroke-width': style.bar.stroke, dx: gap.before }, ['|'])
+      : h('tspan', { 'font-size': strong, fill: LEGEND_ES, dx: gap.before }, ['|']);
   const parts: VNode[] = [h('tspan', { 'font-size': strong, 'font-weight': 700, fill: LEGEND_STRONG }, [words.es])];
   if (regional) {
-    parts.push(h('tspan', { 'font-size': strong, fill: LEGEND_ES, dx: gap.before }, ['|']), h('tspan', { 'font-size': strong, 'font-weight': 700, fill: LEGEND_STRONG, dx: gap.after }, [words.regional[regional]]));
+    parts.push(bar(), h('tspan', { 'font-size': strong, 'font-weight': 700, fill: LEGEND_STRONG, dx: gap.after }, [words.regional[regional]]));
   }
   const enAttrs = { 'font-size': en, 'font-weight': 700, fill: LEGEND_ES, dx: gap.after, 'letter-spacing': spacing };
   parts.push(
-    h('tspan', { 'font-size': strong, fill: LEGEND_ES, dx: gap.before }, ['|']),
+    bar(),
     h('tspan', enWidth === undefined ? enAttrs : { ...enAttrs, textLength: enWidth, lengthAdjust: 'spacingAndGlyphs' }, [words.en]),
   );
   return h('text', fit === undefined ? { x, y } : { x, y, textLength: fit, lengthAdjust: 'spacingAndGlyphs' }, parts);
