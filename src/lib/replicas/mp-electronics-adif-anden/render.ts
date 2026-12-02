@@ -26,6 +26,10 @@ import {
 import type { AndenFrame, AndenOptions } from './def';
 import { layout, PANEL_ROWS, ROWS_WIDTH, TIME_COLS, TIME_TRAIN_GAP, TRAIN_COLS, type Kind, type Layout, type LegendStyle } from './geometry';
 
+/** The housing's border, a shade lighter than the face; the groove between them; the lip along its bottom. */
+const FRAME = '#2b2e33';
+const GROOVE = '#16181b';
+const LIP = '#1a1c1f';
 /** Fonts with known metrics, for a bar drawn to measure. */
 const BAR_FONT = 'Arial, Liberation Sans, Helvetica, sans-serif';
 /** Blank columns between the end of the running line and its start again. */
@@ -82,18 +86,31 @@ function legend(x: number, y: number, column: 'time' | 'train' | 'place' | 'plat
   const enWidth = column === 'platform' || fit !== undefined ? undefined : style.enWidths?.[column];
   const bar = (): VNode =>
     style.bar
-      ? h('tspan', { 'font-family': BAR_FONT, 'font-size': style.bar.size, fill: LEGEND_ES, stroke: LEGEND_ES, 'stroke-width': style.bar.stroke, dx: gap.before }, ['|'])
+      ? h('tspan', { 'font-family': BAR_FONT, 'font-size': style.bar.size, fill: LEGEND_ES, stroke: LEGEND_ES, 'stroke-width': style.bar.stroke, dx: gap.before, dy: -style.bar.rise }, ['|'])
       : h('tspan', { 'font-size': strong, fill: LEGEND_ES, dx: gap.before }, ['|']);
+  // A raised bar puts the word after it back on the baseline.
+  const after = style.bar ? { dx: gap.after, dy: style.bar.rise } : { dx: gap.after };
   const parts: VNode[] = [h('tspan', { 'font-size': strong, 'font-weight': 700, fill: LEGEND_STRONG }, [words.es])];
   if (regional) {
-    parts.push(bar(), h('tspan', { 'font-size': strong, 'font-weight': 700, fill: LEGEND_STRONG, dx: gap.after }, [words.regional[regional]]));
+    parts.push(bar(), h('tspan', { 'font-size': strong, 'font-weight': 700, fill: LEGEND_STRONG, ...after }, [words.regional[regional]]));
   }
-  const enAttrs = { 'font-size': en, 'font-weight': 700, fill: LEGEND_ES, dx: gap.after, 'letter-spacing': spacing };
+  const enAttrs = { 'font-size': en, 'font-weight': 700, fill: LEGEND_ES, ...after, 'letter-spacing': spacing };
   parts.push(
     bar(),
     h('tspan', enWidth === undefined ? enAttrs : { ...enAttrs, textLength: enWidth, lengthAdjust: 'spacingAndGlyphs' }, [words.en]),
   );
   return h('text', fit === undefined ? { x, y } : { x, y, textLength: fit, lengthAdjust: 'spacingAndGlyphs' }, parts);
+}
+
+/** The box, or, where it has been measured, the housing's border round a grooved face and its darker lip. */
+function housing(l: Layout): VNode[] {
+  const f = l.frame;
+  if (!f) return [h('rect', { x: 0, y: 0, width: l.width, height: l.height, rx: 2, fill: BODY, stroke: BODY_EDGE, 'stroke-width': 0.6 })];
+  return [
+    h('rect', { x: 0, y: 0, width: l.width, height: l.height, rx: 0.8, fill: FRAME, stroke: BODY_EDGE, 'stroke-width': 0.6 }),
+    h('rect', { x: 0.3, y: l.height - f.lip, width: l.width - 0.6, height: f.lip - 0.3, fill: LIP }),
+    h('rect', { x: f.side, y: f.top, width: l.width - 2 * f.side, height: l.height - f.top - f.bottom, fill: BODY, stroke: GROOVE, 'stroke-width': 0.5 }),
+  ];
 }
 
 function clockOptions(options: AndenOptions, kind: Kind): FestinaOptions {
@@ -131,7 +148,7 @@ function scene(kind: Kind, frame: AndenFrame, options: AndenOptions, seconds: nu
   const timeFit = options.regional && l.platform.column ? TIME_COLS + TIME_TRAIN_GAP - 5 : undefined;
   const nodes: VNode[] = [
     defs,
-    h('rect', { x: 0, y: 0, width: l.width, height: l.height, rx: 2, fill: BODY, stroke: BODY_EDGE, 'stroke-width': 0.6 }),
+    ...housing(l),
     h('rect', { ...l.stripe, fill: GREEN }),
     legend(x + 0.5, y + tops.legend1, 'time', options.regional, l.legend, timeFit),
     legend(x + TIME_COLS + TIME_TRAIN_GAP + 0.5, y + tops.legend1, 'train', options.regional, l.legend),
