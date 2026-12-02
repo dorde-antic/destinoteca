@@ -36,7 +36,7 @@ export const DOOR: Door = {
   coach: { x: 10.3, y: 0.95, pitch: 1.35, width: 1.13, face: FACE },
   legends: [
     { text: 'N° COCHE:', x: 3.72, baseline: 2.25, cap: 0.66, width: 4.7, weight: 400 },
-    { text: 'DESTINO:', x: 1.28, baseline: 6.06, cap: 0.33, width: 1.97, weight: 400 },
+    { text: 'DESTINO:', x: 1.17, baseline: 5.81, cap: 0.33, width: 2.16, weight: 400 },
   ],
 };
 
