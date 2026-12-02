@@ -3,6 +3,7 @@ import type { Service, View } from '../src/lib/model';
 import { defaults, type ParamSchema } from '../src/lib/params';
 import { readConfig, writeConfig } from '../src/lib/player/config';
 import { andenMp, andenMpReloj, andenMpVertical, type AndenOptions } from '../src/lib/replicas/mp-electronics-adif-anden/def';
+import { MP_ADVANCE } from '../src/lib/hardware';
 import { layout } from '../src/lib/replicas/mp-electronics-adif-anden/geometry';
 import { present } from '../src/lib/replicas/mp-electronics-adif-anden/presenter';
 import { renderToString } from '../src/lib/replicas/mp-electronics-adif-anden/render';
@@ -55,5 +56,18 @@ describe('MP Electronics platform displays', () => {
     expect(config.options).toMatchObject({ side: 'right' });
     expect(config.frame).toMatchObject({ platform: '4' });
     expect(readConfig(andenMpVertical, writeConfig(andenMpVertical, config))).toEqual(config);
+  });
+
+  it('set the plain board\'s platform legend flush left, beside a stripe wider than a character', () => {
+    for (const side of ['left', 'right'] as const) {
+      const svg = renderToString('plain', { time: '', train: '', destination: '', line: '', platform: '10' }, { ...(defaults(andenMp.options) as AndenOptions), side });
+      const via = svg.match(/<text x="([\d.]+)" y="[\d.]+"[^>]*>Vía<\/text>/);
+      const platform = svg.match(/<text x="([\d.]+)" y="[\d.]+"[^>]*>PLATFORM<\/text>/);
+      expect(via?.[1]).toBeDefined();
+      expect(platform?.[1]).toBe(via?.[1]);
+      expect(via?.[0]).not.toContain('text-anchor');
+      expect(svg).toContain(`translate(${via?.[1]},`);
+      expect(layout('plain', side).stripe.width).toBeGreaterThan(MP_ADVANCE * 1.5);
+    }
   });
 });

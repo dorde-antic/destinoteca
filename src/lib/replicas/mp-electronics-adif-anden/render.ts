@@ -24,7 +24,7 @@ import {
   withFaults,
 } from '../mp-electronics-adif/render';
 import type { AndenFrame, AndenOptions } from './def';
-import { layout, PANEL_ROWS, ROW_TOPS, ROWS_WIDTH, TIME_COLS, TIME_TRAIN_GAP, TRAIN_COLS, type Kind, type Layout } from './geometry';
+import { layout, PANEL_ROWS, ROWS_WIDTH, TIME_COLS, TIME_TRAIN_GAP, TRAIN_COLS, type Kind, type Layout, type LegendStyle } from './geometry';
 
 /** Blank columns between the end of the running line and its start again. */
 const LINE_GAP = 32;
@@ -41,11 +41,12 @@ interface Panel {
 
 function panels(l: Layout): Panel[] {
   const { x, y } = l.rows;
+  const tops = l.rowTops;
   return [
-    { key: 'time', x, y: y + ROW_TOPS.time, cols: TIME_COLS },
-    { key: 'train', x: x + TIME_COLS + TIME_TRAIN_GAP, y: y + ROW_TOPS.time, cols: TRAIN_COLS },
-    { key: 'destination', x, y: y + ROW_TOPS.destination, cols: ROWS_WIDTH },
-    { key: 'line', x, y: y + ROW_TOPS.line, cols: ROWS_WIDTH },
+    { key: 'time', x, y: y + tops.time, cols: TIME_COLS },
+    { key: 'train', x: x + TIME_COLS + TIME_TRAIN_GAP, y: y + tops.time, cols: TRAIN_COLS },
+    { key: 'destination', x, y: y + tops.destination, cols: ROWS_WIDTH },
+    { key: 'line', x, y: y + tops.line, cols: ROWS_WIDTH },
   ];
 }
 
@@ -68,15 +69,25 @@ function litPaths(frame: AndenFrame, options: AndenOptions, l: Layout, offset: n
   });
 }
 
-/** "Hora | TIME", with the regional language between when there is one. */
-function legend(x: number, y: number, column: 'time' | 'train' | 'place' | 'platform', regional: Regional): VNode {
+/**
+ * "Hora | TIME", with the regional language between when there is one.
+ * `fit`, when given, is the most the legend may take: it is squeezed to it.
+ */
+function legend(x: number, y: number, column: 'time' | 'train' | 'place' | 'platform', regional: Regional, style: LegendStyle, fit?: number): VNode {
   const words = columnLegend(column, 'departures', 'REMARKS');
-  const parts: VNode[] = [h('tspan', { 'font-size': 4.6, 'font-weight': 700, fill: LEGEND_STRONG }, [words.es])];
+  const { strong, en, gap, spacing } = style;
+  // A legend squeezed as a whole keeps its English word as set.
+  const enWidth = column === 'platform' || fit !== undefined ? undefined : style.enWidths?.[column];
+  const parts: VNode[] = [h('tspan', { 'font-size': strong, 'font-weight': 700, fill: LEGEND_STRONG }, [words.es])];
   if (regional) {
-    parts.push(h('tspan', { 'font-size': 4.6, fill: LEGEND_ES, dx: 1 }, ['|']), h('tspan', { 'font-size': 4.6, 'font-weight': 700, fill: LEGEND_STRONG, dx: 1 }, [words.regional[regional]]));
+    parts.push(h('tspan', { 'font-size': strong, fill: LEGEND_ES, dx: gap.before }, ['|']), h('tspan', { 'font-size': strong, 'font-weight': 700, fill: LEGEND_STRONG, dx: gap.after }, [words.regional[regional]]));
   }
-  parts.push(h('tspan', { 'font-size': 4.6, fill: LEGEND_ES, dx: 1 }, ['|']), h('tspan', { 'font-size': 2.9, 'font-weight': 700, fill: LEGEND_ES, dx: 1, 'letter-spacing': 0.15 }, [words.en]));
-  return h('text', { x, y }, parts);
+  const enAttrs = { 'font-size': en, 'font-weight': 700, fill: LEGEND_ES, dx: gap.after, 'letter-spacing': spacing };
+  parts.push(
+    h('tspan', { 'font-size': strong, fill: LEGEND_ES, dx: gap.before }, ['|']),
+    h('tspan', enWidth === undefined ? enAttrs : { ...enAttrs, textLength: enWidth, lengthAdjust: 'spacingAndGlyphs' }, [words.en]),
+  );
+  return h('text', fit === undefined ? { x, y } : { x, y, textLength: fit, lengthAdjust: 'spacingAndGlyphs' }, parts);
 }
 
 function clockOptions(options: AndenOptions, kind: Kind): FestinaOptions {
@@ -109,28 +120,39 @@ function scene(kind: Kind, frame: AndenFrame, options: AndenOptions, seconds: nu
     ...all.map((_, i) => h('clipPath', { id: ids.clip(i) }, [h('path', { d: paths[i] ?? '' }, [], refs ? (element) => (refs.clips[i] = element) : undefined)])),
   ]);
   const { x, y } = l.rows;
+  const tops = l.rowTops;
+  // On the plain board, legends big enough to crowd the time's legend into the train's with a regional word between.
+  const timeFit = options.regional && l.platform.column ? TIME_COLS + TIME_TRAIN_GAP - 5 : undefined;
   const nodes: VNode[] = [
     defs,
     h('rect', { x: 0, y: 0, width: l.width, height: l.height, rx: 2, fill: BODY, stroke: BODY_EDGE, 'stroke-width': 0.6 }),
     h('rect', { ...l.stripe, fill: GREEN }),
-    legend(x + 0.5, y + ROW_TOPS.legend1, 'time', options.regional),
-    legend(x + TIME_COLS + TIME_TRAIN_GAP + 0.5, y + ROW_TOPS.legend1, 'train', options.regional),
-    legend(x + 0.5, y + ROW_TOPS.legend2, 'place', options.regional),
+    legend(x + 0.5, y + tops.legend1, 'time', options.regional, l.legend, timeFit),
+    legend(x + TIME_COLS + TIME_TRAIN_GAP + 0.5, y + tops.legend1, 'train', options.regional, l.legend),
+    legend(x + 0.5, y + tops.legend2, 'place', options.regional, l.legend),
   ];
   // The platform: "Vía" over "PLATFORM" beside the number, or on one line above it.
   const p = l.platform;
   const via = columnLegend('platform', 'departures', 'REMARKS');
-  if (p.stacked) {
+  if (p.column) {
+    // Flush left, one word under the other, as photographed (and the regional word between, as at Barcelona Sants).
+    const c = p.column;
+    const enY = (options.regional ? c.regionalY : p.legendY) + c.enDrop;
+    nodes.push(h('text', { x: p.x, y: p.legendY, 'font-size': c.size, 'font-weight': 700, fill: LEGEND_STRONG }, [via.es]));
+    if (options.regional) nodes.push(h('text', { x: p.x, y: c.regionalY, 'font-size': c.size, 'font-weight': 700, fill: LEGEND_STRONG }, [via.regional[options.regional]]));
+    nodes.push(h('text', { x: p.x, y: enY, 'font-size': c.enSize, 'font-weight': 700, fill: LEGEND_ES, textLength: c.enWidth, lengthAdjust: 'spacingAndGlyphs' }, [via.en]));
+  } else if (p.stacked) {
     nodes.push(
       h('text', { x: p.x, y: p.legendY, 'text-anchor': 'middle', 'font-size': 5, 'font-weight': 700, fill: LEGEND_STRONG }, [options.regional ? `${via.es} / ${via.regional[options.regional]}` : via.es]),
       h('text', { x: p.x, y: p.legendY + 3.6, 'text-anchor': 'middle', 'font-size': 2.9, 'font-weight': 700, fill: LEGEND_ES, 'letter-spacing': 0.15 }, [via.en]),
     );
   } else {
-    nodes.push(legend(p.x - 12, p.legendY, 'platform', options.regional));
+    nodes.push(legend(p.x - 12, p.legendY, 'platform', options.regional, l.legend));
   }
+  const numberAt = p.numberStretch === undefined ? { x: p.x, y: p.numberY } : { x: 0, y: 0, transform: `translate(${p.x},${p.numberY}) scale(${p.numberStretch},1)` };
   nodes.push(
-    h('text', { x: p.x, y: p.numberY, 'text-anchor': p.anchor, 'font-size': p.size, 'font-weight': 500, fill: '#dfe2de' }, [frame.platform], refs ? (element) => (refs.platform = element) : undefined),
-    mpLogo(l.logo.cx + 10, l.logo.baseline, 1.3, '#7f8386'),
+    h('text', { ...numberAt, 'text-anchor': p.anchor, 'font-size': p.size, 'font-weight': 500, fill: '#dfe2de' }, [frame.platform], refs ? (element) => (refs.platform = element) : undefined),
+    mpLogo(l.logo.right, l.logo.baseline, l.logo.cap, '#7f8386'),
   );
   if (l.clock) {
     const scale = l.clock.diameter / 236;
