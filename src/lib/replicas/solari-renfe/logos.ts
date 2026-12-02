@@ -12,15 +12,17 @@ import { FLAP } from './geometry';
  * Every mark here is Renfe's or the operator's own vector artwork, placed by
  * the box its ink fills. The names beside a mark are set in type and fitted
  * to their room with `textLength`: they are drawn to match the photograph,
- * not taken from the artwork. `SEEN` says which products a photograph of this
- * board shows a plate for and `RECONSTRUCTED` the rest, which are the same
- * identities applied to products the photographs do not show.
+ * not taken from the artwork. The exception are the pills of ADIF's own
+ * boards, which info.adif.es serves only as PNG and which are printed as they
+ * come. `SEEN` says which products a photograph of this board shows a plate
+ * for and `RECONSTRUCTED` the rest, which are the same identities applied to
+ * products the photographs do not show.
  */
 
 interface Art {
   /** The part of the artwork the ink fills, in its own coordinates. */
   box: { x: number; y: number; width: number; height: number };
-  paths: { d: string; fill?: string; transform?: string }[];
+  paths: { d: string; fill?: string; 'fill-rule'?: string; transform?: string }[];
 }
 
 /**
@@ -113,20 +115,6 @@ const REGIONALES: Art = {
   ],
 };
 
-/**
- * Renfe's mark of 2026, from the company's own artwork. It is printed in more
- * than one colour, so the fill is the caller's.
- */
-const NEOGALLETA: Art = {
-  box: { x: 41.49, y: 65.68, width: 73.55, height: 73.55 },
-  paths: [
-    { d: 'M25.358,0C24.906,0 24.42,0 23.968,0.035L44.741,20.995L0.382,20.995C0.139,22.42 0,23.88 0,25.375C0,39.383 11.359,50.75 25.358,50.75C25.948,50.75 26.539,50.75 27.129,50.681L6.287,29.755L50.368,29.755C50.611,28.364 50.75,26.835 50.75,25.375C50.715,11.367 39.391,0 25.358,0Z', transform: 'matrix(1.449208,0,0,1.449208,41.486849,65.678847)' },
-    { d: 'M13.895,2.746C9.657,4.901 6.114,8.204 3.647,12.236L21.675,12.236C22.301,12.236 22.613,11.471 22.162,11.019L13.895,2.746Z', transform: 'matrix(1.449208,0,0,1.449208,41.486849,65.678847)' },
-    { d: 'M37.307,47.761C41.336,45.606 44.706,42.408 47.068,38.515L29.769,38.515C29.144,38.515 28.831,39.279 29.283,39.731L37.342,47.761L37.307,47.761Z', transform: 'matrix(1.449208,0,0,1.449208,41.486849,65.678847)' },
-  ],
-};
-
-
 /** The mark of the Tren de los 80, from Renfe's own artwork. */
 const T80: Art = {
   box: { x: 162.11, y: 498.08, width: 1670.45, height: 672.13 },
@@ -146,14 +134,6 @@ const T80: Art = {
   ],
 };
 
-/** The C of Cercanías, from Renfe's own artwork, without the disc it is normally set in. */
-const CERCANIAS_C: Art = {
-  box: { x: 49.78, y: 49.4, width: 202.28, height: 202.29 },
-  paths: [
-    { d: 'M626.413,203.946C737.201,203.421 846.226,249.713 924.538,328.025C1088.334,491.817 1088.334,760.084 924.538,923.876C760.746,1087.663 491.8,1087.663 328.009,924.547C250.263,846.151 204.813,737.355 204.546,626.4L414.742,626.4C414.975,682.138 436.988,736.951 476.3,776.259C558.534,858.492 694.017,858.492 776.926,776.259C859.155,694.026 859.155,558.546 776.926,476.313C737.051,436.442 681.959,413.684 626.413,413.571L626.413,203.946Z', transform: 'matrix(0.24,0,0,0.24,0.692001,0.451)' },
-  ],
-};
-
 /** The AVE wordmark of 1992, from Renfe's own artwork: the grey letters with the blue and yellow V. */
 const AVE_1992: Art = {
   box: { x: 0, y: 0, width: 152.03, height: 67.49 },
@@ -163,6 +143,93 @@ const AVE_1992: Art = {
     { d: 'M78.984,31.521L84.992,31.521L84.992,33.415L78.984,33.415L78.984,34.606L85.152,34.606L85.152,36.499L75.738,36.499L75.738,28.66L85.173,28.66L85.173,30.453L78.984,30.453L78.984,31.521Z', fill: '#707372', transform: 'matrix(4.16667,0,0,4.16667,-202.854,-94.5913)' },
     { d: 'M63.226,29.653L63.519,29.627C63.701,29.894 64.041,30.074 64.056,30.292C64.08,30.581 64.345,30.937 64.445,31.084C64.49,31.163 64.423,31.392 64.502,31.405C64.964,31.478 64.685,31.727 65.023,31.714C65.459,31.696 65.773,30.859 66.074,30.577C66.322,30.064 66.615,29.685 66.931,29.34L67.078,29.33L67.58,29.198C67.644,29.363 67.595,29.459 67.513,29.62C67.289,30.086 66.869,30.586 66.627,31.087C66.48,31.394 66.498,31.572 66.353,31.876C66.273,32.057 66.111,32.087 66.06,32.265C65.966,32.572 65.869,32.862 65.642,33.006L64.798,33.019L64.754,33.006C64.402,33.006 64.193,32.102 64.093,31.797C64.045,31.651 63.939,31.511 63.89,31.364C63.763,30.965 63.529,30.505 63.287,30.135C63.222,30.038 63.129,30.008 63.129,29.845C63.129,29.782 63.195,29.718 63.226,29.653Z', fill: '#f7d117', transform: 'matrix(4.16667,0,0,4.16667,-202.854,-94.5913)' },
     { d: 'M65.168,28.756C65.007,28.596 64.964,28.236 64.879,28.112C64.601,27.707 64.17,27.06 64.17,27.06C63.92,26.781 63.658,26.395 62.994,25.928C62.658,25.692 62.369,25.565 61.963,25.252C61.566,24.943 60.955,24.941 60.457,24.7C60.31,24.633 59.82,24.379 59.66,24.379C59.58,24.379 59.406,24.316 59.146,24.232C58.777,24.232 58.775,24.186 58.451,24.186C58.371,24.186 58.306,24.219 58.275,24.298C58.654,24.412 58.281,24.819 58.822,24.846L58.822,24.865C59.406,24.941 58.945,25.202 59.533,25.412C59.773,25.56 60.064,25.638 60.255,25.834C60.451,26.027 60.562,26.317 60.9,26.317C61.062,26.979 61.367,27.093 61.72,27.449C61.963,27.69 62.125,27.997 62.349,28.223C62.429,28.304 62.543,28.304 62.673,28.334C62.912,28.418 62.945,28.642 63.105,28.807C63.3,29 63.382,29.418 63.509,29.612C63.685,29.888 64.041,30.069 64.056,30.292C64.08,30.581 64.345,30.937 64.445,31.084C64.49,31.163 64.423,31.392 64.502,31.405C64.964,31.478 64.685,31.727 65.023,31.714C65.459,31.696 65.773,30.859 66.074,30.577C66.412,29.881 66.826,29.434 67.279,28.982C67.423,28.837 67.359,28.708 67.504,28.612C67.423,28.353 67.785,28.393 67.945,28.312C68.189,28.201 68.228,28.129 68.228,28.129C68.341,28.117 68.478,28.117 68.519,28.061C68.613,27.936 68.63,27.911 68.732,27.788C68.83,27.566 69.052,27.566 69.105,27.337C69.222,27.2 69.173,27.012 69.416,26.901C69.605,26.654 69.785,26.444 69.873,26.235C69.937,26.09 70.162,25.928 70.402,25.849C70.451,25.834 70.58,25.798 70.58,25.768C70.58,25.638 70.886,25.62 70.984,25.56C71.129,25.46 71.339,25.319 71.5,25.156C71.564,25.087 71.627,25.057 71.691,24.994C71.822,24.865 71.916,24.706 72.013,24.496C72.142,24.222 72.384,24.232 72.578,24.041C72.578,23.943 72.689,23.864 72.754,23.78L72.754,23.749C73.029,23.749 73.527,23.508 73.558,23.297L73.834,23.069C73.9,23.005 73.947,22.927 73.947,22.828L73.947,22.702L73.722,22.702C73,22.821 72.654,22.8 71.912,23.043C71.656,23.125 71.306,23.328 71.16,23.473C70.984,23.653 70.724,23.653 70.533,23.749C70.42,23.795 70.371,23.876 70.259,23.876C69.937,24.041 69.791,24.219 69.533,24.346C69.179,24.557 68.867,24.781 68.529,24.941C68.031,25.181 67.91,25.722 67.443,25.949C67,26.395 66.314,26.758 66.086,27.253C65.912,27.636 66.074,27.372 65.914,27.667C65.654,27.745 65.279,28.632 65.207,28.736L65.216,28.66L65.168,28.756Z', fill: '#0033a0', transform: 'matrix(4.16667,0,0,4.16667,-202.854,-94.5913)' },
+  ],
+};
+
+/**
+ * Renfe's identity of 2026, from the company's own artwork: Avant, Intercity
+ * and Regional are the mark and the name in a stadium; AVE and avlo are
+ * their wordmarks. ADIF's boards print the same artwork as PNG pills, without
+ * the stadium.
+ */
+const AVANT_2026: Art = {
+  box: { x: 0, y: 0, width: 89.2833939, height: 20.8729992 },
+  paths: [
+    { d: 'M78.8613968,1.35539c4.9990005,0,9.0670013,4.0675398,9.0670013,9.0669104,0,4.9993992-4.0680008,9.0669003-9.0670013,9.0669003H31.2952976c-4.9993992,0-9.0668983-4.0672007-9.0668983-9.0669003,0-4.9997106,4.0671997-9.0669107,9.0668983-9.0669107,0,0,47.5660992,0,47.5660992.0000004ZM78.8613968,0H31.2952976C25.539299,0,20.8729992,4.6662798,20.8729992,10.4223003c0,.1842995.0051003.3746996.0145988.5565996.2893009,5.497201,4.8383999,9.8657007,10.4076996,9.8657007h47.5660992c5.7559967,0,10.4219971-4.6662998,10.4219971-10.4223003C89.2833939,4.6662798,84.6173935,0,78.8613968,0Z', fill: '#001f4c' },
+    { d: 'M20.8729992,10.4223003C20.8729992,4.6583905,16.2005005-.0141993,10.4364996-.0141993l-.0358.0000677c-.1789999.0006753-.3569994.0063752-.5337696.0158853l8.5435696,8.6192275-18.2526093-.0004807C.0566557,9.203701.0000003,9.810091.0000003,10.4223003.0000003,16.1863012,4.6725903,20.8587999,10.4364996,20.8587999c.1911001,0,.3810005-.0057983.5696001-.0158997L2.4624801,12.2236004h18.2527204c.0716-.4125996.1212997-.8292999.1439991-1.2588997.0088997-.1772003.0137997-.3628998.0137997-.5424004ZM19.3659992,15.8268003h-7.4104996c-.2587996,0-.3884993.3127995-.2055998.4960003l3.4045,3.4078999c.3223-.1637001.6350002-.3435001.9370003-.5384998,1.1259995-.726799,2.1033001-1.6637001,2.8754997-2.7565002.1399002-.1978989.2730999-.4009991.3990993-.6089001ZM5.7186799,1.1138108c-1.7416198.88451-3.20294,2.2409-4.2116499,3.90395h7.4105296c.2588606.00002.3885403-.31286.2056007-.4959798l-3.4044805-3.4079702Z', fill: '#001f4c', 'fill-rule': 'evenodd' },
+    { d: 'M34.757164,5.2035251h2.0427589l3.7576675,10.4378991h-1.7295265l-.7754898-2.311285h-4.5626793l-.7903938,2.311285h-1.7000046s3.7576675-10.4378996,3.7576675-10.4378991ZM37.5605087,11.8691368l-1.759613-5.1894264h-.0596085l-1.7593307,5.1894264s3.5785561,0,3.5785522,0Z', fill: '#001f4c' },
+    { d: 'M40.4844818,5.2035251h1.7298088l2.9672737,8.8126893h.0596085l2.9523735-8.8126898h1.7000046l-3.6828728,10.4378996h-2.0430412s-3.6831551-10.4378996-3.6831551-10.4378991Z', fill: '#001f4c' },
+    { d: 'M53.5781136,5.2035251h2.0433235l3.7576675,10.4378991h-1.7298088l-.7754898-2.311285h-4.5632439l-.7901115,2.311285h-1.7000046s3.7576675-10.4378996,3.7576675-10.4378991ZM56.3817406,11.8691368l-1.759613-5.1894264h-.0596085l-1.7598953,5.1894264h3.5791168Z', fill: '#001f4c' },
+    { d: 'M60.5735474,5.2035251h1.9536285l4.7564087,7.8133817h.0596085v-7.8133821h1.6403961v10.4378996h-1.9536285l-4.7564125-7.8133821h-.0596085v7.8133821h-1.6403923V5.2035251Z', fill: '#001f4c' },
+    { d: 'M73.7568741,6.6645274h-3.2807846v-1.4610023h8.2761993v1.4610023h-3.2954102v8.9768968h-1.7000046V6.6645274Z', fill: '#001f4c' },
+  ],
+};
+
+const INTERCITY_2026: Art = {
+  box: { x: 0, y: 0, width: 220.1472439, height: 39.1797409 },
+  paths: [
+    { d: 'M200.5845913,2.5441399c9.3833923,0,17.0192566,7.6349907,17.0192566,17.0190773,0,9.38414-7.635849,17.0190582-17.0192566,17.0190582H58.7429622c-9.38414,0-17.0190582-7.6343536-17.0190582-17.0190601,0-9.3847256,7.6343536-17.0190773,17.0190582-17.0190773,0,0,141.841629,0,141.841629.0000019ZM200.5845913,0H58.7429622c-10.8043175,0-19.5632172,8.7588577-19.5632172,19.5632172,0,.3459396.0095749.703331.027401,1.0447674.5430336,10.3185406,9.0819359,18.5184498,19.5358124,18.5184498h141.8416328c10.8043213,0,19.5626526-8.7588959,19.5626526-19.5632172,0-10.8043604-8.7583313-19.5632172-19.5626526-19.5632172Z', fill: '#5b064b' },
+    { d: 'M58.8249878,9.7669678h3.1909904v19.5931549h-3.1909904V9.7669678Z', fill: '#5b064b' },
+    { d: 'M66.7027992,9.7669678h3.6668243l8.9285812,14.667017h.1120605v-14.667017h3.0783768v19.5931549h-3.666832l-8.9285812-14.6670532h-.1118774v14.6670532h-3.0785522V9.7669678Z', fill: '#5b064b' },
+    { d: 'M91.7143501,12.5108261h-6.157486v-2.7432203h15.5339355v2.7432203h-6.1860199v16.8492966h-3.1909866l.0005569-16.8492966Z', fill: '#5b064b' },
+    { d: 'M104.1584648,9.7669678h12.9312134v2.7432394h-9.7402191v5.6257353h9.180481v2.742527h-9.180481v5.7377777h10.0200882v2.7425632h-13.2110825V9.7669678Z', fill: '#5b064b' },
+    { d: 'M121.1144584,9.7669678h7.3614197c4.5344086,0,6.9137421,1.9596252,6.9137421,5.6823492,0,2.2394934-1.1200256,4.0025911-3.1350555,4.8701658v.1118717c1.7351532.6164246,2.1830139,1.3434086,2.5467834,4.4223385l.0559387.4758339c.1679993,1.4273109.5037994,3.022995.8116455,4.0305977h-3.2750702c-.1957855-.8955421-.3358154-1.7631149-.5595551-3.5549526l-.0561218-.4756451c-.3637695-3.0511494-.8955536-3.6668243-3.3308258-3.6668243h-4.1424713v7.6974201h-3.1910019l.0005722-19.5931549ZM128.4758781,18.9201393c2.4914093,0,3.6947937-1.007452,3.6947937-3.1909733,0-2.2114887-1.2033691-3.2189598-3.6947937-3.2189598h-4.1704407v6.4093685l4.1704407.0005646Z', fill: '#5b064b' },
+    { d: 'M138.3923515,19.5637798c0-5.961504,3.7227631-9.964076,9.5164795-9.964076,4.4782867,0,7.8092957,2.7985544,8.2849426,6.9136953h-3.1350555c-.5036011-2.6872463-2.2113647-4.171114-5.1506348-4.171114-3.9185333,0-6.2693634,2.7705688-6.2693634,7.2214947,0,4.5629311,2.3793488,7.22159,6.2693634,7.22159,2.9111176,0,4.6742249-1.2587528,5.3460388-4.114502h3.1348572c-.5876923,4.114502-3.8625946,6.8578148-8.480896,6.8578148-5.8215027,0-9.5157318-3.8348198-9.5157318-9.9649029Z', fill: '#5b064b' },
+    { d: 'M160.067263,9.7669678h3.190979v19.5931549h-3.190979V9.7669678Z', fill: '#5b064b' },
+    { d: 'M172.5074333,12.5108261h-6.157486v-2.7432203h15.5339355v2.7432203h-6.1860199v16.8492966h-3.1909943l.0005798-16.8492966h-.0000153Z', fill: '#5b064b' },
+    { d: 'M190.7338127,20.739193l-6.5773773-10.9722242h3.3310089l4.8700104,8.4249487h.0844574l4.786499-8.4249496h3.2735901l-6.5772095,10.9722252v8.6209297h-3.190979v-8.6209297Z', fill: '#5b064b' },
+    { d: 'M39.1797451,19.5898705C39.1797451,8.7707024,30.4092144,0,19.5898746,0l-.0671978.0001271c-.3359928.0012676-.6701069.0119667-1.001915.0298175l16.0367374,16.1787537-34.2611313-.0009022c-.1900228,1.094698-.296368,2.2329254-.296368,3.3820744,0,10.8193398,8.7707027,19.5898705,19.5898708,19.5898705.3587055,0,.7151585-.0108833,1.06917-.0298462L4.6222118,22.9710083h34.2613373c.1343956-.7744713.2276878-1.5566406.2702942-2.3630219.0167046-.3326149.0259018-.6811829.0259018-1.018116ZM36.351025,29.7344074h-13.9099064c-.4857807,0-.7292347.587141-.3859215.9310188l6.3904285,6.3968105c.6049747-.3072739,1.1919289-.6447678,1.7588005-1.0107918,2.1135597-1.3642426,3.9480057-3.1228561,5.3974686-5.174099.2625999-.3714676.5126228-.752697.7491302-1.1429386ZM10.7342733,2.1173356c-3.269114,1.6602728-6.0120907,4.20629-7.9054933,7.3279235h13.9099631c.4858952.0000372.729311-.5872555.3859234-.9309807,0,0-6.3903923-6.3969431-6.3903933-6.3969429Z', fill: '#5b064b', 'fill-rule': 'evenodd' },
+  ],
+};
+
+const REGIONAL_2026: Art = {
+  box: { x: 0, y: 0, width: 216.2603157, height: 39.0873375 },
+  paths: [
+    { d: 'M196.7437904,2.5647299c9.3612823,0,16.9791412,7.6169841,16.9791412,16.9789388,0,9.362009-7.6178589,16.97892-16.9791412,16.97892H58.6057403c-9.3631325,0-16.9791069-7.6169109-16.9791069-16.97892,0-9.3619556,7.6159744-16.9789391,16.9791107-16.9789391h138.1380615l-.0000153.0000002ZM196.7437904.0265903H58.6057403C47.826905.0265903,39.087342,8.7647905,39.087342,19.5436687c0,.3451233.0112572.7016716.0281181,1.0423031.5411644,10.2942066,9.0597649,18.4747753,19.4902802,18.4747753h138.1380653c10.7788696,0,19.51651-8.7382393,19.51651-19.5170784C216.2603157,8.7647905,207.52266.0265903,196.7438056.0265903h-.0000153Z', fill: '#5b064b' },
+    { d: 'M58.620713,9.7705231h7.3444672c4.5242691,0,6.8968811,1.9543858,6.8968811,5.6689472,0,2.234211-1.1161041,3.9931507-3.1272812,4.8586788v.1116085c1.7303009.6142216,2.1778564,1.3402386,2.5411453,4.4119091l.0561752.4747105c.1666718,1.4239445.5018768,3.0158653.8089905,4.0210915h-3.2677536c-.1947327-.8934288-.3352051-1.7589569-.5580215-3.5465679l-.0561752-.4745235c-.3632889-3.0439548-.8932495-3.6581764-3.3220444-3.6581764h-4.1328888v7.6792679h-3.1834869s0-19.5469456-.0000076-19.5469456ZM65.9651802,18.9021072c2.4849701,0,3.6853333-1.0050774,3.6853333-3.1840649,0-2.2062922-1.2003632-3.2113867-3.6853333-3.2113867h-4.1609764v6.3948889l4.1609764.0005627Z', fill: '#5b064b' },
+    { d: 'M76.9837196,9.7705231h12.9005127v2.7361326h-9.7170486v5.6131048h9.1590042v2.7360592h-9.1590042v5.7242451h9.9960785v2.7360935h-13.1795349s0-19.5456352-.0000076-19.5456352Z', fill: '#5b064b' },
+    { d: 'M92.6426246,19.5442295c0-6.0032845,3.7695999-9.9405766,9.4942017-9.9405766,4.6066742,0,8.0429306,2.791955,8.5447998,6.8967724h-3.1272812c-.5318451-2.7361326-2.3745041-4.1606598-5.4175186-4.1606598-3.8538666,0-6.25457,2.7640343-6.25457,7.204464,0,4.5795097,2.2340317,7.2045574,6.1141281,7.2045574,3.408165,0,5.6684265-1.9263706,6.0878906-5.0819359h-6.477417v-2.7360935h9.3256989v10.3872719h-2.3745041l-.2790222-3.2950745h-.110466c-1.2003632,2.1503353-3.6310425,3.4626732-6.366951,3.4626732-5.6122513,0-9.1590042-3.8536777-9.1590042-9.9414005l.0000153.0000019Z', fill: '#5b064b' },
+    { d: 'M115.4418342,9.7705231h3.1834869v19.5469456h-3.1834869V9.7705231Z', fill: '#5b064b' },
+    { d: 'M122.4211204,19.628685c0-6.0318985,3.7152786-10.025032,9.2994766-10.025032,5.6122589,0,9.2975922,3.9931335,9.2975922,10.025032,0,5.9189987-3.6853333,9.8561954-9.2975922,9.8561954-5.6122818,0-9.299469-3.9087353-9.2994766-9.8561954ZM137.7785347,19.628685c0-4.4963264-2.3445282-7.2882824-6.0579529-7.2882824-3.7415085,0-6.0598373,2.7919559-6.0598373,7.2882824,0,4.3834457,2.3183212,7.1201019,6.0598373,7.1201019s6.0579529-2.7360954,6.0579529-7.1201019Z', fill: '#5b064b' },
+    { d: 'M144.7540596,9.7705231h3.6572418l8.9080963,14.6324253h.1123505v-14.6324253h3.071106v19.5469456h-3.6591034l-8.9062042-14.6324615h-.112381v14.6324615h-3.071106V9.7705231Z', fill: '#5b064b' },
+    { d: 'M170.3378913,9.7705231h3.8257751l7.0354614,19.5469456h-3.2377777l-1.4531555-4.3276405h-8.5447693l-1.4793854,4.3276405h-3.1834564l7.037323-19.5469456h-.0000153ZM175.5868843,22.2524242l-3.2939606-9.7165928h-.1123505l-3.2958374,9.7165928h6.7021484Z', fill: '#5b064b' },
+    { d: 'M183.9968421,9.7705231h3.1834564v16.8101025h9.4380188v2.7360935h-12.6214905V9.7705231h.0000153Z', fill: '#5b064b' },
+    { d: 'M39.087342,19.5436687C39.087342,8.7500172,30.3365486,0,19.5427425,0l-.0674343.0001268c-.3351727.0012647-.6685181.0119384-.9980907.0297472l15.9978504,16.1405972-34.179184-.0009003c-.1910173,1.0921173-.2958839,2.2276592-.2958839,3.3740978,0,10.7938213,8.7489069,19.5436687,19.5427425,19.5436687.3576603,0,.7134647-.0108566,1.0673828-.0297737L4.6104186,22.916832h34.1810365c.1348419-.772644.226593-1.552969.26968-2.3574486.0168304-.331831.0262032-.679575.026207-1.0157146ZM36.2652862,29.6642799h-13.8780289c-.4850159,0-.7265797.5857563-.3838921.9288235l6.3744354,6.3817234c.6029682-.3065491,1.1891079-.6432457,1.7546444-1.0084076,2.1085606-1.3610229,3.9381275-3.11549,5.3856602-5.1618958.2621651-.3705902.5112457-.7509212.7471809-1.1402435ZM10.7076852,2.1123419c-3.2602382,1.6563573-5.9980292,4.1963692-7.8856287,7.3106413h13.8761711c.4849873.0000372.7284374-.5858698.3857498-.9287853,0,0-6.3762913-6.3818564-6.3762922-6.381856Z', fill: '#5b064b', 'fill-rule': 'evenodd' },
+  ],
+};
+
+const AVE_2026: Art = {
+  box: { x: 0, y: 0, width: 50.8456993, height: 12.9997231 },
+  paths: [
+    { d: 'M35.6806984.1181598c.1332016.6887202.635601,5.1992402-3.4872971,9.3222404-4.091301,4.0922995-8.6150017,3.6029997-9.3038006,3.4698L35.6806984.1181598Z', fill: '#001f4c' },
+    { d: 'M18.1063995,12.8369007h-3.0633993l-1.7325001-2.7578011H4.79492l-1.7314401,2.7578011H0L7.9668002.1552701h2.1727996l7.9667997,12.6816306ZM6.4023399,7.5194998h5.2997599l-2.6503401-4.2157898-2.6494198,4.2157898Z', fill: '#001f4c', 'fill-rule': 'evenodd' },
+    { d: 'M50.6934013,2.3857403h-9.6846008v2.89746h7.8437004v2.2138996h-7.8437004v3.1083994h9.8368988v2.2304001h-12.5293007V.1552701h12.3770027v2.2304702Z', fill: '#001f4c' },
+    { d: 'M21.2108994,12.0615005c-.4340992-.2758007-.8405991-.6058006-1.222599-.9794998-2.8479004-2.7893009-2.8514996-7.3122005,0-10.1005507.382-.37362.7884998-.7065601,1.222599-.9814501v12.0615005Z', fill: '#001f4c' },
+  ],
+};
+
+const AVLO_2026: Art = {
+  box: { x: 0, y: 0, width: 340.650499, height: 164 },
+  paths: [
+    { d: 'M254.8168598,41.9647363c0-25.1126756,17.0079678-41.9647363,42.7571953-41.9647363,25.7500132,0,43.0764439,16.8458805,43.0764439,41.9647363,0,25.1186139-17.1640261,41.9649705-43.0764439,41.9649705-25.9116321,0-42.7571953-16.6902907-42.7571953-41.9649705ZM316.4928305,41.9647363c0-15.7344109-6.8367681-24.6381431-18.9124292-24.6381431s-18.5939663,8.9037322-18.5939663,24.6381431,6.6743635,24.794598,18.5939663,24.794598,18.9124292-8.9040495,18.9124292-24.794598Z', fill: '#5fcbc6' },
+    { d: 'M0,82.7738735c0-25.5059303,12.5188267-40.8095338,33.5480516-40.8095338,10.0463403,0,19.3246283,4.9451353,24.4258295,12.8310359h.7742286v-11.5947936h23.1894285v79.3026414h-22.1092483v-11.4387202h-.7742286c-4.7952495,7.7303862-14.6854446,12.519297-25.5060097,12.519297-20.7170148.0063463-33.5480516-15.4536404-33.5480516-40.8099267ZM59.672224,82.7738735c0-14.8412687-6.6496583-23.4953802-17.776175-23.4953802s-18.3943339,8.6541115-18.3943339,23.4953802,6.7995422,23.4953726,18.3943339,23.4953726,17.776175-8.5035835,17.776175-23.4953726Z', fill: '#5fcbc6' },
+    { d: 'M85.8027313,43.3008004h37.1752702l29.8829669,95.0561365h1.1740637l29.8829593-95.0561365h35.5274709l-45.8800688,120.6991996h-41.8770403l-45.8792831-120.6991996h-.0063387Z', fill: '#5fcbc6' },
+    { d: 'M223.4477202,96.9671179V2.2604939h25.274676v95.0369711c0,5.5636946,2.8662114,8.4235749,8.4235825,8.4235749h7.7541395v17.8635611h-14.8285912c-17.3581169,0-26.6238067-9.2664907-26.6238067-26.6238218v.0063387Z', fill: '#5fcbc6' },
+  ],
+};
+
+/**
+ * The «renfe» wordmark of 2026, from the company's own artwork: a new drawing,
+ * not the one of 2005 recoloured.
+ */
+const RENFE_2026: Art = {
+  box: { x: 0, y: 0, width: 288, height: 110 },
+  paths: [
+    { d: 'M167.949,104.327L166.939,109.92L173.36,109.92C181.497,109.92 187.07,107.174 191.815,103.721C202.112,96.17 203.687,87.003 206.13,75.959C206.13,75.959 210.774,49.993 210.976,48.923C212.874,39.413 212.268,39.413 223.757,39.413L226.604,39.413L227.614,33.8L213.702,33.8C213.702,33.8 216.811,16.153 217.498,12.841C218.77,6.784 221.576,5.593 226.523,5.593L234.701,5.593L235.71,0L229.33,0C221.193,0 215.62,2.746 210.855,6.199C200.558,13.75 199.003,22.917 196.54,33.961L188.927,76.383C188.927,76.383 185.818,93.686 185.172,97.099C184.223,102.146 181.861,103.56 178.428,104.065C177.56,104.186 176.672,104.246 175.783,104.246L167.909,104.347L167.949,104.327Z', fill: '#5b064b' },
+    { d: 'M104.933,34.042C97.119,32.911 90.193,33.012 80.845,33.8C67.438,34.931 60.27,40.099 56.959,47.994C55.202,52.315 53.971,57.666 53.526,62.37C52.638,70.931 54.253,78.462 64.934,79.29C79.351,80.401 92.818,80.037 105.034,79.29L105.983,73.677C94.454,74.485 80.421,74.525 72.829,73.677C67.478,73.071 70.426,62.39 70.426,62.39L94.534,62.39C103.661,62.39 111.374,60.29 114.564,51.588C117.694,42.987 115.372,35.556 104.913,34.042L104.933,34.042ZM77.13,42.684C78.785,40.503 80.885,39.574 85.812,39.191C88.679,38.969 89.911,38.989 93.545,39.191C99.804,39.514 102.288,42.825 99.885,49.589C98.028,54.839 94.817,56.797 88.073,56.797L71.517,56.797C73.617,47.59 77.15,42.684 77.15,42.684L77.13,42.684Z', fill: '#5b064b' },
+    { d: 'M276.637,34.042C268.823,32.911 261.898,33.012 252.549,33.8C239.143,34.931 231.975,40.099 228.663,47.994C226.907,52.315 225.675,57.666 225.231,62.37C224.343,70.931 225.958,78.462 236.639,79.29C251.055,80.401 264.523,80.037 276.738,79.29L277.687,73.677C266.158,74.485 252.125,74.525 244.534,73.677C239.183,73.071 242.131,62.39 242.131,62.39L266.239,62.39C275.365,62.39 283.078,60.29 286.268,51.588C289.398,42.987 287.076,35.556 276.617,34.042L276.637,34.042ZM248.834,42.684C250.49,40.503 252.59,39.574 257.516,39.191C260.384,38.969 261.615,38.989 265.25,39.191C271.509,39.514 273.992,42.825 271.59,49.589C269.732,54.839 266.522,56.797 259.778,56.797L243.221,56.797C245.321,47.59 248.854,42.684 248.854,42.684L248.834,42.684Z', fill: '#5b064b' },
+    { d: 'M167.949,33.8L127.103,33.8L118.905,79.29L136.027,79.29L143.195,39.413L157.167,39.413C169.08,39.413 167.404,43.391 166.213,50.054C165.243,55.424 160.963,79.31 160.963,79.31L178.065,79.31C178.065,79.31 182.163,56.474 183.274,50.336C184.97,40.907 179.942,33.84 167.949,33.84', fill: '#5b064b' },
+    { d: 'M54.294,39.413L55.303,33.8L24.976,33.8C12.155,33.8 7.289,38.666 5.835,46.803C5.048,51.164 0,79.29 0,79.29L17.102,79.29C17.102,79.29 21.443,55.021 22.352,50.033C23.401,44.481 25.582,39.393 31.761,39.393L54.273,39.393L54.294,39.413Z', fill: '#5b064b' },
   ],
 };
 
@@ -244,16 +311,20 @@ function nameNodes(text: string, x: number, cy: number, room: number, cap: numbe
 export const PLATE = '#efece1';
 /** The grey the product names are printed in, from Renfe's own artwork. */
 const NAME_GREY = '#76777b';
-/** The two inks of the identity of 2026, read off the plates ADIF's own boards print. */
-const NEO_NAVY = '#00132a';
-const NEO_PURPLE = '#5b064b';
 
 /** From the plate's edges to the ink. */
 const MARGIN = { side: 1.2, top: 1.1 };
 /** Between a mark and the name beside it. */
 const GAP = 1.4;
 
-export type Logo = (x: number, y: number, width: number) => VNode[];
+/**
+ * The pictures of ADIF's pills, by the name its boards look them up under.
+ * They are handed in by the code that draws, so that what only lists the
+ * plates (the drum's form) does not carry them.
+ */
+export type Pills = Readonly<Record<string, string>>;
+
+export type Logo = (x: number, y: number, width: number, pills: Pills) => VNode[];
 
 /** The Renfe plate: the wordmark adopted in 2005, and the product beside it. */
 function renfe(name: string): Logo {
@@ -305,52 +376,23 @@ function grandesLineas(name: string): Logo {
 }
 
 /**
- * The identity Renfe adopted in 2026: the new mark, and the product beside it
- * inside a stadium, in the navy of the high-speed family or the purple of the
- * rest. ADIF's boards print these; its own code says the artwork is still
- * only raster, so the mark here is Renfe's vector and the name is set in type.
+ * A pill of ADIF's own boards: the picture info.adif.es serves for the
+ * product, by the name its boards look it up under. ADIF serves these only as
+ * PNG, so they are printed as they come, not redrawn. A pill is a little
+ * taller for its width than the flap, so it covers the whole card and loses
+ * a sliver of its ground above and below, never any of its ink.
  */
-function neo(name: string, ink: string): Logo {
-  return (x, y, width) => {
-    const cy = y + FLAP.height / 2;
-    const left = x + MARGIN.side;
-    const markHeight = (FLAP.height - 2 * MARGIN.top) * 0.82;
-    const boxLeft = left + widthOf(NEOGALLETA, markHeight) + GAP * 0.7;
-    const boxRight = x + width - MARGIN.side;
-    const boxHeight = markHeight * 0.78;
-    const cap = boxHeight * 0.52;
-    const size = cap / CAP;
-    const room = boxRight - boxLeft - boxHeight;
-    return [
-      place(NEOGALLETA, left, cy, markHeight, ink),
-      h('rect', {
-        x: boxLeft, y: cy - boxHeight / 2, width: Math.max(0, boxRight - boxLeft), height: boxHeight,
-        rx: boxHeight / 2, fill: 'none', stroke: ink, 'stroke-width': 0.3,
-      }),
-      h('text', {
-        x: (boxLeft + boxRight) / 2, y: cy + cap / 2, 'font-family': SANS, 'font-size': size, 'text-anchor': 'middle',
-        textLength: Math.min(room, advance(name) * size), lengthAdjust: 'spacingAndGlyphs', fill: ink,
-      }, [name]),
-    ];
+function pill(name: string): Logo {
+  const logo: Logo = (x, y, width, pills) => {
+    const href = pills[name];
+    return href ? [h('image', { x, y, width, height: FLAP.height, href, preserveAspectRatio: 'xMidYMid slice' })] : [];
   };
+  PILLED.set(logo, name);
+  return logo;
 }
 
-/** Cercanías of that identity: the mark and the C, white out of the red ground. */
-function neoCercanias(): Logo {
-  return (x, y, width) => {
-    const cy = y + FLAP.height / 2;
-    // The two marks all but touch, as they are drawn joined on ADIF's boards.
-    const markHeight = (FLAP.height - 2 * MARGIN.top) * 0.95;
-    const gap = markHeight * 0.06;
-    const together = widthOf(NEOGALLETA, markHeight) + gap + widthOf(CERCANIAS_C, markHeight);
-    const left = x + (width - together) / 2;
-    return [
-      h('rect', { x, y, width, height: FLAP.height, rx: 0.4, fill: '#f4323f' }),
-      place(CERCANIAS_C, left, cy, markHeight, '#ffffff'),
-      place(NEOGALLETA, left + widthOf(CERCANIAS_C, markHeight) + gap, cy, markHeight, '#ffffff'),
-    ];
-  };
-}
+/** The plates that print one of ADIF's pills, and the name of the pill. */
+const PILLED = new WeakMap<Logo, string>();
 
 /**
  * A product with a wordmark of its own: that mark alone, centred on the
@@ -367,96 +409,250 @@ function alone(art: Art, fraction: number): Logo {
   };
 }
 
-/**
- * The identities whose plates this board has carried, oldest first.
- * `rotulado` is no plate at all: the flap is lettered, as the boards of the
- * seventies and eighties were. The flaps were reprinted piecemeal, so a drum
- * holds more than one identity at once: in 2007 Trd and Regional Exprés were
- * still on Grandes Líneas while Altaria, Talgo and Intercity had moved to the
- * wordmark of 2005.
- */
-export const IDENTITIES = ['rotulado', 'regionales', 'grandes-lineas', 'renfe-1992', 'renfe', 'renfe-2022', 'neorenfe', 'operador', 'aafm'] as const;
-export type Identity = (typeof IDENTITIES)[number];
+
+// --- The cards -----------------------------------------------------------------------
 
 /**
- * The plates, by the product the flap names and the identity it is printed
- * in. Product keys are folded as the displays fold text: upper case, accents
- * dropped. A product can appear in more than one identity, because it was
- * reprinted when the identity changed.
+ * Whose identity a card is printed in. `rotulado` is no identity at all: the
+ * flap is lettered, as the boards of the seventies and eighties were.
  */
-const PLATES: Record<string, Partial<Record<Identity, Logo>>> = {
-  ALTARIA: { renfe: renfe('Altaria') },
+export const FAMILIES = [
+  'rotulado', 'renfe', 'regionales', 'grandes-lineas', 'rodalies', 'renfe-cp', 'ouigo', 'sncf', 'iryo', 'cp', 'fgc', 'alsa', 'trambahia', 'aafm',
+] as const;
+export type Family = (typeof FAMILIES)[number];
+
+/**
+ * What a card is printed in, which is what tells the cards of one product
+ * apart: an identity, its year where it is known (a decade is written
+ * `1990s`), a variant when the same identity printed the product twice, and
+ * where the card is copied from. Without a source it is drawn from the
+ * artwork; `chamartin` is a card a photograph of this board shows, `adif` a
+ * pill of ADIF's own boards.
+ */
+export interface Design {
+  family: Family;
+  year?: string;
+  variant?: string;
+  source?: 'chamartin' | 'adif';
+}
+
+interface Card extends Design {
+  draw: Logo;
+}
+
+/**
+ * The name a card goes by in a URL, made of its design so that every card is
+ * named the same way: `renfe-2005`, `renfe-2005-adif`, `renfe-2026-simbolos-adif`.
+ * Only an exact year is part of it; a card whose identity is dated to a decade
+ * keeps its family alone.
+ */
+export const identityKey = (design: Design): string =>
+  [design.family, /^\d{4}$/.test(design.year ?? '') ? design.year : undefined, design.variant, design.source === 'adif' ? 'adif' : undefined]
+    .filter(Boolean)
+    .join('-');
+
+/**
+ * When a design came, for putting the cards in order: the year, the middle of
+ * a decade, and last the identities with no year known.
+ */
+export function generationOf(design: Design): number {
+  const year = design.year ?? '';
+  if (/^\d{4}$/.test(year)) return Number(year);
+  if (/^\d{4}s$/.test(year)) return Number(year.slice(0, 4)) + 5;
+  return 9999;
+}
+
+const card = (draw: Logo, family: Family, more: Omit<Design, 'family'> = {}): Card => ({ draw, family, ...more });
+const renfe2005 = (draw: Logo, more: Omit<Design, 'family' | 'year'> = {}) => card(draw, 'renfe', { year: '2005', ...more });
+const renfe2026 = (draw: Logo, more: Omit<Design, 'family' | 'year'> = {}) => card(draw, 'renfe', { year: '2026', ...more });
+const adif = (name: string, family: Family, year?: string, variant?: string): Card =>
+  card(pill(name), family, { ...(year ? { year } : {}), ...(variant ? { variant } : {}), source: 'adif' });
+/**
+ * The two identities of the nineties are dated only to their decade: a
+ * photograph of this board of 1995 shows Regionales, and the Grandes Líneas
+ * strokes are on cards until the one of 2007.
+ */
+const NINETIES = '1990s';
+
+/**
+ * The cards, by the product the flap names. Product keys are folded as the
+ * displays fold text: upper case, accents dropped. A product has a card in
+ * each identity it was printed in, because the flaps were reprinted piecemeal:
+ * in 2007 Trd and Regional Exprés were still on Grandes Líneas while Altaria,
+ * Talgo and Intercity had moved to the wordmark of 2005.
+ */
+const CARDS: Record<string, Card[]> = {
+  ALSA: [adif('ALSA', 'alsa')],
+  ALTARIA: [renfe2005(renfe('Altaria'), { source: 'chamartin' })],
   // Intercity absorbed Alvia in 2026 and Media Distancia became Regional, so
-  // neither has a plate in that identity: the one each keeps is of 2005.
-  ALVIA: { renfe: renfe('Alvia') },
-  ARCO: { renfe: renfe('Arco') },
-  AVANT: { renfe: renfe('Avant'), neorenfe: neo('AVANT', NEO_NAVY) },
-  // Renfe's drawing of the AVE and avlo wordmarks of 2026 is not published as
-  // vector, and ADIF serves it only as a small raster, so the newest plate
-  // drawn for them is still the one they carried before.
-  AVE: { 'renfe-1992': alone(AVE_1992, 0.72), 'renfe-2022': alone(AVE_WORD, 0.66) },
-  AVLO: { renfe: alone(AVLO_WORD, 0.84) },
-  CERCANIAS: { renfe: renfe('Cercanías'), neorenfe: neoCercanias() },
-  ESTRELLA: { renfe: renfe('Estrella') },
-  EUROMED: { renfe: renfe('Euromed') },
-  'GRANDES LINEAS': { 'grandes-lineas': grandesLineas('Grandes Líneas') },
-  INTERCITY: { renfe: renfe('Intercity'), neorenfe: neo('INTERCITY', NEO_PURPLE) },
-  IRYO: { operador: alone(IRYO, 0.74) },
-  'MEDIA DISTANCIA': { renfe: renfe('Media Distancia') },
-  OUIGO: { operador: alone(OUIGO, 1) },
-  REGIONAL: { regionales: regionales('Regional'), renfe: renfe('Regional'), neorenfe: neo('REGIONAL', NEO_PURPLE) },
-  'REGIONAL EXPRES': { 'grandes-lineas': grandesLineas('Regional Exprés') },
-  TALGO: { renfe: renfe('Talgo') },
-  TRD: { 'grandes-lineas': grandesLineas('Trd') },
+  // neither has a card of that identity; ADIF still serves each its pill of 2005.
+  ALVIA: [renfe2005(renfe('Alvia')), adif('ALVIA', 'renfe', '2005')],
+  ARCO: [renfe2005(renfe('Arco'))],
+  AVANT: [renfe2005(renfe('Avant')), renfe2026(alone(AVANT_2026, 1))],
+  'AVANT EXP': [adif('AVANTEXP', 'renfe', '2026')],
+  AVE: [
+    card(alone(AVE_1992, 0.72), 'renfe', { year: '1992' }),
+    card(alone(AVE_WORD, 0.66), 'renfe', { year: '2022' }),
+    renfe2026(alone(AVE_2026, 0.6)),
+  ],
+  AVLO: [card(alone(AVLO_WORD, 0.84), 'renfe', { year: '2021' }), renfe2026(alone(AVLO_2026, 0.84))],
+  // Renfe's Celta, run with CP: both marks.
+  CELTA: [adif('CELTA', 'renfe-cp')],
+  CERCANIAS: [
+    renfe2005(renfe('Cercanías')),
+    adif('CERCAN', 'renfe', '2026'),
+    // The marks alone, as ADIF prints them for Cercanías Valencia, Bilbao and San Sebastián.
+    adif('C01ALDSSE', 'renfe', '2026', 'simbolos'),
+  ],
+  CIVIS: [adif('CIVIS', 'renfe', '2026')],
+  CP: [adif('CP', 'cp')],
+  ESTRELLA: [card(grandesLineas('Estrella'), 'grandes-lineas', { year: NINETIES }), renfe2005(renfe('Estrella'))],
+  // ADIF's boards print Euromed as «AVE Eur».
+  EUROMED: [renfe2005(renfe('Euromed')), adif('EUROMED', 'renfe', '2026')],
+  FGC: [adif('FGC', 'fgc')],
+  'GRANDES LINEAS': [card(grandesLineas('Grandes Líneas'), 'grandes-lineas', { year: NINETIES })],
+  INTERCITY: [renfe2005(renfe('Intercity'), { source: 'chamartin' }), renfe2026(alone(INTERCITY_2026, 1))],
+  // iryo's wordmark, presented with the brand in 2021.
+  IRYO: [card(alone(IRYO, 0.74), 'iryo', { year: '2021' }), adif('IRYO', 'iryo', '2021')],
+  'MEDIA DISTANCIA': [renfe2005(renfe('Media Distancia')), adif('MD', 'renfe', '2005'), adif('MDCAT', 'rodalies', '2010')],
+  OUIGO: [card(alone(OUIGO, 1), 'ouigo'), adif('OUIGO', 'ouigo')],
+  REGIONAL: [
+    card(regionales('Regional'), 'regionales', { year: NINETIES }),
+    renfe2005(renfe('Regional')),
+    adif('R11REGCAT', 'rodalies', '2010'),
+    renfe2026(alone(REGIONAL_2026, 1)),
+  ],
+  'REGIONAL CP': [adif('REGCP', 'cp')],
+  'REGIONAL EXPRES': [
+    card(grandesLineas('Regional Exprés'), 'grandes-lineas', { year: NINETIES, source: 'chamartin' }),
+    adif('REX', 'renfe', '2005'),
+    adif('R13REXCAT', 'rodalies', '2010'),
+  ],
+  RENFE: [renfe2005(alone(RENFE, 0.7)), renfe2026(alone(RENFE_2026, 0.7))],
+  RODALIES: [adif('R01RODBCN', 'rodalies', '2010')],
+  TALGO: [renfe2005(renfe('Talgo'), { source: 'chamartin' })],
+  // SNCF's mark of 2005 and the product's name.
+  TER: [adif('TER', 'sncf', '2005')],
+  'TGV INOUI': [adif('INOUI', 'sncf', '2017')],
+  TRAMBAHIA: [adif('T01TRACAD', 'trambahia')],
+  TRD: [card(grandesLineas('Trd'), 'grandes-lineas', { year: NINETIES, source: 'chamartin' })],
   // The Tren de los 80 is the Asociación de Amigos del Ferrocarril de Madrid's, not an operator's product.
-  'TREN DE LOS 80': { aafm: alone(T80, 0.76) },
-  TRENHOTEL: { renfe: renfe('Trenhotel') },
+  'TREN DE LOS 80': [card(alone(T80, 0.76), 'aafm')],
+  TRENHOTEL: [renfe2005(renfe('Trenhotel'))],
+  TURISTICO: [adif('TURISRF', 'renfe', '2026')],
+};
+
+/** The name each product is listed under, as its brand writes it. */
+const NAMES: Record<string, string> = {
+  ALSA: 'Alsa', ALTARIA: 'Altaria', ALVIA: 'Alvia', ARCO: 'Arco', AVANT: 'Avant', 'AVANT EXP': 'Avant Exprés', AVE: 'AVE', AVLO: 'Avlo',
+  CELTA: 'Celta', CERCANIAS: 'Cercanías', CIVIS: 'Civis', CP: 'CP', ESTRELLA: 'Estrella', EUROMED: 'Euromed', FGC: 'FGC',
+  'GRANDES LINEAS': 'Grandes Líneas', INTERCITY: 'Intercity', IRYO: 'iryo', 'MEDIA DISTANCIA': 'Media Distancia', OUIGO: 'OUIGO',
+  REGIONAL: 'Regional', 'REGIONAL CP': 'Regional CP', 'REGIONAL EXPRES': 'Regional Exprés', RENFE: 'Renfe', RODALIES: 'Rodalies',
+  TALGO: 'Talgo', TER: 'TER', 'TGV INOUI': 'TGV inOui', TRAMBAHIA: 'Trambahía', TRD: 'TRD', 'TREN DE LOS 80': 'Tren de los 80',
+  TRENHOTEL: 'Trenhotel', TURISTICO: 'Turístico',
 };
 
 /**
  * The other names one of these products answers to: the short forms a display
  * writes when the whole name does not fit its flaps, and the names a product
- * has been renamed to since. Euromed is printed «AVE Eur» on ADIF's own
- * boards; the plate here is the one the product carried as renfe Euromed.
+ * has been renamed to since.
  */
 const ALSO: Record<string, string> = {
   CERC: 'CERCANIAS',
   ICITY: 'INTERCITY',
   INTCITY: 'INTERCITY',
   MD: 'MEDIA DISTANCIA',
+  'MITJANA DISTANCIA': 'MEDIA DISTANCIA',
   REG: 'REGIONAL',
   REGIONALES: 'REGIONAL',
   'REG. EXPRES': 'REGIONAL EXPRES',
   'R. EXPRES': 'REGIONAL EXPRES',
+  'REG.EXP': 'REGIONAL EXPRES',
+  'REG.EXP.': 'REGIONAL EXPRES',
+  'REGIONAL EXPRESS': 'REGIONAL EXPRES',
+  REX: 'REGIONAL EXPRES',
   GL: 'GRANDES LINEAS',
   'AVE EUR': 'EUROMED',
   'AVE EUROMED': 'EUROMED',
+  AVANTEXP: 'AVANT EXP',
+  'AVANT EXPRES': 'AVANT EXP',
   T80: 'TREN DE LOS 80',
   'TREN 80': 'TREN DE LOS 80',
+  INOUI: 'TGV INOUI',
+  TURIST: 'TURISTICO',
+  'TREN TURISTICO': 'TURISTICO',
+  'TREN-TRAM': 'TRAMBAHIA',
+  'COMBOIOS DE PORTUGAL': 'CP',
 };
 
-/** The products a photograph of this board shows a plate for, all of them in the one of 2007. */
-export const SEEN = ['ALTARIA', 'INTERCITY', 'REGIONAL EXPRES', 'TALGO', 'TRD'] as const;
-/** The rest: the same identities applied to products no photograph of this board shows. */
-export const RECONSTRUCTED = Object.keys(PLATES).filter((key) => !(SEEN as readonly string[]).includes(key));
+/**
+ * The names cards went by in URLs before they were named after their design,
+ * which still have to reach the same card: first the card itself, then the
+ * identity for every product.
+ */
+const FORMER_CARDS: Record<string, string> = {
+  'AVLO@renfe': 'renfe-2021',
+  'IRYO@operador': 'iryo-2021',
+  'OUIGO@operador': 'ouigo',
+};
+const FORMER_IDENTITIES: Record<string, string> = { renfe: 'renfe-2005', neorenfe: 'renfe-2026' };
+
+export type Identity = string;
+
+const cardOf = (product: string, identity: Identity): Card | undefined =>
+  CARDS[product]?.find((one) => identityKey(one) === identity);
+
+/** The products a photograph of this board shows a card for. */
+export const SEEN = Object.keys(CARDS).filter((product) => CARDS[product]!.some((one) => one.source === 'chamartin'));
+/** The rest: identities applied to products no photograph of this board shows. */
+export const RECONSTRUCTED = Object.keys(CARDS).filter((product) => !SEEN.includes(product));
 
 /** The name a product is listed under, following the other names it answers to. */
 export function productOf(text: string): string | undefined {
   const key = cp437.fold(text).trim().replace(/\s+/g, ' ');
-  const named = PLATES[key] ? key : ALSO[key];
-  return named && PLATES[named] ? named : undefined;
+  const named = CARDS[key] ? key : ALSO[key];
+  return named && CARDS[named] ? named : undefined;
 }
 
-/** Every identity a product has a plate in, oldest first. */
+/** How a product's name is written. */
+export const nameOf = (product: string): string => NAMES[product] ?? product;
+
+/** Every identity a product has a card in, oldest first. */
 export function identitiesOf(product: string): Identity[] {
-  const plates = PLATES[product];
-  return plates ? IDENTITIES.filter((identity) => plates[identity]) : [];
+  return [...(CARDS[product] ?? [])].sort((a, b) => generationOf(a) - generationOf(b)).map(identityKey);
+}
+
+/** What a product's card in one identity is printed in. */
+export function designOf(product: string, identity: Identity): Design | undefined {
+  const found = cardOf(product, identity);
+  if (!found) return undefined;
+  const { draw: _draw, ...design } = found;
+  return design;
 }
 
 /** The plate printed for a product in one identity, or nothing when there is none. */
 export function plateFor(product: string, identity: Identity): Logo | undefined {
-  return PLATES[product]?.[identity];
+  return cardOf(product, identity)?.draw;
 }
 
-/** Every product with a plate, in the order they are listed. */
-export const PRODUCTS: string[] = Object.keys(PLATES);
+/**
+ * The identity a card named in an older URL is in now, when it was renamed:
+ * the card's own former name first, then its identity's, and failing an exact
+ * match the product's card whose name starts with it (`renfe-2026` for a
+ * product printed only from ADIF's pill, `renfe-2026-adif`).
+ */
+export function currentIdentity(product: string, identity: Identity): Identity | undefined {
+  if (cardOf(product, identity)) return identity;
+  const renamed = FORMER_CARDS[`${product}@${identity}`] ?? FORMER_IDENTITIES[identity];
+  if (!renamed) return undefined;
+  return identitiesOf(product).find((key) => key === renamed) ?? identitiesOf(product).find((key) => key.startsWith(`${renamed}-`));
+}
+
+/** The name of ADIF's pill a plate prints, or nothing when it is drawn. */
+export function pillOf(product: string, identity: Identity): string | undefined {
+  const plate = plateFor(product, identity);
+  return plate ? PILLED.get(plate) : undefined;
+}
+
+/** Every product with a plate. */
+export const PRODUCTS: string[] = Object.keys(CARDS);

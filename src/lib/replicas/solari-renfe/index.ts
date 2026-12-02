@@ -1,5 +1,6 @@
 import type { Values } from '../../params';
 import type { Frame, ReplicaImpl } from '../types';
+import { ADIF_PILLS } from './adif-pills';
 import { fromFlat, toFlat, type SolariOptions } from './def';
 import type { Variant } from './geometry';
 import { blank, present } from './presenter';
@@ -12,9 +13,9 @@ export function implementation(variant: Variant): ReplicaImpl {
   return {
     present: (view) => toFlat(present(variant, view)),
     blank: () => toFlat(blank(variant)),
-    renderToString: (frame: Frame, values: Values) => renderToString(variant, fromFlat(variant, frame), options(values)),
+    renderToString: (frame: Frame, values: Values) => renderToString(variant, fromFlat(variant, frame), options(values), ADIF_PILLS),
     mount(host, values, env) {
-      const mounted = mount(variant, host, options(values), env);
+      const mounted = mount(variant, host, options(values), env, ADIF_PILLS);
       return {
         setFrame: (frame: Frame) => mounted.setFrame(fromFlat(variant, frame)),
         setOptions: (next: Values) => mounted.setOptions(options(next)),

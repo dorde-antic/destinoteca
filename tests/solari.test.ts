@@ -4,11 +4,14 @@ import { defaults, type ParamSchema } from '../src/lib/params';
 import { readConfig, replicaSize, writeConfig } from '../src/lib/player/config';
 import { fromFlat, solariCercanias, solariLargo, toFlat } from '../src/lib/replicas/solari-renfe/def';
 import { layout } from '../src/lib/replicas/solari-renfe/geometry';
-import { identitiesOf, PLATE, plateFor, RECONSTRUCTED, SEEN } from '../src/lib/replicas/solari-renfe/logos';
+import { ADIF_PILLS, PILL_SIZE } from '../src/lib/replicas/solari-renfe/adif-pills';
+import { designOf, identitiesOf, identityKey, PLATE, plateFor, PRODUCTS, productOf, RECONSTRUCTED, SEEN, type Identity } from '../src/lib/replicas/solari-renfe/logos';
 import { cardFor, DEFAULT_PRESET, drumOf, flapKey, offered, parseFlap, plateOf, PRESETS, textOf } from '../src/lib/replicas/solari-renfe/drum';
 import { present } from '../src/lib/replicas/solari-renfe/presenter';
-import { renderToString } from '../src/lib/replicas/solari-renfe/render';
+import { renderToString as render } from '../src/lib/replicas/solari-renfe/render';
 import { styleOf, wordLines } from '../src/lib/replicas/solari-renfe/words';
+
+const renderToString = (...args: Parameters<typeof render> extends [...infer A, unknown] ? A : never) => render(...args, ADIF_PILLS);
 
 const NOW = Date.UTC(2026, 10, 16, 13, 0, 0);
 const view = (services: Service[]): View => ({ now: NOW, timeZone: 'Europe/Madrid', services, total: services.length, notices: [], placement: { platforms: [], cycle: true } });
@@ -148,7 +151,7 @@ describe('Solari train words', () => {
 describe('Solari printed plates', () => {
   const frame = (train: string) => fromFlat('largo', { ...defaults(solariLargo.frame as ParamSchema), t1: train, t2: '', t3: '', t4: '', t5: '', t6: '', t7: '', t8: '' });
   // No drum of plates is offered, so the cards a plate test needs go on by hand.
-  const PLATES_2007 = ['TRD@grandes-lineas', 'REGIONAL EXPRES@grandes-lineas', 'ALTARIA@renfe', 'TALGO@renfe', 'INTERCITY@renfe'];
+  const PLATES_2007 = ['TRD@grandes-lineas', 'REGIONAL EXPRES@grandes-lineas', 'ALTARIA@renfe-2005', 'TALGO@renfe-2005', 'INTERCITY@renfe-2005'];
   const options = { drum: DEFAULT_PRESET, flaps: PLATES_2007, fallback: 'rotulada' as const, animate: false, speed: 14 };
   const draw = (train: string, over: Record<string, unknown> = {}) => renderToString('largo', frame(train), { ...options, ...over });
 
@@ -162,7 +165,7 @@ describe('Solari printed plates', () => {
 
   it('prints the plate of a product on a pale flap, and letters the word without it', () => {
     expect(draw('TALGO', { flaps: [] })).toContain('>TALGO<');
-    const printed = draw('TALGO', { flaps: [flapKey({ text: 'TALGO', identity: 'renfe' })] });
+    const printed = draw('TALGO', { flaps: [flapKey({ text: 'TALGO', identity: 'renfe-2005' })] });
     expect(printed).not.toContain('>TALGO<');
     expect(printed).toContain('>Talgo<');
     expect(printed).toContain(PLATE.slice(1));
@@ -180,9 +183,9 @@ describe('Solari printed plates', () => {
     expect(cardFor(drum, 'INTCITY')).toBe(cardFor(drum, 'INTERCITY'));
     // A drum built by hand reaches each card by every name its product answers to.
     const own = [
-      flapKey({ text: 'CERCANIAS', identity: 'renfe' }),
-      flapKey({ text: 'MEDIA DISTANCIA', identity: 'renfe' }),
-      flapKey({ text: 'EUROMED', identity: 'renfe' }),
+      flapKey({ text: 'CERCANIAS', identity: 'renfe-2005' }),
+      flapKey({ text: 'MEDIA DISTANCIA', identity: 'renfe-2005' }),
+      flapKey({ text: 'EUROMED', identity: 'renfe-2005' }),
     ];
     const built = drumOf('largo', { ...options, flaps: own });
     expect(cardFor(built, 'CERC')).toBe(own[0]);
@@ -202,20 +205,75 @@ describe('Solari printed plates', () => {
   });
 
   it('keeps a product that was reprinted in both of its identities', () => {
-    expect(identitiesOf('REGIONAL')).toEqual(['regionales', 'renfe', 'neorenfe']);
-    expect(plateFor('REGIONAL', 'regionales')).not.toBe(plateFor('REGIONAL', 'renfe'));
-    expect(plateFor('TRD', 'renfe')).toBeUndefined();
+    expect(identitiesOf('REGIONAL')).toEqual(['regionales', 'renfe-2005', 'rodalies-2010-adif', 'renfe-2026']);
+    expect(plateFor('REGIONAL', 'regionales')).not.toBe(plateFor('REGIONAL', 'renfe-2005'));
+    expect(plateFor('TRD', 'renfe-2005')).toBeUndefined();
   });
 
-  it('prints the identity of 2026 and the Tren de los 80, and says where its drawing stops', () => {
-    // ADIF's boards print these; its own code says the artwork is still raster only.
-    expect(draw('INTERCITY', { flaps: [flapKey({ text: 'INTERCITY', identity: 'neorenfe' })] })).toContain('#5b064b');
-    expect(draw('AVANT', { flaps: [flapKey({ text: 'AVANT', identity: 'neorenfe' })] })).toContain('#00132a');
-    expect(draw('CERCANIAS', { flaps: [flapKey({ text: 'CERCANIAS', identity: 'neorenfe' })] })).toContain('#f4323f');
+  it('prints the identity of 2026 from Renfe\'s artwork where it has it, and from ADIF\'s pills where it does not', () => {
+    const one = (text: string, identity: Identity) => draw(text, { flaps: [flapKey({ text, identity })] });
+    // Vector: Renfe's own files, in their own inks.
+    expect(one('INTERCITY', 'renfe-2026')).toContain('#5b064b');
+    expect(one('AVANT', 'renfe-2026')).toContain('#001f4c');
+    expect(one('AVE', 'renfe-2026')).toContain('#001f4c');
+    expect(one('AVLO', 'renfe-2026')).toContain('#5fcbc6');
+    for (const text of ['INTERCITY', 'AVANT', 'REGIONAL', 'AVE', 'AVLO', 'RENFE']) expect(one(text, 'renfe-2026')).not.toContain('<image');
+    // The wordmark of 2026 is its own drawing, not the one of 2005 in another purple.
+    expect(one('RENFE', 'renfe-2026')).not.toContain('#870464');
+    expect(one('RENFE', 'renfe-2005')).toContain('#870464');
+    // info.adif.es serves the rest only as PNG: printed as they come, filling the card.
+    for (const [text, name] of [['CERCANIAS', 'CERCAN'], ['EUROMED', 'EUROMED'], ['TURISTICO', 'TURISRF']] as const) {
+      const svg = one(text, 'renfe-2026-adif');
+      expect(svg).toContain(`href="${ADIF_PILLS[name]}"`);
+      expect(svg).toContain('preserveAspectRatio="xMidYMid slice"');
+    }
+    // Each wordmark keeps its card, oldest first.
+    expect(identitiesOf('AVE')).toEqual(['renfe-1992', 'renfe-2022', 'renfe-2026']);
+    expect(identitiesOf('AVLO')).toEqual(['renfe-2021', 'renfe-2026']);
+    expect(identitiesOf('IRYO')).toEqual(['iryo-2021', 'iryo-2021-adif']);
+    expect(identitiesOf('CERCANIAS')).toEqual(['renfe-2005', 'renfe-2026-adif', 'renfe-2026-simbolos-adif']);
     expect(draw('TREN DE LOS 80', { flaps: [flapKey({ text: 'TREN DE LOS 80', identity: 'aafm' })] })).toContain(PLATE.slice(1));
-    // AVE keeps a plate for each of its wordmarks, oldest first; the one of 2026 is not published as vector.
-    expect(identitiesOf('AVE')).toEqual(['renfe-1992', 'renfe-2022']);
-    expect(identitiesOf('AVLO')).toEqual(['renfe']);
+  });
+
+  it('names every card after its design, the same way', () => {
+    for (const product of PRODUCTS) {
+      for (const identity of identitiesOf(product)) {
+        const design = designOf(product, identity)!;
+        expect(identity).toBe(identityKey(design));
+        expect(identity).toMatch(/^[a-z]+(-[a-z]+)?(-\d{4})?(-[a-z]+)?(-adif)?$/);
+      }
+    }
+  });
+
+  it('still reads the names cards had in older URLs as the same cards', () => {
+    expect(parseFlap('TALGO@renfe')).toEqual({ text: 'TALGO', identity: 'renfe-2005' });
+    expect(parseFlap('AVANT@neorenfe')).toEqual({ text: 'AVANT', identity: 'renfe-2026' });
+    // Cercanías of 2026 is printed only from ADIF's pills.
+    expect(parseFlap('CERCANIAS@neorenfe')).toEqual({ text: 'CERCANIAS', identity: 'renfe-2026-adif' });
+    expect(parseFlap('AVLO@renfe')).toEqual({ text: 'AVLO', identity: 'renfe-2021' });
+    expect(parseFlap('IRYO@operador')).toEqual({ text: 'IRYO', identity: 'iryo-2021' });
+    expect(parseFlap('OUIGO@operador')).toEqual({ text: 'OUIGO', identity: 'ouigo' });
+    expect(plateOf('TALGO@renfe')).toBe(plateFor('TALGO', 'renfe-2005'));
+  });
+
+  it('has a picture for every pill it prints, all of one size', () => {
+    for (const product of PRODUCTS) {
+      for (const identity of identitiesOf(product)) {
+        const nodes = plateFor(product, identity)!(0, 0, 38.2, ADIF_PILLS);
+        expect(nodes.length).toBeGreaterThan(0);
+        for (const node of nodes.filter((n) => n.tag === 'image')) expect(String(node.attrs.href)).toMatch(/^data:image\/png;base64,/);
+      }
+    }
+    expect(PILL_SIZE).toEqual({ width: 265, height: 80 });
+  });
+
+  it('reaches the pills by the names ADIF\'s boards and products go by', () => {
+    expect(productOf('AVANTEXP')).toBe('AVANT EXP');
+    expect(productOf('REG.EXP')).toBe('REGIONAL EXPRES');
+    expect(productOf('Mitjana Distància')).toBe('MEDIA DISTANCIA');
+    expect(productOf('INOUI')).toBe('TGV INOUI');
+    expect(productOf('TURIST')).toBe('TURISTICO');
+    expect(productOf('Tren-tram')).toBe('TRAMBAHIA');
   });
 
   it('keeps what a photograph of this board shows apart from what was drawn to match', () => {
@@ -233,7 +291,7 @@ describe('Solari drums', () => {
   });
 
   it('carries only the cards it was built with, so it cannot turn onto a later train', () => {
-    const built = ['TRD@grandes-lineas', 'TALGO@renfe'];
+    const built = ['TRD@grandes-lineas', 'TALGO@renfe-2005'];
     const drum = drumOf('largo', options({ flaps: built }));
     expect(drum.slice(1)).toEqual(built);
     // Avlo did not run until long after this board was photographed.
@@ -286,25 +344,38 @@ describe('Solari drums', () => {
     expect(parseFlap('TRD@grandes-lineas')).toEqual({ text: 'TRD', identity: 'grandes-lineas' });
     // An identity this board never printed for that product, or one an older URL names by a word since changed.
     expect(parseFlap('TRD@renfe')).toEqual({ text: 'TRD', identity: 'grandes-lineas' });
-    expect(parseFlap('AVE@propia')).toEqual({ text: 'AVE', identity: 'renfe-2022' });
+    expect(parseFlap('AVE@propia')).toEqual({ text: 'AVE', identity: 'renfe-2026' });
     // Nothing to place it against: the card is lettered, so the URL still says something.
     expect(parseFlap('NADA@renfe')).toEqual({ text: 'NADA@renfe', identity: 'rotulado' });
   });
 
   it('leaves a train the drum cannot announce blank when it is asked to', () => {
-    const drum = drumOf('largo', options({ flaps: ['TALGO@renfe'] }));
+    const drum = drumOf('largo', options({ flaps: ['TALGO@renfe-2005'] }));
     expect(cardFor(drum, 'AVLO', 'rotulada')).toBe('AVLO');
     expect(cardFor(drum, 'AVLO', 'blanco')).toBe('');
     expect(plateOf(cardFor(drum, 'AVLO', 'blanco'))).toBeUndefined();
     // What the drum does carry is unaffected either way.
-    expect(cardFor(drum, 'TALGO', 'blanco')).toBe(flapKey({ text: 'TALGO', identity: 'renfe' }));
+    expect(cardFor(drum, 'TALGO', 'blanco')).toBe(flapKey({ text: 'TALGO', identity: 'renfe-2005' }));
   });
 
   it('offers every card that can be added by hand, each identity of each product', () => {
     const all = offered('largo');
     expect(all).toContain(flapKey({ text: 'REGIONAL', identity: 'regionales' }));
-    expect(all).toContain(flapKey({ text: 'REGIONAL', identity: 'renfe' }));
+    expect(all).toContain(flapKey({ text: 'REGIONAL', identity: 'renfe-2005' }));
     expect(all).toContain('TALGO PENDULAR');
     expect(new Set(all).size).toBe(all.length);
+    // Every product with a plate is offered.
+    for (const product of PRODUCTS) for (const identity of identitiesOf(product)) expect(all).toContain(flapKey({ text: product, identity }));
+  });
+});
+
+describe("ADIF's pills", () => {
+  it('travel only with the code that draws a board, not with the form that lists the cards', async () => {
+    const { readFileSync } = await import('node:fs');
+    const imports = (file: string) => /from '\.\/adif-pills'|'\.\.\/replicas\/solari-renfe\/adif-pills'/.test(readFileSync(file, 'utf8'));
+    expect(imports('src/lib/replicas/solari-renfe/index.ts')).toBe(true);
+    for (const file of ['logos.ts', 'drum.ts', 'render.ts']) expect(imports(`src/lib/replicas/solari-renfe/${file}`)).toBe(false);
+    // The form fetches them when a card on its list needs them.
+    expect(readFileSync('src/lib/ui/drum-editor.ts', 'utf8')).toContain("import('../replicas/solari-renfe/adif-pills')");
   });
 });

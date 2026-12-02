@@ -2,7 +2,7 @@ import { cp437, h, toDocument, toDom, type VNode } from '../../hardware';
 import type { Ticker } from '../../player/ticker';
 import type { SolariFrame, SolariOptions, SolariRow } from './def';
 import { cardFor, drumOf, fallbackOf, plateOf, textOf, type Fallback } from './drum';
-import { PLATE } from './logos';
+import { PLATE, type Pills } from './logos';
 import { LETTER_MARGIN, LETTER_SIZE, LETTER_SQUEEZE, wordLines } from './words';
 import { boardBox, DEFAULT_ROWS, LEGEND_SIZE, FLAP, FLAP_GAP, layout, HOUR_FLAP, TITLES, type Layout, type Variant } from './geometry';
 
@@ -116,10 +116,10 @@ const lampsLit = (row: SolariRow | undefined): number => Math.max(0, Math.min(2,
 type Half = 'top' | 'bottom';
 
 /** What is printed on a flap showing `value`, in board coordinates. The dot of an hour is low enough to be on its bottom half only. */
-function printed(flap: Flap, value: string, half: Half): VNode[] {
+function printed(flap: Flap, value: string, half: Half, pills: Pills): VNode[] {
   if (flap.kind === 'word') {
     const plate = flap.key === 't' ? plateOf(value) : undefined;
-    if (plate) return plate(flap.x, flap.y, flap.width);
+    if (plate) return plate(flap.x, flap.y, flap.width, pills);
     // Set to a width of its own, so that it fits whatever the font.
     return wordLines(flap.key === 't' ? textOf(value) : value, flap.width).map((line) =>
       h('text', { x: flap.x + line.x, y: flap.y + line.baseline, 'font-family': LETTER_FONT, 'font-size': line.size, 'text-anchor': line.anchor, textLength: line.width, lengthAdjust: 'spacingAndGlyphs', fill: INK }, [line.text]),
@@ -140,19 +140,19 @@ function printed(flap: Flap, value: string, half: Half): VNode[] {
 }
 
 /** One half of a flap: its card and whatever of the lettering falls in it. */
-function halfNodes(flap: Flap, half: Half, value: string): VNode {
+function halfNodes(flap: Flap, half: Half, value: string, pills: Pills): VNode {
   const top = half === 'top' ? flap.y : flap.y + FLAP.height / 2;
   const box = { x: flap.x, y: top, width: flap.width, height: FLAP.height / 2 };
-  return h('svg', { ...box, viewBox: `${box.x} ${box.y} ${box.width} ${box.height}`, overflow: 'hidden' }, halfContent(flap, half, value));
+  return h('svg', { ...box, viewBox: `${box.x} ${box.y} ${box.width} ${box.height}`, overflow: 'hidden' }, halfContent(flap, half, value, pills));
 }
 
 /** A train flap with a logo is a printed plate, pale against the black flaps beside it. */
 const cardOf = (flap: Flap, value: string, half: Half): string =>
   flap.key === 't' && flap.kind === 'word' && plateOf(value) ? PLATE : half === 'top' ? FLAP_TOP : FLAP_BOTTOM;
 
-const halfContent = (flap: Flap, half: Half, value: string): VNode[] => [
+const halfContent = (flap: Flap, half: Half, value: string, pills: Pills): VNode[] => [
   h('rect', { x: flap.x, y: half === 'top' ? flap.y : flap.y + FLAP.height / 2, width: flap.width, height: FLAP.height / 2, rx: 0.4, fill: cardOf(flap, value, half) }),
-  ...printed(flap, value, half),
+  ...printed(flap, value, half, pills),
 ];
 
 interface FlapRefs {
@@ -166,13 +166,13 @@ interface FlapRefs {
 /** The seam where a flap folds: nearly black on a black card, a faint line on a printed plate. */
 const SEAM = { card: '#0e0e0e', plate: '#000000' };
 
-function flapNodes(flap: Flap, value: string, refs?: FlapRefs): VNode[] {
+function flapNodes(flap: Flap, value: string, pills: Pills, refs?: FlapRefs): VNode[] {
   const ref = (key: keyof FlapRefs) => (refs ? (element: SVGElement) => (refs[key] = element) : undefined);
   const nodes: VNode[] = [
-    { ...halfNodes(flap, 'top', value), ref: ref('top') },
-    { ...halfNodes(flap, 'bottom', value), ref: ref('bottom') },
+    { ...halfNodes(flap, 'top', value, pills), ref: ref('top') },
+    { ...halfNodes(flap, 'bottom', value, pills), ref: ref('bottom') },
   ];
-  if (refs) nodes.push(h('g', { display: 'none' }, [{ ...halfNodes(flap, 'top', value), ref: ref('leafHalf') }], ref('leaf')));
+  if (refs) nodes.push(h('g', { display: 'none' }, [{ ...halfNodes(flap, 'top', value, pills), ref: ref('leafHalf') }], ref('leaf')));
   const hinge = flap.y + FLAP.height / 2;
   // On a printed plate the fold is a shadow, faint enough to read over whatever ground it is printed on.
   const printedPlate = cardOf(flap, value, 'top') === PLATE;
@@ -213,7 +213,7 @@ function openings(l: Layout): VNode[] {
 const lampNode = (lamp: Lamp, lit: boolean, ref?: (element: SVGElement) => void): VNode =>
   h('circle', { cx: lamp.cx, cy: lamp.cy, r: 1.15, fill: lit ? LAMP_ON : LAMP_OFF }, [], ref);
 
-function scene(variant: Variant, frame: SolariFrame, options: SolariOptions, refs?: { flaps: FlapRefs[]; lamps: SVGElement[] }): VNode[] {
+function scene(variant: Variant, frame: SolariFrame, options: SolariOptions, pills: Pills, refs?: { flaps: FlapRefs[]; lamps: SVGElement[] }): VNode[] {
   const l = layout(variant, DEFAULT_ROWS[variant]);
   const drum = drumOf(variant, options);
   const fallback = fallbackOf(options);
@@ -221,7 +221,7 @@ function scene(variant: Variant, frame: SolariFrame, options: SolariOptions, ref
   const nodes: VNode[] = [...board(l), ...openings(l)];
   flaps.forEach((flap, i) => {
     const flapRefs = refs ? (refs.flaps[i] = {}) : undefined;
-    nodes.push(...flapNodes(flap, flapValue(flap, frame.rows[flap.row], drum, fallback), flapRefs));
+    nodes.push(...flapNodes(flap, flapValue(flap, frame.rows[flap.row], drum, fallback), pills, flapRefs));
   });
   lamps.forEach((lamp, i) => nodes.push(lampNode(lamp, lamp.which < lampsLit(frame.rows[lamp.row]), refs ? (element) => (refs.lamps[i] = element) : undefined)));
   return nodes;
@@ -232,7 +232,7 @@ function scene(variant: Variant, frame: SolariFrame, options: SolariOptions, ref
  * hand: the flap as it falls on the board, drawn at the size of the column it
  * belongs to.
  */
-export function cardPreview(card: string): VNode {
+export function cardPreview(card: string, pills: Pills): VNode {
   const field = layout('largo', 1).fields[0]!;
   const flap: Flap = { kind: 'word', x: 0, y: 0, width: field.width, seq: [], row: 0, key: 't', index: 0 };
   // The opening it sits in comes too, so a pale plate has an edge against it.
@@ -244,7 +244,7 @@ export function cardPreview(card: string): VNode {
       h('title', {}, [textOf(card)]),
       h('rect', { x: -bezel, y: -bezel, width: field.width + 2 * bezel, height: FLAP.height + 2 * bezel, fill: PANEL_FILL }),
       h('rect', { x: -0.7, y: -0.7, width: field.width + 1.4, height: FLAP.height + 1.4, rx: 0.9, fill: '#0b0b0b', stroke: '#262726', 'stroke-width': 0.3 }),
-      ...flapNodes(flap, card),
+      ...flapNodes(flap, card, pills),
     ],
   );
 }
@@ -265,8 +265,8 @@ function root(variant: Variant, frame: SolariFrame, children: VNode[], titleRef?
   };
 }
 
-export function renderToString(variant: Variant, frame: SolariFrame, options: SolariOptions): string {
-  const svg = root(variant, frame, scene(variant, frame, options));
+export function renderToString(variant: Variant, frame: SolariFrame, options: SolariOptions, pills: Pills): string {
+  const svg = root(variant, frame, scene(variant, frame, options, pills));
   const { width, height } = boardBox(variant);
   svg.attrs.width = 1200;
   svg.attrs.height = Math.round(((1200 * height) / width) * 100) / 100;
@@ -304,7 +304,7 @@ export interface MountedSolari {
   destroy(): void;
 }
 
-export function mount(variant: Variant, host: Element, initial: SolariOptions, env: { ticker: Ticker }): MountedSolari {
+export function mount(variant: Variant, host: Element, initial: SolariOptions, env: { ticker: Ticker }, pills: Pills): MountedSolari {
   const doc = host.ownerDocument;
   instances++;
   let options = initial;
@@ -321,14 +321,14 @@ export function mount(variant: Variant, host: Element, initial: SolariOptions, e
     const top = half === 'top' ? flap.y : flap.y + FLAP.height / 2;
     target.setAttribute('y', String(top));
     target.setAttribute('viewBox', `${flap.x} ${top} ${flap.width} ${FLAP.height / 2}`);
-    target.replaceChildren(...halfContent(flap, half, value).map((node) => toDom(node, doc)));
+    target.replaceChildren(...halfContent(flap, half, value, pills).map((node) => toDom(node, doc)));
   };
 
   const build = (): void => {
     const refs = { flaps: [] as FlapRefs[], lamps: [] as SVGElement[] };
     const shape = parts(layout(variant, DEFAULT_ROWS[variant]), drumOf(variant, options));
     lamps = shape.lamps;
-    element = toDom(root(variant, frame, scene(variant, frame, options, refs), (node) => (title = node)), doc);
+    element = toDom(root(variant, frame, scene(variant, frame, options, pills, refs), (node) => (title = node)), doc);
     element.setAttribute('width', '100%');
     element.style.display = 'block';
     host.replaceChildren(element);
