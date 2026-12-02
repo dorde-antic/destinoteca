@@ -26,10 +26,9 @@ import {
 import type { AndenFrame, AndenOptions } from './def';
 import { layout, PANEL_ROWS, ROWS_WIDTH, TIME_COLS, TIME_TRAIN_GAP, TRAIN_COLS, type Kind, type Layout, type LegendStyle } from './geometry';
 
-/** The housing's border, a shade lighter than the face; the groove between them; the lip along its bottom. */
+/** The housing's border, a shade lighter than the face, and the groove between them. */
 const FRAME = '#2b2e33';
 const GROOVE = '#16181b';
-const LIP = '#1a1c1f';
 /** Fonts with known metrics, for a bar drawn to measure. */
 const BAR_FONT = 'Arial, Liberation Sans, Helvetica, sans-serif';
 /** Blank columns between the end of the running line and its start again. */
@@ -102,14 +101,13 @@ function legend(x: number, y: number, column: 'time' | 'train' | 'place' | 'plat
   return h('text', fit === undefined ? { x, y } : { x, y, textLength: fit, lengthAdjust: 'spacingAndGlyphs' }, parts);
 }
 
-/** The box, or, where it has been measured, the housing's border round a grooved face and its darker lip. */
+/** The box, or, where it has been measured, the housing's border round a grooved face. */
 function housing(l: Layout): VNode[] {
   const f = l.frame;
   if (!f) return [h('rect', { x: 0, y: 0, width: l.width, height: l.height, rx: 2, fill: BODY, stroke: BODY_EDGE, 'stroke-width': 0.6 })];
   return [
     h('rect', { x: 0, y: 0, width: l.width, height: l.height, rx: 0.8, fill: FRAME, stroke: BODY_EDGE, 'stroke-width': 0.6 }),
-    h('rect', { x: 0.3, y: l.height - f.lip, width: l.width - 0.6, height: f.lip - 0.3, fill: LIP }),
-    h('rect', { x: f.side, y: f.top, width: l.width - 2 * f.side, height: l.height - f.top - f.bottom, fill: BODY, stroke: GROOVE, 'stroke-width': 0.5 }),
+    h('rect', { x: f.width, y: f.width, width: l.width - 2 * f.width, height: l.height - 2 * f.width, fill: BODY, stroke: GROOVE, 'stroke-width': 0.5 }),
   ];
 }
 

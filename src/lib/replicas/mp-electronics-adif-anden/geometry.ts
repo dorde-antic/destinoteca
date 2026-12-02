@@ -74,15 +74,9 @@ export interface PlatformColumn {
   enDrop: number;
 }
 
-/**
- * The housing's border around the face: how wide it is on each side (the
- * face ends at a dark groove), and the darker lip along its bottom edge.
- */
+/** The housing's border around the face, as wide on all four sides; the face ends at a dark groove. */
 export interface Frame {
-  side: number;
-  top: number;
-  bottom: number;
-  lip: number;
+  width: number;
 }
 
 export interface Layout {
@@ -115,13 +109,13 @@ const LEGEND: LegendStyle = { strong: 4.6, en: 2.9, gap: { before: 1, after: 1 }
  * number are in narrower letters than any font at hand: the words are drawn
  * to their photographed widths, the number narrowed to match. The bar
  * between them stops short of the panel below, as on the board. Round the
- * face runs the housing's border, about five LEDs wide, set off by a dark
- * groove, with a narrower border and a darker lip at the bottom.
+ * face runs the housing's border, about five LEDs wide on all four sides,
+ * set off by a dark groove; the logo is on the face, above it.
  */
 const PLAIN = {
   width: 232.6,
   height: 87.5,
-  frame: { side: 5.3, top: 5.4, bottom: 3.3, lip: 1.9 },
+  frame: { width: 5.3 },
   stripe: { x: 6.7, y: 6.6, width: 13.1, height: 71.3 },
   legendX: 24.5,
   rows: { x: 61.9, y: 10.8 },
