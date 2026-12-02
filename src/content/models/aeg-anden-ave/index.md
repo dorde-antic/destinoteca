@@ -177,6 +177,23 @@ photos:
     author: Grupo Joly
     source: grupojoly.com
     license: rights-reserved-credited
+  - id: nuernberg-nordbahnhof
+    src: ./nuernberg-nordbahnhof.jpg
+    alt: >-
+      Visto desde abajo, un conjunto de marco azul colgado de un poste de acero
+      galvanizado: a la izquierda, un reloj de agujas en una caja propia y, a
+      su derecha, un panel de paletas en una caja más larga. Junto al poste,
+      sobre un brazo, una placa blanca con una letra D.
+    caption: >-
+      Nordbahnhof de Núremberg, en 2020. No es un equipo del AVE, pero la caja
+      se le parece: el reloj es otro y el panel es de paletas, no de cristal
+      líquido. En Wikimedia Commons figura como una obra de arte en el espacio
+      público de Alexander Laner.
+    date: '2020-10-19'
+    place: Nordbahnhof, Núremberg
+    author: Mezgrman
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Alexander_Laner_Nordbahnhof.jpg
+    license: cc-by-sa-4.0
 cover: cartuja-viaje-inaugural
 references:
   - title: 'Fototeca, FD_06045'
@@ -194,6 +211,14 @@ references:
     date: '1999-08-03'
     url: https://www.rtve.es/play/videos/viajeros-al-tren/futuro-viaje-tren-lorenzo-mila-03-08-1999/
     note: Hacia el minuto 2:08, uno de estos indicadores en Ciudad Real.
+  - title: Alexander Laner Nordbahnhof.jpg
+    author: Mezgrman
+    publication: Wikimedia Commons
+    date: '2020-10-19'
+    url: https://commons.wikimedia.org/wiki/File:Alexander_Laner_Nordbahnhof.jpg
+    note: >-
+      Un indicador de andén alemán, de paletas, con una caja que parece la de
+      estos.
 replica:
   id: aeg-anden-ave
   poster:
@@ -261,9 +286,26 @@ En aquellos mismos años hubo en un vestíbulo de alta velocidad un
 [tablero de salidas de cristal líquido](../../pendientes/#tablero-de-salidas-de-alta-velocidad)
 que podría ser de Ikusi y que todavía no tiene ficha.
 
+## Una caja parecida en Alemania
+
+En una fotografía de 2020 del Nordbahnhof de Núremberg aparece un indicador de
+andén alemán que parece compartir la caja con este: el mismo marco azul de
+esquinas redondeadas, la pantalla en una caja alargada y, pegado a ella por la
+izquierda, el reloj en otra más pequeña y casi cuadrada, como en Ciudad Real.
+La diferencia está en lo que lleva dentro: el panel es de paletas, no de
+cristal líquido, y el reloj es otro.
+
+Wikimedia Commons describe la fotografía como una obra de arte en el espacio
+público, de Alexander Laner, y no dice de qué estación viene ese equipo ni
+quién lo fabricó. El parecido es una observación, no un dato: ninguna fuente
+dice que las dos cajas tengan el mismo origen.
+
 ## Lo que no se sabe
 
 - **Cuándo se retiraron**, y qué los sustituyó.
+- **Si la caja es la misma** que la del indicador alemán de paletas de
+  Núremberg, y de quién es: de AEG, de otra empresa o de un diseño que
+  compartían varias.
 - **Si los hubo también** en Puertollano, la otra estación de la línea.
 - **Qué parte de AEG los fabricó**, y si el reloj es suyo o de otra empresa.
 - **Dónde se filmaron** las dos tomas de la película de la Fundación de los
