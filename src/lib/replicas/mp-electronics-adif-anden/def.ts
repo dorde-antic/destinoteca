@@ -36,6 +36,8 @@ export interface AndenOptions {
   lineScroll: boolean;
   lineSpeed: number;
   dial: 'festina' | 'mp';
+  /** The printed platform number: thin, or bold. */
+  number: 'thin' | 'bold';
   /** How the clock's hands move; only the models with a clock. */
   motion: HandMotion;
   deadOn: number;
@@ -56,6 +58,11 @@ function optionsSchema(kind: Kind): ParamSchema {
     {
       key: 'side', urlKey: 'lado', type: 'select', label: 'anden.mp.opt.side', help: 'anden.mp.opt.side.help', default: 'left', group: 'board',
       choices: [{ value: 'left', label: 'anden.mp.side.left' }, { value: 'right', label: 'anden.mp.side.right' }],
+    },
+    {
+      // Thin at Madrid Chamartín and Barcelona Sants; bold at Alcázar de San Juan.
+      key: 'number', urlKey: 'cifra', type: 'select', label: 'anden.mp.opt.number', help: 'anden.mp.opt.number.help', default: kind === 'vertical' ? 'bold' : 'thin', group: 'board',
+      choices: [{ value: 'thin', label: 'anden.mp.number.thin' }, { value: 'bold', label: 'anden.mp.number.bold' }],
     },
     {
       key: 'regional', urlKey: 'lengua', type: 'select', label: 'adif.opt.regional', help: 'adif.opt.regional.help', default: '', group: 'board',

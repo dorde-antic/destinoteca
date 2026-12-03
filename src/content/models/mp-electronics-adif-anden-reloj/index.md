@@ -42,6 +42,11 @@ variants:
     description: El reloj lleva la esfera de MP Electronics, sin números y con agujas de barra, en lugar de la de Festina.
     replicaPreset:
       esfera: mp
+  - id: numero-grueso
+    name: Con el número grueso
+    description: El número de vía en trazo grueso, como en Alcázar de San Juan.
+    replicaPreset:
+      cifra: bold
 locations:
   - site: es/alcazar-de-san-juan
     status: in-service

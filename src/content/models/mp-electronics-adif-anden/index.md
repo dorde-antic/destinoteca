@@ -34,6 +34,11 @@ variants:
     description: El número de vía y la franja verde a la derecha de las filas.
     replicaPreset:
       lado: right
+  - id: numero-grueso
+    name: Con el número grueso
+    description: El número de vía en trazo grueso, como en la vía 1 de Madrid Chamartín.
+    replicaPreset:
+      cifra: bold
 locations:
   - site: es/madrid-chamartin
     status: in-service

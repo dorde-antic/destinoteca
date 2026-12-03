@@ -23,7 +23,8 @@ export interface FestinaFrame {
 }
 
 export interface FestinaOptions {
-  case: 'chrome' | 'dark' | 'square';
+  /** `bare`, no ring round the dial, is for displays with the clock built in (MP Electronics' own dial at Alcázar de San Juan). */
+  case: 'chrome' | 'dark' | 'square' | 'bare';
   inlays: boolean;
   secondHand: 'blue' | 'dark' | 'none';
   motion: HandMotion;

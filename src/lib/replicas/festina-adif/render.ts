@@ -33,6 +33,7 @@ function caseNodes(options: FestinaOptions, ids: { ring: string; edge: string })
       h('rect', { x: 10, y: 10, width: SIZE - 20, height: SIZE - 20, rx: 1, fill: DIAL }),
     ];
   }
+  if (options.case === 'bare') return [h('circle', { cx: C, cy: C, r: r(1.04), fill: DIAL })];
   // The ring of the round clocks is polished metal and mirrors what is around it: light and dark bands.
   const chrome = options.case === 'chrome';
   const ring: [number, string][] = chrome

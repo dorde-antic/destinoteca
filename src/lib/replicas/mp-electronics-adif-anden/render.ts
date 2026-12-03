@@ -27,6 +27,8 @@ import type { AndenFrame, AndenOptions } from './def';
 import { layout, PANEL_ROWS, ROWS_WIDTH, TIME_COLS, TIME_TRAIN_GAP, TRAIN_COLS, type Kind, type Layout, type LegendStyle } from './geometry';
 
 const round = (value: number): number => Math.round(value * 1000) / 1000;
+/** The printed platform number. */
+const NUMBER = '#dfe2de';
 /** The housing's border, a shade lighter than the face, and the groove between them. */
 const FRAME = '#2b2e33';
 const GROOVE = '#16181b';
@@ -79,17 +81,15 @@ function litPaths(frame: AndenFrame, options: AndenOptions, l: Layout, offset: n
  * "Hora | TIME", with the regional language between when there is one.
  * `fit`, when given, is the most the legend may take: it is squeezed to it.
  */
-function legend(x: number, y: number, column: 'time' | 'train' | 'place' | 'platform', regional: Regional, style: LegendStyle, fit?: number): VNode {
+function legend(x: number, y: number, column: 'time' | 'train' | 'place' | 'platform', regional: Regional, style: LegendStyle, fit?: number, anchor?: 'middle'): VNode {
   const words = columnLegend(column, 'departures', 'REMARKS');
   const { strong, en, gap, spacing } = style;
   // A legend squeezed as a whole keeps its English word as set.
-  const enWidth = column === 'platform' || fit !== undefined ? undefined : style.enWidths?.[column];
+  const enWidth = fit !== undefined ? undefined : style.enWidths[column];
   const bar = (): VNode =>
-    style.bar
-      ? h('tspan', { 'font-family': BAR_FONT, 'font-size': style.bar.size, fill: LEGEND_ES, stroke: LEGEND_ES, 'stroke-width': style.bar.stroke, dx: gap.before, dy: -style.bar.rise }, ['|'])
-      : h('tspan', { 'font-size': strong, fill: LEGEND_ES, dx: gap.before }, ['|']);
+    h('tspan', { 'font-family': BAR_FONT, 'font-size': style.bar.size, fill: LEGEND_ES, stroke: LEGEND_ES, 'stroke-width': style.bar.stroke, dx: gap.before, dy: -style.bar.rise }, ['|']);
   // A raised bar puts the word after it back on the baseline.
-  const after = style.bar ? { dx: gap.after, dy: style.bar.rise } : { dx: gap.after };
+  const after = { dx: gap.after, dy: style.bar.rise };
   const parts: VNode[] = [h('tspan', { 'font-size': strong, 'font-weight': 700, fill: LEGEND_STRONG }, [words.es])];
   if (regional) {
     parts.push(bar(), h('tspan', { 'font-size': strong, 'font-weight': 700, fill: LEGEND_STRONG, ...after }, [words.regional[regional]]));
@@ -99,21 +99,22 @@ function legend(x: number, y: number, column: 'time' | 'train' | 'place' | 'plat
     bar(),
     h('tspan', enWidth === undefined ? enAttrs : { ...enAttrs, textLength: enWidth, lengthAdjust: 'spacingAndGlyphs' }, [words.en]),
   );
-  return h('text', fit === undefined ? { x, y } : { x, y, textLength: fit, lengthAdjust: 'spacingAndGlyphs' }, parts);
+  const at = anchor ? { x, y, 'text-anchor': anchor } : { x, y };
+  return h('text', fit === undefined ? at : { ...at, textLength: fit, lengthAdjust: 'spacingAndGlyphs' }, parts);
 }
 
-/** The box, or, where it has been measured, the housing's border round a grooved face. */
+/** The housing's border round a grooved face. */
 function housing(l: Layout): VNode[] {
   const f = l.frame;
-  if (!f) return [h('rect', { x: 0, y: 0, width: l.width, height: l.height, rx: 2, fill: BODY, stroke: BODY_EDGE, 'stroke-width': 0.6 })];
   return [
     h('rect', { x: 0, y: 0, width: l.width, height: l.height, rx: 0.8, fill: FRAME, stroke: BODY_EDGE, 'stroke-width': 0.6 }),
-    h('rect', { x: f.width, y: f.width, width: l.width - 2 * f.width, height: l.height - 2 * f.width, fill: BODY, stroke: GROOVE, 'stroke-width': 0.5 }),
+    h('rect', { x: f, y: f, width: l.width - 2 * f, height: l.height - 2 * f, fill: BODY, stroke: GROOVE, 'stroke-width': 0.5 }),
   ];
 }
 
+/** MP Electronics' own dial is set in the face with no ring round it, as photographed at Alcázar de San Juan. */
 function clockOptions(options: AndenOptions, kind: Kind): FestinaOptions {
-  return { case: kind === 'vertical' ? 'dark' : 'chrome', inlays: kind === 'clock' && options.dial !== 'mp', secondHand: 'dark', motion: options.motion, dial: options.dial };
+  return { case: options.dial === 'mp' ? 'bare' : kind === 'vertical' ? 'dark' : 'chrome', inlays: kind === 'clock' && options.dial !== 'mp', secondHand: 'dark', motion: options.motion, dial: options.dial };
 }
 
 interface Ids {
@@ -143,8 +144,8 @@ function scene(kind: Kind, frame: AndenFrame, options: AndenOptions, seconds: nu
   ]);
   const { x, y } = l.rows;
   const tops = l.rowTops;
-  // On the plain board, legends big enough to crowd the time's legend into the train's with a regional word between.
-  const timeFit = options.regional && l.platform.column ? TIME_COLS + TIME_TRAIN_GAP - 5 : undefined;
+  // The legends are big enough to crowd the time's legend into the train's with a regional word between.
+  const timeFit = options.regional ? TIME_COLS + TIME_TRAIN_GAP - 5 : undefined;
   const nodes: VNode[] = [
     defs,
     ...housing(l),
@@ -153,27 +154,24 @@ function scene(kind: Kind, frame: AndenFrame, options: AndenOptions, seconds: nu
     legend(x + TIME_COLS + TIME_TRAIN_GAP + 0.5, y + tops.legend1, 'train', options.regional, l.legend),
     legend(x + 0.5, y + tops.legend2, 'place', options.regional, l.legend),
   ];
-  // The platform: "Vía" over "PLATFORM" beside the number, or on one line above it.
   const p = l.platform;
-  const via = columnLegend('platform', 'departures', 'REMARKS');
-  if (p.column) {
-    // Flush left, one word under the other, as photographed (and the regional word between, as at Barcelona Sants).
+  if (p.centre !== undefined) {
+    // On one line, like the column legends, the number centred under it, as at Alcázar de San Juan.
+    nodes.push(legend(p.centre, p.legendY, 'platform', options.regional, l.legend, undefined, 'middle'));
+  } else {
+    // Flush left, one word under the other, as photographed (and the regional word between,
+    // as at Barcelona Sants), the number under them.
+    const via = columnLegend('platform', 'departures', 'REMARKS');
     const c = p.column;
     const enY = (options.regional ? c.regionalY : p.legendY) + c.enDrop;
     nodes.push(h('text', { x: p.x, y: p.legendY, 'font-size': c.size, 'font-weight': 700, fill: LEGEND_STRONG }, [via.es]));
     if (options.regional) nodes.push(h('text', { x: p.x, y: c.regionalY, 'font-size': c.size, 'font-weight': 700, fill: LEGEND_STRONG }, [via.regional[options.regional]]));
     nodes.push(h('text', { x: p.x, y: enY, 'font-size': c.enSize, 'font-weight': 700, fill: LEGEND_ES, textLength: c.enWidth, lengthAdjust: 'spacingAndGlyphs' }, [via.en]));
-  } else if (p.stacked) {
-    nodes.push(
-      h('text', { x: p.x, y: p.legendY, 'text-anchor': 'middle', 'font-size': 5, 'font-weight': 700, fill: LEGEND_STRONG }, [options.regional ? `${via.es} / ${via.regional[options.regional]}` : via.es]),
-      h('text', { x: p.x, y: p.legendY + 3.6, 'text-anchor': 'middle', 'font-size': 2.9, 'font-weight': 700, fill: LEGEND_ES, 'letter-spacing': 0.15 }, [via.en]),
-    );
-  } else {
-    nodes.push(legend(p.x - 12, p.legendY, 'platform', options.regional, l.legend));
   }
-  const numberAt = p.numberStretch === undefined ? { x: p.x, y: p.numberY } : { x: 0, y: 0, transform: `translate(${round(p.x)},${round(p.numberY)}) scale(${p.numberStretch},1)` };
+  const numberX = p.centre ?? p.x;
+  const numberAt = { x: 0, y: 0, transform: `translate(${round(numberX)},${round(p.numberY)}) scale(${p.numberStretch},1)` };
   nodes.push(
-    h('text', { ...numberAt, 'text-anchor': p.anchor, 'font-size': p.size, 'font-weight': 500, fill: '#dfe2de' }, [frame.platform], refs ? (element) => (refs.platform = element) : undefined),
+    h('text', { ...numberAt, 'text-anchor': p.centre === undefined ? 'start' : 'middle', 'font-size': p.size, 'font-weight': options.number === 'bold' ? 700 : 500, fill: NUMBER }, [frame.platform], refs ? (element) => (refs.platform = element) : undefined),
     mpLogo(l.logo.right, l.logo.baseline, l.logo.cap, '#7f8386'),
   );
   if (l.clock) {

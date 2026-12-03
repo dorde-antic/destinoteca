@@ -35,6 +35,13 @@ variants:
     description: La franja verde a la derecha y el reloj a la izquierda del número.
     replicaPreset:
       lado: right
+  - id: numero-fino
+    name: Con el número fino
+    description: >-
+      El número de vía en trazo fino, como en los carteles de la fotografía de
+      fábrica de MP Electronics; en Alcázar de San Juan es grueso.
+    replicaPreset:
+      cifra: thin
 locations:
   - site: es/alcazar-de-san-juan
     status: in-service

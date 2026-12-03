@@ -4,7 +4,7 @@ import { defaults, type ParamSchema } from '../src/lib/params';
 import { readConfig, writeConfig } from '../src/lib/player/config';
 import { andenMp, andenMpReloj, andenMpVertical, type AndenOptions } from '../src/lib/replicas/mp-electronics-adif-anden/def';
 import { MP_ADVANCE } from '../src/lib/hardware';
-import { layout } from '../src/lib/replicas/mp-electronics-adif-anden/geometry';
+import { layout, ROWS_WIDTH } from '../src/lib/replicas/mp-electronics-adif-anden/geometry';
 import { present } from '../src/lib/replicas/mp-electronics-adif-anden/presenter';
 import { renderToString } from '../src/lib/replicas/mp-electronics-adif-anden/render';
 
@@ -71,5 +71,31 @@ describe('MP Electronics platform displays', () => {
       expect(layout(kind, side).stripe.width).toBeGreaterThan(MP_ADVANCE * 1.5);
       expect(layout(kind, side).frame).toEqual(layout('plain', side).frame);
     }
+  });
+
+  it('set the tall board\'s platform legend on one line, centred over the number, the rows clear of the border', () => {
+    for (const side of ['left', 'right'] as const) {
+      const svg = renderToString('vertical', { time: '', train: '', destination: '', line: '', platform: '10' }, { ...(defaults(andenMpVertical.options) as AndenOptions), side });
+      const via = svg.match(/<text x="([\d.]+)" y="[\d.]+" text-anchor="middle"><tspan[^>]*>Vía<\/tspan><tspan[^>]*>\|<\/tspan><tspan[^>]*>PLATFORM</);
+      expect(via?.[1]).toBeDefined();
+      expect(svg).toMatch(new RegExp(`translate\\(${via?.[1]},[^"]*\\)"[^>]*text-anchor="middle"`));
+      const l = layout('vertical', side);
+      const gap = side === 'left' ? l.width - l.frame - (l.rows.x + ROWS_WIDTH) : l.rows.x - l.frame;
+      expect(gap).toBeGreaterThan(2);
+      expect(l.frame).toEqual(layout('plain', side).frame);
+    }
+  });
+
+  it('print the platform number thin or bold, and the MP Electronics dial with no ring', () => {
+    const blank = { time: '', train: '', destination: '', line: '', platform: '7' };
+    const plain = defaults(andenMp.options) as AndenOptions;
+    expect(plain.number).toBe('thin');
+    expect((defaults(andenMpVertical.options) as AndenOptions).number).toBe('bold');
+    expect(renderToString('plain', blank, plain)).toMatch(/font-weight="500"[^>]*>7</);
+    expect(renderToString('plain', blank, { ...plain, number: 'bold' })).toMatch(/font-weight="700"[^>]*>7</);
+    const clock = defaults(andenMpReloj.options) as AndenOptions;
+    const rings = (svg: string) => (svg.match(/<circle [^>]*fill="url\(#[^"]*-(ring|edge)\)"/g) ?? []).length;
+    expect(rings(renderToString('clock', blank, clock))).toBe(2);
+    expect(rings(renderToString('clock', blank, { ...clock, dial: 'mp' }))).toBe(0);
   });
 });
