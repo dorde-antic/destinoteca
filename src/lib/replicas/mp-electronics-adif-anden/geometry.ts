@@ -115,7 +115,8 @@ const LEGEND: LegendStyle = { strong: 4.6, en: 2.9, gap: { before: 1, after: 1 }
 const PLAIN = {
   height: 87.5,
   frame: { width: 5.3 },
-  stripe: { x: 6.7, y: 6.6, width: 13.1, height: 71.3 },
+  // The stripe runs down the whole face, as far from the groove at the bottom as at the top.
+  stripe: { x: 6.7, y: 6.6, width: 13.1, height: 87.5 - 2 * 6.6 },
   legendX: 24.5,
   rowsY: 10.8,
   rowTops: { legend1: 5.8, time: 9, legend2: 33.8, destination: 37, line: 52.7 },
