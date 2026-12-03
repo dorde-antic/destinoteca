@@ -58,16 +58,18 @@ describe('MP Electronics platform displays', () => {
     expect(readConfig(andenMpVertical, writeConfig(andenMpVertical, config))).toEqual(config);
   });
 
-  it('set the plain board\'s platform legend flush left, beside a stripe wider than a character', () => {
+  it('set the platform legend flush left, beside a stripe wider than a character, with or without a clock', () => {
+    for (const [kind, def] of [['plain', andenMp], ['clock', andenMpReloj]] as const)
     for (const side of ['left', 'right'] as const) {
-      const svg = renderToString('plain', { time: '', train: '', destination: '', line: '', platform: '10' }, { ...(defaults(andenMp.options) as AndenOptions), side });
+      const svg = renderToString(kind, { time: '', train: '', destination: '', line: '', platform: '10' }, { ...(defaults(def.options) as AndenOptions), side });
       const via = svg.match(/<text x="([\d.]+)" y="[\d.]+"[^>]*>Vía<\/text>/);
       const platform = svg.match(/<text x="([\d.]+)" y="[\d.]+"[^>]*>PLATFORM<\/text>/);
       expect(via?.[1]).toBeDefined();
       expect(platform?.[1]).toBe(via?.[1]);
       expect(via?.[0]).not.toContain('text-anchor');
       expect(svg).toContain(`translate(${via?.[1]},`);
-      expect(layout('plain', side).stripe.width).toBeGreaterThan(MP_ADVANCE * 1.5);
+      expect(layout(kind, side).stripe.width).toBeGreaterThan(MP_ADVANCE * 1.5);
+      expect(layout(kind, side).frame).toEqual(layout('plain', side).frame);
     }
   });
 });

@@ -10,8 +10,8 @@ import { PANEL_ROWS } from '../mp-electronics-adif/geometry';
  *   Measured on its own on the photograph of Madrid Chamartín's platform 10,
  *   taken almost head-on and set square, with the LED pitch read off the
  *   panels' own dots.
- * - `clock`: the rows, then the platform number and the stripe, with a
- *   round clock at the far end.
+ * - `clock`: the same, with a round clock at the far end; drawn in the same
+ *   way, with its own width and clock.
  * - `vertical`: the clock and the number side by side above the rows, the
  *   stripe down the whole side.
  */
@@ -113,12 +113,11 @@ const LEGEND: LegendStyle = { strong: 4.6, en: 2.9, gap: { before: 1, after: 1 }
  * set off by a dark groove; the logo is on the face, above it.
  */
 const PLAIN = {
-  width: 232.6,
   height: 87.5,
   frame: { width: 5.3 },
   stripe: { x: 6.7, y: 6.6, width: 13.1, height: 71.3 },
   legendX: 24.5,
-  rows: { x: 61.9, y: 10.8 },
+  rowsY: 10.8,
   rowTops: { legend1: 5.8, time: 9, legend2: 33.8, destination: 37, line: 52.7 },
   // The bar is about a whole LED wide and runs from the capitals' top to a little below the baseline.
   legend: { strong: 7.4, en: 4.6, gap: { before: 3.5, after: 2.4 }, spacing: 0, enWidths: { time: 12, train: 12.2, place: 24.7 }, bar: { size: 6.5, stroke: 0.4, rise: 0.55 } },
@@ -127,19 +126,43 @@ const PLAIN = {
   logo: { right: 100.8, baseline: 80.5, cap: 2.7 },
 } as const;
 
-function plain(side: 'left' | 'right'): Layout {
-  const { width, height } = PLAIN;
-  // Left-handed (as photographed): stripe, platform, rows; right-handed is the mirror image,
+/**
+ * What sets one board of the family apart from the other: its width, where
+ * the rows start and, on the one with a clock, the clock's diameter (its
+ * outer ring) and centre, all from the left-handed board's left edge.
+ */
+interface Board {
+  width: number;
+  rowsX: number;
+  clock?: { cx: number; diameter: number };
+}
+
+/** The board without a clock, as photographed at Madrid Chamartín (platform 10). */
+const PLAIN_BOARD: Board = { width: 232.6, rowsX: 61.9 };
+
+/**
+ * The board with a clock, as photographed at Barcelona Sants (platform 3),
+ * set square, with the LED pitch read off the panels: it is drawn like the
+ * plain board, and only its width, where its rows start and its clock are
+ * measured on it. The clock's ring is about 62 LEDs across, its centre
+ * halfway down and some 36 LEDs past the end of the rows.
+ */
+const CLOCK_BOARD: Board = { width: 299.4, rowsX: 68.6, clock: { cx: 259, diameter: 62.4 } };
+
+function board(spec: Board, side: 'left' | 'right'): Layout {
+  const { width } = spec;
+  const { height } = PLAIN;
+  // Left-handed (as photographed): stripe, platform, rows, clock; right-handed is the mirror image,
   // with the legend and the number still set flush left.
   const flip = (x: number, w: number) => (side === 'left' ? x : width - x - w);
-  const rowsX = flip(PLAIN.rows.x, ROWS_WIDTH);
+  const rowsX = flip(spec.rowsX, ROWS_WIDTH);
   const columnWidth = PLAIN.number.width;
   return {
     width,
     height,
     frame: PLAIN.frame,
     stripe: { ...PLAIN.stripe, x: flip(PLAIN.stripe.x, PLAIN.stripe.width) },
-    rows: { x: rowsX, y: PLAIN.rows.y },
+    rows: { x: rowsX, y: PLAIN.rowsY },
     rowTops: PLAIN.rowTops,
     legend: PLAIN.legend,
     platform: {
@@ -152,31 +175,8 @@ function plain(side: 'left' | 'right'): Layout {
       column: { size: PLAIN.legend.strong, regionalY: PLAIN.via.y + PLAIN.via.regionalDrop, enSize: PLAIN.legend.en, enWidth: PLAIN.via.enWidth, enDrop: PLAIN.via.enDrop },
       numberStretch: PLAIN.number.stretch,
     },
+    clock: spec.clock && { cx: flip(spec.clock.cx, 0), cy: height / 2, diameter: spec.clock.diameter },
     logo: { right: rowsX + PLAIN.logo.right, baseline: PLAIN.logo.baseline, cap: PLAIN.logo.cap },
-  };
-}
-
-function withClock(side: 'left' | 'right'): Layout {
-  const clockWidth = 64;
-  const platformWidth = 40;
-  const width = MARGIN + clockWidth + 2 + ROWS_WIDTH + 6 + platformWidth + STRIPE + MARGIN;
-  const height = MARGIN + ROWS_HEIGHT + 9;
-  // Right-handed: clock, rows, number, stripe. Left-handed is the mirror image.
-  const flip = (x: number, w: number) => (side === 'right' ? x : width - x - w);
-  const clockX = MARGIN;
-  const rowsX = MARGIN + clockWidth + 2;
-  const platformX = rowsX + ROWS_WIDTH + 6;
-  const stripeX = width - MARGIN - STRIPE;
-  return {
-    width,
-    height,
-    stripe: { x: flip(stripeX, STRIPE), y: MARGIN, width: STRIPE, height: height - 2 * MARGIN },
-    rows: { x: flip(rowsX, ROWS_WIDTH), y: MARGIN },
-    rowTops: ROW_TOPS,
-    legend: LEGEND,
-    platform: { x: flip(platformX, platformWidth) + platformWidth / 2, legendY: MARGIN + 8, numberY: MARGIN + ROWS_HEIGHT - 1, size: 36, anchor: 'middle', stacked: true },
-    clock: { cx: flip(clockX, clockWidth) + clockWidth / 2, cy: height / 2, diameter: 58 },
-    logo: { right: flip(rowsX, ROWS_WIDTH) + ROWS_WIDTH / 2 + 10, baseline: height - 3.2, cap: 1.3 },
   };
 }
 
@@ -201,8 +201,8 @@ function vertical(side: 'left' | 'right'): Layout {
 }
 
 export function layout(kind: Kind, side: 'left' | 'right'): Layout {
-  if (kind === 'plain') return plain(side);
-  return kind === 'vertical' ? vertical(side) : withClock(side);
+  if (kind === 'plain') return board(PLAIN_BOARD, side);
+  return kind === 'vertical' ? vertical(side) : board(CLOCK_BOARD, side);
 }
 
 export const sizeOf = (kind: Kind): { width: number; height: number } => {

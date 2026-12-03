@@ -26,6 +26,7 @@ import {
 import type { AndenFrame, AndenOptions } from './def';
 import { layout, PANEL_ROWS, ROWS_WIDTH, TIME_COLS, TIME_TRAIN_GAP, TRAIN_COLS, type Kind, type Layout, type LegendStyle } from './geometry';
 
+const round = (value: number): number => Math.round(value * 1000) / 1000;
 /** The housing's border, a shade lighter than the face, and the groove between them. */
 const FRAME = '#2b2e33';
 const GROOVE = '#16181b';
@@ -170,7 +171,7 @@ function scene(kind: Kind, frame: AndenFrame, options: AndenOptions, seconds: nu
   } else {
     nodes.push(legend(p.x - 12, p.legendY, 'platform', options.regional, l.legend));
   }
-  const numberAt = p.numberStretch === undefined ? { x: p.x, y: p.numberY } : { x: 0, y: 0, transform: `translate(${p.x},${p.numberY}) scale(${p.numberStretch},1)` };
+  const numberAt = p.numberStretch === undefined ? { x: p.x, y: p.numberY } : { x: 0, y: 0, transform: `translate(${round(p.x)},${round(p.numberY)}) scale(${p.numberStretch},1)` };
   nodes.push(
     h('text', { ...numberAt, 'text-anchor': p.anchor, 'font-size': p.size, 'font-weight': 500, fill: '#dfe2de' }, [frame.platform], refs ? (element) => (refs.platform = element) : undefined),
     mpLogo(l.logo.right, l.logo.baseline, l.logo.cap, '#7f8386'),
