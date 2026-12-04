@@ -89,7 +89,8 @@ en 1975; un vídeo de 2009 los muestra todavía en servicio.
 
 En una fotografía de 1995 el marco es negro y las paletas del tren llevan el
 logotipo de cada producto en su color; en la de 2007 el marco es blanco. Al
-final de cada fila hay dos luces.
+final de cada fila hay dos luces, que parpadean de forma alterna cuando el
+tren está en el andén o tiene la salida inminente.
 
 ## Qué muestra
 
@@ -116,7 +117,7 @@ servicio es de 2009. Los sustituyeron los
 
 ## Lo que no se sabe
 
-- **Qué indicaban las dos luces del final de cada fila.**
+- **Con cuánta antelación empezaban a parpadear las luces.**
 - **Cuándo se retiraron.**
 
 Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

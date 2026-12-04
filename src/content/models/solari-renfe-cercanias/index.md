@@ -58,7 +58,8 @@ la representante de Solari en España.
 ## Cómo es
 
 Las paletas son negras con letras blancas, y sobre cada columna va una
-leyenda impresa. Al final de cada fila hay dos luces. En una fotografía de
+leyenda impresa. Al final de cada fila hay dos luces, que parpadean de forma alterna cuando
+el tren está en el andén o tiene la salida inminente. En una fotografía de
 1995 tiene el marco negro, como el panel de largo recorrido.
 
 ## Qué muestra
@@ -83,6 +84,6 @@ entre los equipos de esos sistemas, pero no dice desde cuándo estaba este.
 ## Lo que no se sabe
 
 - **Cuándo se instaló y cuándo se retiró.**
-- **Qué indicaban las dos luces de cada fila.**
+- **Con cuánta antelación empezaban a parpadear las luces.**
 
 Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

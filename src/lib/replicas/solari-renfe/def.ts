@@ -10,11 +10,19 @@ import { boardBox, DEFAULT_ROWS, layout, type Variant } from './geometry';
  * frame with the board's title belongs to an installation, which draws it.
  * Two variants: long-distance departures (train, destination, "por",
  * departure, platform) and Cercanías (train, origin, arrival, destination,
- * departure, platform). Each row ends in two lamps.
+ * departure, platform). Each row ends in two lamps, which blink in turn
+ * while the train is at the platform or about to leave.
  *
  * A frame is what the flaps show, row by row, as text: a time as "14.05".
  */
 export type SolariRow = Record<string, string>;
+
+/**
+ * What a row's `l` can say: "0", "1" or "2" for that many lamps lit and
+ * steady, or this, for the two blinking in turn, which is what they do when
+ * the train is at the platform or about to leave.
+ */
+export const ALTERNATING = '*';
 
 export interface SolariFrame {
   rows: SolariRow[];
