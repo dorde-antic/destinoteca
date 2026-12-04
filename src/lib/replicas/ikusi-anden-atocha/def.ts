@@ -53,8 +53,9 @@ export const optionsSchema: ParamSchema = {
       // 5.24 px a frame (cross-correlation over 5 to 15 frames, and the speed that gives the sharpest
       // panorama), where a character takes 10.75 px and a liquid-crystal module 14.0 px. That is
       // about 12.3 characters a second, steady for the whole shot; with this row's dot pitch, 12/95
-      // of a module, 74 columns a second (75 and 74 for the two rows). The 14 before was not measured.
-      key: 'ledSpeed', urlKey: 'speed', type: 'range', label: 'pageib.opt.ledSpeed', default: 74, min: 2, max: 100, step: 1, unit: 'col/s', group: 'look',
+      // of a module, 74 columns a second (75 and 74 for the two rows). The default is set lower, at 24,
+      // by choice, to read more comfortably; the measured speed can be set with the control.
+      key: 'ledSpeed', urlKey: 'speed', type: 'range', label: 'pageib.opt.ledSpeed', default: 24, min: 2, max: 100, step: 1, unit: 'col/s', group: 'look',
     },
     { key: 'uneven', urlKey: 'tono', type: 'range', label: 'ikusi.opt.uneven', help: 'ikusi.opt.uneven.help', default: 45, min: 0, max: 100, step: 5, unit: '%', group: 'defects' },
     { key: 'delamination', urlKey: 'despegado', type: 'range', label: 'ikusi.opt.delamination', help: 'ikusi.opt.delamination.help', default: 0, min: 0, max: 50, step: 1, unit: '%', group: 'defects' },

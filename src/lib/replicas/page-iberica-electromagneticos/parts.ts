@@ -100,8 +100,9 @@ export const familyOptionsSchema: ParamSchema = {
       // on the flip-dot line, the LED row moved 14.49 to 14.53 px a frame (cross-correlation over 5 to
       // 20 frames), against characters 43.56 px apart, six columns each, so 7.26 px a column. That is
       // 2.0 columns a frame, 50 a second, steady for the whole shot. The other signs of the family
-      // have not been measured; they take the same speed. The 14 before this was not measured.
-      key: 'ledSpeed', urlKey: 'speed', type: 'range', label: 'pageib.opt.ledSpeed', default: 50, min: 2, max: 100, step: 1, unit: 'col/s', group: 'look',
+      // have not been measured; they take the same speed. The default is set lower, at 24, by choice,
+      // to read more comfortably; the measured 50 can be set with the control. The 14 before this was not measured.
+      key: 'ledSpeed', urlKey: 'speed', type: 'range', label: 'pageib.opt.ledSpeed', default: 24, min: 2, max: 100, step: 1, unit: 'col/s', group: 'look',
     },
     { key: 'ledIdle', urlKey: 'idle', type: 'text', label: 'pageib.opt.ledIdle', help: 'pageib.opt.ledIdle.help', default: '', group: 'look', glyphs: 'telenorma-cp437' },
     // The switch of the original page: on, a few dots are stuck either way. It is a form control only;
