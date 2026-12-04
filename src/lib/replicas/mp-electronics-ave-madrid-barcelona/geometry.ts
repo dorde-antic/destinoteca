@@ -27,7 +27,12 @@ export const CELLS: Record<Column, number> = {
 /** The light frame around the face. */
 export const FRAME = 8;
 const SIDE = 5;
-const GAP = 3;
+/**
+ * Between one field's panels and the next. Each window reaches 1.3 LEDs past
+ * its panel, so this leaves 2.4 LEDs of the face between windows, as much as
+ * between rows, which is how the face shows between them in the photographs.
+ */
+const GAP = 5;
 /** The green band of ADIF's face; on the white face, the room the title takes. */
 export const HEADER = 26;
 /** From the top of the face to the first row, with the legends above it. */
