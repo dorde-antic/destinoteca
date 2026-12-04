@@ -73,7 +73,8 @@ photos:
     alt: >-
       El reloj y el comienzo de la pantalla, de cerca y desde abajo, con las
       columnas de segmentos de las letras a la vista.
-    caption: Lugar sin identificar. Fotograma compuesto, con las columnas de segmentos a la vista.
+    caption: Madrid-Puerta de Atocha. Fotograma compuesto, con las columnas de segmentos a la vista.
+    place: Madrid Puerta de Atocha
     author: Fundación de los Ferrocarriles Españoles
     sourceUrl: https://www.youtube.com/watch?v=lHQAvCp9ai0
     source: YouTube, «AVE, a todo tren»
@@ -83,7 +84,8 @@ photos:
     alt: >-
       Una pantalla encendida y un reloj colgados sobre un andén lleno de
       viajeros que salen de un tren AVE.
-    caption: Lugar sin identificar. Fotograma compuesto, con la pantalla anunciando una llegada.
+    caption: Madrid-Puerta de Atocha. Fotograma compuesto, con la pantalla anunciando una llegada.
+    place: Madrid Puerta de Atocha
     author: Fundación de los Ferrocarriles Españoles
     sourceUrl: https://www.youtube.com/watch?v=lHQAvCp9ai0
     source: YouTube, «AVE, a todo tren»
@@ -156,6 +158,23 @@ photos:
     author: Grupo Joly
     source: grupojoly.com
     license: rights-reserved-credited
+  - id: nuernberg-nordbahnhof
+    src: ./nuernberg-nordbahnhof.jpg
+    alt: >-
+      Visto desde abajo, un conjunto de marco azul colgado de un poste de acero
+      galvanizado: a la izquierda, un reloj de agujas en una caja propia y, a
+      su derecha, un panel de paletas en una caja más larga. Junto al poste,
+      sobre un brazo, una placa blanca con una letra D.
+    caption: >-
+      Nordbahnhof de Núremberg, en 2020. No es un equipo del AVE, pero la caja
+      se le parece: el reloj es otro y el panel es de paletas, no de cristal
+      líquido. En Wikimedia Commons figura como una obra de arte en el espacio
+      público de Alexander Laner.
+    date: '2020-10-19'
+    place: Nordbahnhof, Núremberg
+    author: Mezgrman
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Alexander_Laner_Nordbahnhof.jpg
+    license: cc-by-sa-4.0
 cover: cartuja-viaje-inaugural
 references:
   - title: 'Fototeca, FD_06045'
@@ -172,7 +191,15 @@ references:
     author: RTVE
     date: '1999-08-03'
     url: https://www.rtve.es/play/videos/viajeros-al-tren/futuro-viaje-tren-lorenzo-mila-03-08-1999/
-    note: Uno de estos indicadores en Ciudad Real, hacia el minuto 2:08.
+    note: Hacia el minuto 2:08, uno de estos indicadores en Ciudad Real.
+  - title: Alexander Laner Nordbahnhof.jpg
+    author: Mezgrman
+    publication: Wikimedia Commons
+    date: '2020-10-19'
+    url: https://commons.wikimedia.org/wiki/File:Alexander_Laner_Nordbahnhof.jpg
+    note: >-
+      Un indicador de andén alemán, de paletas, con una caja que parece la de
+      estos.
 replica:
   id: aeg-anden-ave
   poster:
@@ -231,6 +258,20 @@ fotografía de Sevilla-Santa Justa se ven dos sobre un mismo andén.
 En «Por documentar» hay un
 [tablero de salidas de cristal líquido](../../pendientes/#tablero-de-salidas-de-alta-velocidad)
 que anuncia trenes de esta línea y del que no se sabe ni el lugar ni la fecha.
+
+## Una caja parecida en Alemania
+
+En una fotografía de 2020 del Nordbahnhof de Núremberg aparece un indicador de
+andén alemán que parece compartir la caja con este: el mismo marco azul de
+esquinas redondeadas, la pantalla en una caja alargada y, pegado a ella por la
+izquierda, el reloj en otra más pequeña y casi cuadrada, como en Ciudad Real.
+La diferencia está en lo que lleva dentro: el panel es de paletas, no de
+cristal líquido, y el reloj es otro.
+
+Wikimedia Commons describe la fotografía como una obra de arte en el espacio
+público, de Alexander Laner, y no dice de qué estación viene ese equipo ni
+quién lo fabricó. El parecido es una observación, no un dato: ninguna fuente
+dice que las dos cajas tengan el mismo origen.
 
 ## Lo que no se sabe
 
