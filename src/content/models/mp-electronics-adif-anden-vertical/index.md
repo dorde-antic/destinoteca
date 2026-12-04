@@ -49,8 +49,8 @@ photos:
   - id: alcazar-de-san-juan
     src: ./alcazar-de-san-juan.jpg
     alt: >-
-      Un andén al aire libre con un poste del que cuelgan dos carteles altos,
-      uno por cara, apagados, con la franja verde junto al poste.
+      Dos carteles altos, apagados, colgados uno por cara del poste de un andén
+      al aire libre, con la franja verde junto al poste.
     caption: Alcázar de San Juan, dos carteles espalda con espalda, uno de cada mano.
     place: Alcázar de San Juan
     author: Usuario de Google Maps
@@ -60,7 +60,7 @@ photos:
   - id: mp-electronics-fabrica
     src: ./mp-electronics-fabrica.jpg
     alt: Una fila de carteles altos encendidos, en el suelo de una nave.
-    caption: Carteles recién fabricados, en una fotografía de la propia empresa.
+    caption: Carteles recién fabricados.
     author: MP Electronics
     sourceUrl: https://www.mpelectronics.es/wp-content/uploads/24.jpg
     source: MP Electronics
@@ -71,18 +71,34 @@ replica:
 stage: stub
 ---
 
-Es la versión alta del [cartel de andén de MP Electronics](../mp-electronics-adif-anden/):
-en lugar de ir al lado de las filas, el número de vía y el reloj van encima
-de ellas, uno junto al otro, y la franja verde recorre todo un costado. El
-reloj no es de Festina, sino de la propia MP Electronics, con su marca en la
-esfera, sin números y con agujas sencillas, de barra.
+Es la versión alta del
+[cartel de andén de MP Electronics](../mp-electronics-adif-anden/) para
+[ADIF](../../operadores/adif/), con filas de [LED](../../tecnologias/led/) y
+un reloj de agujas. Una fotografía de la propia
+[MP Electronics](../../fabricantes/mp-electronics/) muestra una fila de ellos
+recién fabricados; en servicio se ha fotografiado en Alcázar de San Juan. Lo
+que comparte con los demás equipos de la serie se cuenta en la
+[familia](../../familias/mp-electronics-adif/).
 
-Se hace en dos manos, con la franja a la izquierda o a la derecha. En Alcázar
-de San Juan, un poste sostiene dos carteles espalda con espalda, cada uno con
-la franja del lado del poste.
+## Cómo es
+
+En lugar de ir al lado de las filas, el número de vía y el reloj van encima
+de ellas, uno junto al otro, y la franja verde recorre todo un costado;
+debajo van las tres filas de LED. El reloj lleva en la esfera la marca de MP
+Electronics, sin números y con agujas de barra.
+
+Se hace en dos manos, con la franja a la izquierda o a la derecha. El número
+de vía es de trazo fino en la fotografía de fábrica y grueso en Alcázar de San
+Juan.
+
+## Dónde y cuándo
+
+En Alcázar de San Juan, un poste del andén sostiene dos carteles espalda con
+espalda, cada uno con la franja del lado del poste.
 
 ## Lo que no se sabe
 
-- **Cuándo se instalaron**, y en qué otras estaciones.
+- **Cuándo se instalaron.**
+- **En qué otras estaciones hay o hubo.**
 
 Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

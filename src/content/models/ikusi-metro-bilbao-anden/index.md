@@ -34,7 +34,7 @@ locations:
   - placeName: Estaciones de Metro Bilbao
     from: 1995
     status: in-service
-    note: Uno por vía. En febrero de 1996 eran 53, en 26 estaciones.
+    note: Uno por vía; en febrero de 1996 eran 53 en 26 estaciones, según Vía Libre.
 variants:
   - id: izquierda
     name: Reloj a la izquierda
@@ -56,8 +56,8 @@ photos:
   - id: deia-andenes
     src: ./deia-andenes.jpg
     alt: >-
-      Andén subterráneo bajo una bóveda de hormigón, con el cartel encendido
-      sobre las vías, entre el reloj y el código NaviLens.
+      Un cartel de andén encendido sobre las vías, entre el reloj y el código
+      NaviLens, bajo la bóveda de hormigón de la estación.
     caption: Con caracteres de LED y el código NaviLens.
     author: Deia
     sourceUrl: https://estaticosgn-cdn.deia.eus/clip/99cc7a44-5e5b-4b76-87f2-5ea0a8fd5b01_16-9-discover-aspect-ratio_default_0.jpg
@@ -66,8 +66,9 @@ photos:
   - id: moyua-1995
     src: ./moyua-1995.jpg
     alt: >-
-      Autoridades en el andén de Moyua; arriba, un cartel de andén encendido.
-    caption: La inauguración del metro en Moyua, en noviembre de 1995.
+      Un cartel de andén encendido sobre las autoridades reunidas en el andén
+      de Moyua.
+    caption: Moyua, 1995, en la inauguración del metro.
     date: '1995-11'
     place: Moyua
     author: El Correo
@@ -78,7 +79,7 @@ photos:
     src: ./bilbao-hiria-2023.jpg
     alt: >-
       Cartel de andén encendido, visto desde abajo.
-    caption: Con los cristales líquidos, en 2023.
+    caption: '2023, todavía con cristal líquido.'
     date: '2023-09'
     author: Bilbao Hiria
     sourceUrl: https://bilbaohiria.com/wp-content/uploads/2023/09/metro-bilbao-plentzia-1.jpg
@@ -87,9 +88,9 @@ photos:
   - id: navilens-led
     src: ./navilens-led.jpg
     alt: >-
-      Andén con un tren parado; arriba, el cartel con su reloj y el código
-      NaviLens.
-    caption: Con un tren en la vía.
+      Un cartel de andén con su reloj y el código NaviLens, sobre un andén
+      con un tren parado.
+    caption: Con el código NaviLens en el extremo contrario al reloj.
     author: NaviLens
     sourceUrl: https://www.navilens.com/assets/anden-basauri-etxebarri-3ypQWlO2.jpg
     source: NaviLens
@@ -98,7 +99,7 @@ photos:
     src: ./radio-popular-2025.jpg
     alt: >-
       Cartel de andén con caracteres de LED y su reloj.
-    caption: Con caracteres de LED, en 2025.
+    caption: '2025, con caracteres de LED.'
     date: '2025-04'
     author: Radio Popular
     sourceUrl: https://rpopular.mediasector.es/estaticos/2025/04/29071615/GneIBsvWwAA7zjn-scaled-e1745903793569-880x495.jpg
@@ -109,7 +110,7 @@ references:
   - title: Innovación
     publication: Vía Libre
     date: '1996-02'
-    note: Breves, p. 42. Los paneles, de cristal líquido, con dos líneas de 19 caracteres y un reloj analógico cada uno.
+    note: Los paneles, de cristal líquido, con dos líneas de 19 caracteres y un reloj analógico cada uno (Breves, p. 42).
 replica:
   id: ikusi-metro-bilbao-anden
   poster:
@@ -121,34 +122,42 @@ replica:
 stage: stub
 ---
 
-Es el cartel de los andenes de [Metro Bilbao](../../operadores/metro-bilbao/)
-desde que el metro abrió, en noviembre de 1995, uno por vía. Anuncia los dos
-próximos trenes, uno en cada fila, con su destino y los minutos que faltan;
-algunos llevan además un número entre paréntesis.
+Es el cartel de andén de [Metro Bilbao](../../operadores/metro-bilbao/): dos
+filas de caracteres de [cristal líquido](../../tecnologias/lcd/), hoy de
+[LED](../../tecnologias/led/), con un
+[reloj de agujas](../../tecnologias/analog/) al lado. Según *Vía Libre*, lo
+fabricó [Ikusi](../../fabricantes/ikusi/), y está en servicio desde que el
+metro abrió, en noviembre de 1995. Lo que comparte con el tablero de avisos
+de los vestíbulos se cuenta en la
+[familia](../../familias/ikusi-metro-bilbao/).
 
-Cada fila tiene 19 caracteres, cada uno un módulo de cristal líquido de
-[Ikusi](../../fabricantes/ikusi/) de 7 por 9 puntos. Al lado cuelga un reloj
-de agujas: según *Vía Libre*, cada panel llevaba el suyo. Su esfera, gris muy
-oscuro, se ilumina desde el borde, y las marcas de los minutos van en un aro
-de vinilo negro sobre el cristal. Los hay con el reloj a la izquierda y a la
-derecha.
+## Cómo es
 
-Más tarde los cristales se cambiaron por módulos de LED del mismo tamaño, que
-dibujan los mismos caracteres. Desde mayo de 2024 lleva, en el extremo
-contrario al reloj, un código NaviLens que lee en voz alta lo que anuncia.
+Según *Vía Libre*, cada panel tenía dos líneas de 19 caracteres de cristal
+líquido y un reloj analógico. Los caracteres son módulos de Ikusi de 7 por 9
+puntos. El reloj, de esfera gris muy oscuro, va a la izquierda en unos y a
+la derecha en otros; en el extremo contrario hay un código NaviLens.
+
+Más tarde los cristales se cambiaron por módulos de LED del mismo tamaño.
+
+## Qué muestra
+
+Anuncia los dos próximos trenes de la vía, uno en cada fila, con su destino
+y los minutos que faltan; algunos llevan además un número entre paréntesis.
+El código NaviLens lee en voz alta lo que anuncia.
+
+## Dónde y cuándo
+
+Hay uno por vía. Una fotografía de *El Correo* lo muestra en Moyua en la
+inauguración del metro, en noviembre de 1995. Una fotografía de 2023 lo
+muestra todavía con cristal líquido, y una de 2025, con LED. El código
+NaviLens lo lleva desde mayo de 2024.
 
 ## Lo que no se sabe
 
-- **Qué significa el número entre paréntesis.** Puede que indique los trenes
-  de cinco coches, pero es una suposición; la réplica lo escribe para los
-  trenes de cinco coches o más.
-- **Cuándo se cambiaron los cristales por LED, y quién lo hizo.** Una
-  fotografía de 2023 los muestra todavía con cristal líquido, y las de 2025,
-  con LED.
+- **Qué significa el número entre paréntesis.**
+- **Cuándo se cambiaron los cristales por LED y quién lo hizo.**
 - **Quién hizo el reloj.**
-- **Las medidas.** Las proporciones de la réplica se miden en una fotografía
-  de frente, tomando los módulos por los de Ikusi de Atocha Cercanías.
-- **Los caracteres.** Solo algunos se han podido copiar punto por punto de
-  las fotografías; la réplica dibuja el resto en el mismo estilo.
+- **Las medidas.**
 
 Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

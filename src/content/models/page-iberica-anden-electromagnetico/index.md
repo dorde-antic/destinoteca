@@ -1,9 +1,9 @@
 ---
 name: Teleindicador electromagnético de andén de PAGE Ibérica
 summary: >-
-  Cartel de andén de Renfe Cercanías Madrid, instalado desde mediados de los
-  años noventa: una línea flip-dot de 16 caracteres para el destino y los
-  minutos, y debajo una fila de LED para las paradas.
+  Cartel de andén de Renfe Cercanías Madrid, instalado desde 1994: una línea
+  flip-dot de 16 caracteres para el destino y los minutos, y debajo una fila
+  de LED para las paradas.
 kind: platform-indicator
 technologies:
   - flip-dot
@@ -31,7 +31,7 @@ locations:
   - site: es/embajadores
     line: C-5
     status: retired
-    note: Colgado del techo del andén subterráneo. Fotografiado en 1994, la fotografía más antigua que se conoce del cartel.
+    note: Colgado del techo del andén subterráneo. Fotografiado en 1994.
   - site: es/mostoles
     status: retired
     note: Fotografiado en servicio en 1997.
@@ -41,7 +41,7 @@ locations:
   - site: es/pitis
     to: 2026
     status: retired
-    note: En servicio hasta 2026.
+    note: Fotografiado en servicio en 2026.
   - site: es/aravaca
     to: 2026
     status: retired
@@ -49,11 +49,10 @@ locations:
   - site: es/tres-cantos
     line: C-4
     status: retired
-    note: Sobre postes, uno por vía, con un reloj entre ambos. Ya no están. En el vestíbulo hubo un panel de dos líneas de la misma familia.
+    note: Sobre postes, uno por vía, con un reloj entre ambos.
   - site: es/cantoblanco
     line: C-4
     status: retired
-    note: Ya no están. En el vestíbulo hubo un panel de cuatro líneas de la misma familia.
   - site: es/el-goloso
     line: C-4
     status: retired
@@ -73,7 +72,7 @@ locations:
   - site: es/mendez-alvaro
     line: C-5
     status: in-service
-    note: Los únicos que se sabe que siguen en servicio a noviembre de 2026.
+    note: En servicio a noviembre de 2026.
 variants:
   - id: marquesina
     name: Colgado de la marquesina
@@ -81,14 +80,13 @@ variants:
   - id: poste
     name: Sobre poste
     description: >-
-      Montado en un poste, en andenes sin marquesina. En El Goloso y Tres
-      Cantos van por parejas, uno por vía, con un reloj de estación entre
-      ambos.
+      Montado en un poste. En El Goloso y Tres Cantos, por parejas, uno por
+      vía, con un reloj de estación entre ambos.
   - id: sin-numero-de-via
     name: Sin número de vía
     description: >-
-      El número de vía es un vinilo que se añadía en cada instalación. Algunos
-      carteles nunca lo recibieron y dicen solo «Vía».
+      El número de vía es un vinilo aparte. En algunas fotografías el cartel
+      no lo lleva y dice solo «Vía».
     replicaPreset:
       via: ''
   - id: proximo-tren
@@ -102,10 +100,9 @@ photos:
   - id: embajadores-1994
     src: ./embajadores-1994.jpg
     alt: >-
-      Andén subterráneo de Embajadores, iluminado por tubos fluorescentes. Dos
-      hombres posan bajo un cartel colgado del techo; al otro lado de las vías,
-      el andén de enfrente.
-    caption: Embajadores, vía 1, 1994. Es la fotografía más antigua que se conoce del cartel.
+      Un cartel colgado del techo del andén subterráneo de Embajadores, con
+      dos hombres posando debajo.
+    caption: Embajadores, 1994. La fotografía más antigua que se conoce del cartel.
     date: '1994'
     place: Embajadores
     author: Luna
@@ -115,9 +112,9 @@ photos:
   - id: via-libre-1997
     src: ./via-libre-1997.jpg
     alt: >-
-      Cartel de andén visto de cerca, con sus rótulos blancos, el logotipo de
-      Cercanías y la línea flip-dot encendida.
-    caption: El cartel en servicio, tal como lo publicó *Vía Libre* en 1997.
+      Un cartel de andén visto de cerca, con sus rótulos blancos, el logotipo
+      de Cercanías y la línea flip-dot encendida.
+    caption: Estación sin identificar, 1997.
     date: '1997'
     author: Vía Libre
     source: Revista Vía Libre, 1997
@@ -125,9 +122,9 @@ photos:
   - id: mostoles-1997
     src: ./mostoles-1997.jpg
     alt: >-
-      Andén de Móstoles lleno de viajeros junto a un tren de Cercanías, con el
-      cartel encima.
-    caption: Móstoles, 1997. Se ve encendida la fila de LED, que no se conserva en la unidad estudiada.
+      Un cartel sobre el andén de Móstoles, lleno de viajeros, junto a un tren
+      de Cercanías.
+    caption: Móstoles, 1997.
     date: '1997'
     place: Móstoles
     author: Publicación en Facebook
@@ -136,9 +133,8 @@ photos:
   - id: villalba-1997
     src: ./villalba-1997.jpg
     alt: >-
-      Andén de la estación de Villalba con bancos rojos y, a la derecha, un
-      cartel montado sobre un poste.
-    caption: Villalba, 1997, en la variante sobre poste.
+      Un cartel montado sobre un poste en el andén de Villalba.
+    caption: Villalba, 1997. Sobre poste.
     date: '1997'
     place: Villalba
     author: Publicación en Facebook
@@ -147,8 +143,8 @@ photos:
   - id: anuncio-via-libre-1997
     src: ./anuncio-via-libre-1997.jpg
     alt: >-
-      Anuncio de PAGE Ibérica, S.A.: su logotipo, una lista de actividades y la
-      fotografía de un cartel de andén.
+      Un anuncio de PAGE Ibérica, S.A., con su logotipo, una lista de
+      actividades y la fotografía de un cartel de andén.
     caption: Anuncio de PAGE Ibérica en *Vía Libre*, marzo de 1997.
     date: '1997-03'
     author: PAGE Ibérica, S.A.
@@ -157,12 +153,10 @@ photos:
   - id: viajeros-al-tren-1999
     src: ./viajeros-al-tren.jpg
     alt: >-
-      Un cartel de andén colgado bajo una marquesina de chapa, con la línea
-      flip-dot en verde y la fila de LED en rojo encendidas, junto a un reloj
-      redondo de andén.
+      Un cartel de andén colgado bajo una marquesina, con la línea flip-dot y
+      la fila de LED encendidas, junto a un reloj redondo.
     caption: >-
-      La vía 1 de una estación de Cercanías, en «Viajeros al tren», «El tren
-      de todos los días», de RTVE, emitido en 1999.
+      Estación sin identificar, 1999. Con la fila de LED en marcha.
     author: RTVE
     sourceUrl: https://www.rtve.es/play/videos/viajeros-al-tren/tren-todos-dias-06-07-1999-caminero/
     source: RTVE Play, «Viajeros al tren», «El tren de todos los días»
@@ -170,9 +164,9 @@ photos:
   - id: pitis-2026
     src: ./pitis-2026.jpg
     alt: >-
-      Cartel colgado de la marquesina de Pitis. En la vía, un tren de coches
-      azules y amarillos y viajeros en el andén.
-    caption: Pitis, 2026, unos meses antes de su retirada, junto al *Tren de los 80*.
+      Un cartel colgado de la marquesina de Pitis, con un tren en la vía y
+      viajeros en el andén.
+    caption: Pitis, 2026.
     date: '2026'
     place: Pitis
     author: Gonzalo Vázquez Hidalgo
@@ -180,9 +174,8 @@ photos:
   - id: aravaca-2026
     src: ./aravaca-retired.jpg
     alt: >-
-      Un cartel desmontado y apoyado en el suelo del andén de Aravaca, con el
-      cristal suelto.
-    caption: Aravaca, junio de 2026. Ya sin alimentación, sigue mostrando el último destino que recibió.
+      Un cartel desmontado, apoyado en el suelo del andén de Aravaca.
+    caption: Aravaca, junio de 2026. Ya desmontado.
     date: '2026-06'
     place: Aravaca
     author: '@David_82C'
@@ -192,8 +185,8 @@ photos:
     src: ./unidad-preservada.jpg
     alt: >-
       La línea flip-dot, sin el resto del cartel, encendida sobre una
-      estantería de madera.
-    caption: La línea PI-T100-M recuperada para el proyecto de ingeniería inversa, de nuevo en marcha.
+      estantería.
+    caption: La línea PI-T100-M recuperada, de nuevo en marcha.
     author: Oier Lauzirika Zarrabeitia
     ownWork: true
     sourceUrl: https://github.com/oierlauzi/renfe-flipdot-re
@@ -201,8 +194,8 @@ photos:
   - id: cantoblanco-noche-2017
     src: ./cantoblanco-anden-2.jpg
     alt: >-
-      Cartel de andén de Cantoblanco Universidad de noche, colgado de la
-      marquesina, con la fila de LED encendida.
+      Un cartel colgado de la marquesina de Cantoblanco Universidad, de noche,
+      con la fila de LED encendida.
     caption: Cantoblanco Universidad, diciembre de 2017.
     date: '2017-12'
     place: Cantoblanco Universidad
@@ -213,8 +206,8 @@ photos:
   - id: cantoblanco-2023
     src: ./cantoblanco-anden-1.jpg
     alt: >-
-      Andén de Cantoblanco Universidad un día soleado. Bajo la marquesina
-      cuelga un cartel; las vías y el andén se pierden al fondo.
+      Un cartel colgado bajo la marquesina del andén de Cantoblanco
+      Universidad.
     caption: Cantoblanco Universidad, septiembre de 2023.
     date: '2023-09'
     place: Cantoblanco Universidad
@@ -225,9 +218,9 @@ photos:
   - id: el-goloso
     src: ./el-goloso-anden.jpg
     alt: >-
-      Andén de El Goloso a pleno sol: dos carteles sobre postes, con un reloj
-      de estación entre ambos.
-    caption: "El Goloso: un cartel por vía, sobre postes, con el reloj de la estación en medio."
+      Dos carteles sobre postes en el andén de El Goloso, con un reloj de
+      estación entre ambos.
+    caption: El Goloso. Un cartel por vía, con el reloj en medio.
     place: El Goloso
     author: Usuario de Google Maps
     sourceUrl: https://maps.app.goo.gl/8u8ANUAXZNPJ1wGW9
@@ -236,10 +229,9 @@ photos:
   - id: tres-cantos-nieve-2021
     src: ./tres-cantos-anden.jpg
     alt: >-
-      Andén de Tres Cantos cubierto de nieve bajo un cielo despejado: dos
-      carteles sobre postes, con un reloj entre ambos, y edificios de viviendas
-      a la izquierda.
-    caption: Tres Cantos, enero de 2021, tras una gran nevada. También aquí, un cartel por vía con el reloj en medio.
+      Dos carteles sobre postes, con un reloj entre ambos, en el andén nevado
+      de Tres Cantos.
+    caption: Tres Cantos, enero de 2021.
     date: '2021-01'
     place: Tres Cantos
     author: Usuario de Google Maps
@@ -249,10 +241,9 @@ photos:
   - id: delicias-2016
     src: ./delicias-2016.jpg
     alt: >-
-      La estación de Delicias vista desde una pasarela, con un tren de
-      Cercanías en la vía 2 y marquesinas rojas onduladas sobre los andenes.
-      Dos carteles encendidos, uno por andén, con sus filas de LED.
-    caption: "Delicias, marzo de 2016: los carteles de los dos andenes."
+      Dos carteles encendidos, uno en cada andén de Delicias, vistos desde
+      una pasarela, con un tren de Cercanías en la vía.
+    caption: Delicias, marzo de 2016.
     date: '2016-03-05'
     place: Delicias
     author: Malopez 21
@@ -262,9 +253,9 @@ photos:
   - id: cercedilla
     src: ./cercedilla-anden.jpg
     alt: >-
-      Andén de Cercedilla junto a un tren de Cercanías, con un cartel sobre
-      poste y el edificio de la estación al fondo.
-    caption: Cercedilla, octubre de 2022.
+      Un cartel sobre poste en el andén de Cercedilla, junto a un tren de
+      Cercanías.
+    caption: Cercedilla, octubre de 2022. Con «Próximo tren» en la cabecera.
     date: '2022-10'
     place: Cercedilla
     author: Usuario de Google Maps
@@ -274,8 +265,8 @@ photos:
   - id: los-molinos
     src: ./los-molinos-anden.jpg
     alt: >-
-      El andén de Los Molinos junto al edificio de la estación, con un cartel
-      al fondo.
+      Un cartel al fondo del andén de Los Molinos, junto al edificio de la
+      estación.
     caption: Los Molinos, agosto de 2017.
     date: '2017-08'
     place: Los Molinos
@@ -286,8 +277,7 @@ photos:
   - id: collado-mediano
     src: ./collado-mediano-anden.jpg
     alt: >-
-      Un cartel sobre poste en el andén de Collado Mediano, apagado, en un día
-      nublado.
+      Un cartel sobre poste en el andén de Collado Mediano, apagado.
     caption: Collado Mediano, enero de 2020.
     date: '2020-01'
     place: Collado Mediano
@@ -298,8 +288,7 @@ photos:
   - id: galapagar
     src: ./galapagar-anden.jpg
     alt: >-
-      Un cartel sobre poste en el andén de Galapagar-La Navata, un día de cielo
-      despejado.
+      Un cartel sobre poste en el andén de Galapagar-La Navata.
     caption: Galapagar-La Navata.
     place: Galapagar-La Navata
     author: Usuario de Google Maps
@@ -312,7 +301,7 @@ references:
     author: Oier Lauzirika Zarrabeitia
     date: '2026'
     url: https://github.com/oierlauzi/renfe-flipdot-re
-    note: Descripción del equipo, del firmware y del panel a partir de una unidad recuperada. Fuente principal de esta ficha.
+    note: La electrónica, el firmware, el juego de caracteres y el protocolo de una línea PI-T100-M recuperada.
   - title: Teleindicadores de andén electromagnéticos
     publication: Vía Libre
     date: '1997-03'
@@ -321,7 +310,7 @@ references:
     author: RTVE
     date: '1999-07-06'
     url: https://www.rtve.es/play/videos/viajeros-al-tren/tren-todos-dias-06-07-1999-caminero/
-    note: Hacia el minuto 3:18, unos segundos de un cartel en servicio, con la fila de LED en marcha.
+    note: Hacia el minuto 3:18, un cartel en servicio.
 replica:
   id: page-iberica-anden-electromagnetico
   poster:
@@ -332,70 +321,43 @@ replica:
 stage: article
 ---
 
-Es el cartel de andén más extendido de los
-[teleindicadores electromagnéticos de PAGE Ibérica para Renfe Cercanías Madrid](../../familias/page-iberica-electromagneticos-cercanias-madrid/):
-una caja negra colgada sobre el andén, con el destino del próximo tren y los
-minutos que faltan en una línea flip-dot de 16 caracteres y sus paradas en una
-fila de LED debajo. La fotografía más antigua que se conoce es de 1994, en
-Embajadores, el año de la instalación piloto de la línea C-5.
+Cartel de andén de Renfe Cercanías Madrid: una caja negra con el destino del
+próximo tren y los minutos que faltan en una línea
+[flip-dot](../../tecnologias/flip-dot/) de 16 caracteres, y sus paradas en una
+fila de [LED](../../tecnologias/led/) debajo. La etiqueta de la línea es de
+[PAGE Ibérica](../../fabricantes/page-iberica/), y su electrónica, de
+[Telenorma](../../fabricantes/telenorma/). Se instaló desde 1994; a noviembre
+de 2026 solo se sabe de los de Méndez Álvaro en servicio.
 
-De él salieron otros carteles de la familia: una
-[versión con matriz continua](../page-iberica-anden-continuo/) en la misma
-caja, una [sin fila de LED](../page-iberica-anden-sin-led/) y otra
-[de dos vías](../page-iberica-anden-dos-vias/), con dos carteles en una caja.
+Es el más extendido de su
+[familia](../../familias/page-iberica-electromagneticos-cercanias-madrid/),
+que cuenta lo que comparte con los demás. En la misma caja hay una
+[versión con matriz continua](../page-iberica-anden-continuo/), una
+[sin fila de LED](../page-iberica-anden-sin-led/) y otra
+[de dos vías](../page-iberica-anden-dos-vias/).
 
-## Qué muestra
+## Cómo es
 
-En marzo de 1997, José María Navarro, de PAGE Ibérica, lo describía así en
-*Vía Libre*:
+Los rótulos «Vía», «Próxima Llegada» y «min.» son vinilos fijos sobre una
+chapa montada detrás del cristal, y el número de vía, otro vinilo. Entre
+ellos va la línea flip-dot, con un tubo fluorescente que la ilumina de noche,
+y debajo, la fila de LED.
 
-> En los andenes anuncia en un panel, con una línea de excitación
-> electromagnética, qué tren va a llegar y cuántos minutos falta para su
-> detención en la parada, y en otra línea de texto móvil, de diodos,
-> información sobre las estaciones sucesivas donde el tren va a tener las
-> siguientes paradas.
+### La línea flip-dot: PI-T100-M
 
-El cartel es un conjunto de varias piezas, cada una con su papel:
+La designación PI-T100-M no es del cartel entero, sino de la línea flip-dot
+que lleva dentro. La etiqueta de su chasis dice: PAGE Ibérica, S.A., Tres
+Cantos (Madrid); modelo PI-T100-M; función «MAESTRA»; «1 línea de texto.
+Módulos de PLACA MÓVIL de 100 mm».
 
-| Elemento | Contenido |
-| --- | --- |
-| Rótulos fijos | «Vía», «Próxima Llegada» y «min.»: vinilos sobre una chapa metálica montada detrás del cristal |
-| Número de vía | Un vinilo, colocado junto a «Vía» en cada instalación |
-| Línea flip-dot | Destino del próximo tren y minutos que faltan |
-| Fila de LED | Texto móvil con las estaciones en las que para, y avisos |
-| Tubo fluorescente | Ilumina de noche la línea flip-dot, y solo esa línea |
-
-Como «min.» es un rótulo fijo y no está dibujado con puntos, la línea se
-compone con el destino a la izquierda y la cifra empujada al extremo derecho.
-Es una convención de quien enviaba el texto, no algo que el cartel sepa: la
-línea completa de 16 caracteres le llega ya hecha.
-
-Un reportaje de RTVE emitido en 1999, «Viajeros al tren», muestra unos
-segundos uno en servicio, en la vía 1 de una estación que no nombra. Por la
-fila de LED pasan las paradas que le quedan al tren, separadas por comas y
-alguna abreviada, como «P. PIO» por Príncipe Pío. Majadahonda, El Barrial,
-Pozuelo y Aravaca están entre ellas, así que la estación queda antes de
-Majadahonda viniendo hacia Madrid, y no en Pozuelo, aunque el reportaje pasa
-por allí justo antes. En los cuatro segundos del plano, el texto avanza sin
-pausas dos columnas de puntos en cada fotograma del vídeo: unas cincuenta
-columnas, algo más de ocho caracteres, por segundo.
-
-## La línea flip-dot: PI-T100-M
-
-La designación PI-T100-M no corresponde al cartel entero, sino a la línea de
-texto flip-dot que lleva dentro. Así lo dice la etiqueta de su chasis:
-
-| Campo | Valor |
-| --- | --- |
-| Fabricante | PAGE Ibérica, S.A., Tres Cantos (Madrid) |
-| Modelo | PI-T100-M |
-| Función | MAESTRA |
-| Descripción | «1 línea de texto. Módulos de PLACA MÓVIL de 100 mm» |
-
-La línea tiene 16 caracteres de 5 × 7 puntos, 560 en total, con los módulos
-montados por parejas en ocho placas portadoras. Su electrónica y su panel son
-de Telenorma, como se cuenta en la
-[familia](../../familias/page-iberica-electromagneticos-cercanias-madrid/#quién-los-hizo).
+Una unidad se ha recuperado y documentado en el proyecto
+[renfe-flipdot-re](https://github.com/oierlauzi/renfe-flipdot-re). Tiene 16
+caracteres de 5 × 7 puntos, 560 en total, con los módulos montados por
+parejas en ocho placas portadoras. Su electrónica y su panel son de
+Telenorma, como se cuenta en la
+[familia](../../familias/page-iberica-electromagneticos-cercanias-madrid/#quién-los-hizo),
+y su EPROM lleva una pegatina que dice `TELENORMA 18 JUN 96`. La fila de LED
+no forma parte de la línea, y no se conserva en esa unidad.
 
 Sus medidas, tomadas sobre la unidad recuperada:
 
@@ -409,36 +371,37 @@ Sus medidas, tomadas sobre la unidad recuperada:
 | Tubo fluorescente | 150 cm de largo y unos 2,5 cm de diámetro, centrado, con un portalámparas giratorio de unos 1,5 cm en cada extremo |
 | Reflector | 2,5 cm de alto desde la parte inferior y 153 cm de largo: tapa la mitad inferior del tubo y los portalámparas |
 
-A lo ancho, las medidas cuadran: 9 cm de margen, quince caracteres con su
-separación de 9 cm, el último de 8 cm y los 9 cm del «min.» suman 161 cm.
+## Qué muestra
 
-La fila de LED de debajo no forma parte de la línea. No se ha medido, pero
-parece de unos 150 cm de ancho, lo mismo que el tubo.
+En marzo de 1997, José María Navarro, de PAGE Ibérica, lo describía así en
+*Vía Libre*:
 
-La EPROM de la unidad estudiada lleva una pegatina que dice
-`TELENORMA 18 JUN 96`: su firmware se grabó el 18 de junio de 1996. El resto
-de marcas de la unidad coincide en una fabricación de mediados de los
-noventa.
+> En los andenes anuncia en un panel, con una línea de excitación
+> electromagnética, qué tren va a llegar y cuántos minutos falta para su
+> detención en la parada, y en otra línea de texto móvil, de diodos,
+> información sobre las estaciones sucesivas donde el tren va a tener las
+> siguientes paradas.
 
-## Montaje
+Como «min.» es un rótulo fijo, la línea se compone con el destino a la
+izquierda y la cifra empujada al extremo derecho. Según renfe-flipdot-re, es
+una convención de quien enviaba el texto, no algo que el cartel sepa: la
+línea de 16 caracteres le llega ya hecha por su enlace serie RS-422 de 7
+bits.
 
-El montaje variaba según la estación: bajo la marquesina o sobre un poste, y
-en El Goloso y Tres Cantos por parejas, una por vía, con un reloj entre
-ambos. El número de vía era un vinilo que no todas las estaciones
-recibieron, y algunos carteles pasaron toda su vida útil diciendo «Vía» y
-nada más. Algunos, como el de Cercedilla, dicen «Próximo tren» en lugar de
-«Próxima Llegada».
+«Viajeros al tren», de RTVE, muestra en 1999 unos segundos de uno en
+servicio: por la fila de LED pasan sin pausas las paradas que le quedan al
+tren, separadas por comas, a unas cincuenta columnas de puntos por segundo.
 
-## Retirada
+## Dónde y cuándo
 
-El de Pitis seguía en su sitio en 2026, pocos meses antes de su retirada; en
-junio de ese año se fotografió otro ya desmontado en el andén de Aravaca, que
-seguía mostrando el último destino que recibió. A noviembre de 2026, los
-únicos que se sabe que siguen en servicio están en Méndez Álvaro, en la línea
-C-5.
+La fotografía más antigua que se conoce es de 1994, en Embajadores, el año de
+la instalación piloto de la línea C-5; las de Móstoles y Villalba son de
+1997. Cuelga de la marquesina o va sobre un poste, y en El Goloso y Tres
+Cantos, por parejas, uno por vía, con un reloj de estación entre ambos.
 
-Una unidad de la línea PI-T100-M se ha recuperado y documentado en el proyecto
-[renfe-flipdot-re](https://github.com/oierlauzi/renfe-flipdot-re), que describe
-su electrónica, su firmware y el protocolo con el que se le envía texto por su
-enlace RS-422. De su memoria salen los caracteres que usa la réplica de esta
-página.
+El de Pitis se fotografió en servicio en 2026; en junio de ese año se
+fotografió otro ya desmontado en el andén de Aravaca. A noviembre de 2026,
+los únicos que se sabe que siguen en servicio están en Méndez Álvaro, en la
+línea C-5.
+
+Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

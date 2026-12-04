@@ -1,8 +1,8 @@
 ---
 name: Acceso al vestíbulo subterráneo de Chamartín
 summary: >-
-  Dos tableros de salidas de MP Electronics y un reloj Festina en el acceso al
-  vestíbulo subterráneo de Chamartín.
+  Dos tableros de salidas de LED de MP Electronics y un reloj Festina, en el
+  acceso al vestíbulo subterráneo de Chamartín.
 kind: installation
 operators:
   - ref: adif
@@ -57,10 +57,10 @@ photos:
   - id: adif-vestibulo-subterraneo
     src: ./adif-vestibulo-subterraneo.jpg
     alt: >-
-      La entrada al vestíbulo subterráneo, con los tornos de acceso. Encima,
-      el logotipo de adif, dos tableros de salidas, un reloj cuadrado y el
-      nombre de la estación en grandes letras metálicas.
-    caption: El acceso al vestíbulo subterráneo, en una fotografía de Adif.
+      Dos tableros de salidas y un reloj cuadrado sobre la entrada al
+      vestíbulo subterráneo, con el logotipo de ADIF a su izquierda y el
+      nombre de la estación debajo, en grandes letras metálicas.
+    caption: Madrid-Chamartín-Clara Campoamor.
     place: Madrid-Chamartín-Clara Campoamor
     author: Adif Alta Velocidad
     sourceUrl: https://www.adifaltavelocidad.es/documents/34745/2301034/Estaci%C3%B3n+Madrid-Chamart%C3%ADn_nuevo+vest%C3%ADbulo+subterr%C3%A1neo_paneles+y+nombre+de+estaci%C3%B3n_DBM_3745.png/9a3051c8-54a7-733d-0644-207a2c766f10
@@ -70,7 +70,7 @@ references:
   - title: Estación Madrid-Chamartín, nuevo vestíbulo subterráneo, paneles y nombre de estación
     author: Adif Alta Velocidad
     url: https://www.adifaltavelocidad.es/documents/34745/2301034/Estaci%C3%B3n+Madrid-Chamart%C3%ADn_nuevo+vest%C3%ADbulo+subterr%C3%A1neo_paneles+y+nombre+de+estaci%C3%B3n_DBM_3745.png/9a3051c8-54a7-733d-0644-207a2c766f10
-    note: La fotografía de la pared que se reproduce arriba.
+    note: La fotografía de la pared.
 aliases:
   - salidas-vestibulo-subterraneo-chamartin
 # Fuera del sitio de momento; la ficha se conserva entera y su dirección lleva
@@ -79,19 +79,23 @@ published: false
 stage: stub
 ---
 
-En la pared sobre el acceso al nuevo vestíbulo subterráneo de Chamartín
-cuelgan dos [tableros de salidas de MP Electronics](../mp-electronics-adif-teleindicador/),
-uno junto al otro, con los trenes en ámbar y la fila de avisos en rojo; el
-de la derecha sigue con los trenes del de la izquierda. Al lado, un
-[reloj Festina cuadrado](../festina-adif-reloj-cuadrado/).
+Dos [tableros de salidas de MP Electronics](../mp-electronics-adif-teleindicador/)
+y un [reloj Festina cuadrado](../festina-adif-reloj-cuadrado/) en la pared
+sobre el acceso al nuevo vestíbulo subterráneo de Chamartín, de
+[ADIF](../../operadores/adif/).
 
-Debajo van el logotipo de [adif](../../operadores/adif/) y el nombre de la
-estación, «Madrid-Chamartín - Clara Campoamor», en grandes letras de aluminio.
+## Cómo es
+
+Los tableros van uno junto al otro, y el de la derecha sigue con los trenes
+del de la izquierda; a su derecha, el reloj. A la izquierda va el logotipo de
+ADIF y, debajo de todo, el nombre de la estación en grandes letras de
+aluminio.
+
+Las medidas del dibujo son proporciones tomadas de la fotografía, no tamaños
+medidos.
 
 ## Lo que no se sabe
 
 - **Desde cuándo están así.**
-- **Las medidas.** El trazado de la pared se estima a partir de las
-  proporciones de las fotografías; ninguna fuente las da.
 
 Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

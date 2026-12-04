@@ -32,9 +32,9 @@ photos:
   - id: pasarela-atocha
     src: ./pasarela-atocha.jpg
     alt: >-
-      El panel de la pasarela en una pared de hormigón: dos pantallas de
-      letras verdes en una misma caja metálica, con una franja roja debajo.
-    caption: La pasarela de Atocha Cercanías.
+      El panel de la pasarela ante una pared de hormigón, con dos pantallas
+      de letras verdes en una misma caja metálica y una franja roja debajo.
+    caption: Atocha Cercanías, pasarela.
     place: Atocha Cercanías
     author: Oier Lauzirika Zarrabeitia
     ownWork: true
@@ -42,9 +42,9 @@ photos:
   - id: atocha-pasarela
     src: ./atocha-pasarela.jpg
     alt: >-
-      Panel gris colgado del techo de la pasarela, con dos pantallas de cinco
-      líneas, una junto a la otra.
-    caption: La pasarela de Atocha Cercanías.
+      Un panel gris colgado del techo de la pasarela, con dos pantallas de
+      cinco líneas, una junto a la otra.
+    caption: Atocha Cercanías, pasarela.
     place: Atocha Cercanías
     author: Citymapper
     sourceUrl: https://citymapper.com/news/1376/por-que-nadie-entiende-el-cercanias-de-madrid
@@ -56,36 +56,38 @@ replica:
 stage: stub
 ---
 
-Cuelga en la pasarela que cruza sobre las vías de Atocha Cercanías y reúne
-los próximos trenes de toda la estación en dos pantallas gemelas, una junto a
-la otra, dentro de una misma caja metálica gris. Cada pantalla tiene sus
-rótulos impresos, «Vía», «Destino» y «Próximo tren», y cinco líneas de puntos
-flip-dot iluminados por LED, en verde: la vía, el destino y los minutos que
-faltan. Bajo las dos corre una sola fila roja de LED, de siete puntos de
-alto.
+Es el panel de la pasarela que cruza sobre las vías de Atocha Cercanías, de
+[PAGE Ibérica](../../fabricantes/page-iberica/): dos pantallas flip-dot
+iluminadas por LED con los próximos trenes de toda la estación. Sigue en
+servicio. Lo que comparte con los demás carteles de la estación se cuenta
+en su
+[familia](../../familias/page-iberica-electromagneticos-atocha-cercanias/).
 
-Es de la misma generación de caja gris que los
-[teleindicadores de andén](../page-iberica-anden-atocha/) y el
-[de acceso a andén](../page-iberica-acceso-anden-atocha/) de la estación.
+## Cómo es
+
+Son dos pantallas gemelas, una junto a la otra, dentro de una misma caja
+metálica gris. Cada una tiene sus rótulos impresos, «Vía», «Destino» y
+«Próximo tren», y cinco líneas flip-dot iluminadas por LED, en verde. Bajo
+las dos corre una sola fila roja de LED, de siete puntos de alto.
 
 La tipografía es la de los demás
-[carteles de la estación](../../familias/page-iberica-electromagneticos-atocha-cercanias/#la-tipografía-de-las-líneas-flip-dot),
-con los puntos de un trazo. Como en el antiguo [panel del vestíbulo](../../pendientes/#panel-del-vestíbulo-de-atocha-cercanías),
-los minutos se escriben con «min» en minúsculas, aquí pegado a la cifra:
-«2min».
+[carteles de la estación](../../familias/page-iberica-electromagneticos-atocha-cercanias/#la-tipografía-de-las-líneas-flip-dot);
+aquí «min» va pegado a la cifra.
+
+## Qué muestra
+
+En cada línea, la vía, el destino y los minutos que faltan.
+
+## Dónde y cuándo
+
+En enero de 1995 la pasarela tenía otro panel, de varias líneas, que está
+[por documentar](../../pendientes/#panel-de-la-pasarela-de-atocha-cercanías).
 
 ## Lo que no se sabe
 
-- **Qué muestra la franja roja.** No se ve texto en ella en ninguna de las dos fotografías.
-- **El ancho exacto de las líneas.** La réplica supone 126 columnas, con el
-  mismo paso entre puntos que los demás carteles de la estación.
-- **Cómo se reparten los trenes entre las dos pantallas.** La réplica pone
-  los cinco primeros en la de la izquierda y los cinco siguientes en la de la
-  derecha.
-- **Cuándo se instaló.** Probablemente a la vez que los demás
-  [carteles de PAGE de la estación](../../familias/page-iberica-electromagneticos-atocha-cercanias/), que sustituyeron a los de Ikusi
-  después de 1997, el último año en que se fotografiaron los de andén. En
-  enero de 1995 la pasarela tenía otro panel, de varias líneas, que está
-  [por documentar](../../pendientes/#panel-de-la-pasarela-de-atocha-cercanías).
+- **Qué muestra la franja roja.** En ninguna de las dos fotografías se ve
+  texto en ella.
+- **Cómo se reparten los trenes entre las dos pantallas.**
+- **Cuándo se instaló.**
 
-Si tienes más fotografías o datos, [puedes aportarlos](../../contribuir/).
+Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

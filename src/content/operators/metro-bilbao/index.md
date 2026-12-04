@@ -16,8 +16,7 @@ primera fase de la línea 1 se inauguró el 11 de noviembre de 1995, entre
 Bolueta y Plentzia.
 
 Desde entonces sus andenes tienen los
-[teleindicadores de Ikusi](../../familias/ikusi-metro-bilbao/), de cristal
-líquido y con un reloj al lado, y sus vestíbulos, tableros de avisos de la
-misma casa.
+[teleindicadores de Ikusi](../../familias/ikusi-metro-bilbao/), con un reloj
+al lado; sus vestíbulos tienen tableros de avisos de la misma casa.
 
 Fuente: *Vía Libre*, noviembre de 1995.

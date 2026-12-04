@@ -17,13 +17,12 @@ ofrecía sistemas de información al público: teleindicadores electrónicos,
 redes de monitores de televisión, gestión automática de megafonía y
 teleindicadores de destino para trenes.
 
-En los años noventa trabajaba para el ferrocarril, entre otros sectores:
-suministró a Renfe sistemas de información al viajero para Cercanías Madrid,
+Suministró a Renfe sistemas de información al viajero para Cercanías Madrid,
 entre ellos una instalación piloto en la línea C-5 de la que *Vía Libre* dio
 noticia en octubre de 1994.
 
 En un anuncio publicado en *Vía Libre* en marzo de 1997 la empresa enumeraba
-sus actividades, que iban mucho más allá del ferrocarril: sistemas automáticos
+sus actividades: sistemas automáticos
 de información, transmisión multimedia, centralización y control de parámetros
 en coches Talgo, tratamiento de señal, torres de control de tráfico aéreo y
 marítimo, centros de comunicaciones para emergencias, cableados estructurados y

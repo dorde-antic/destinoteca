@@ -61,10 +61,9 @@ photos:
   - id: chamartin-via-1
     src: ./chamartin-via-1.jpg
     alt: >-
-      Un cartel de andén encendido, colgado de dos barras, junto a un tren de
-      coches azules y marrones y viajeros en el andén. Los rostros están
-      pixelados.
-    caption: Madrid Chamartín, vía 1, con el Tren de los 80 detrás.
+      Un cartel de andén encendido, colgado de dos barras, junto a un tren y
+      viajeros con el rostro pixelado.
+    caption: Madrid Chamartín, vía 1.
     place: Madrid Chamartín
     author: Usuario de Google Maps
     sourceUrl: 'https://www.google.com/maps/place/Madrid-Chamart%C3%ADn/@40.4721436,-3.6825397,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgID5qs38pwE!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FANWiy9Q6JZxcbUONxooLIfPMP08kJVzmUKDY79xECfSgfEOS_kA9FpMtCnhSju-nBEYpzAXidgxDDtvxUAlOHpm8ASPeWyWdCZTsuWCWKWOOW1POOkvqiJQUudGs0Z6WRAIfSG2V2YM2Kg%3Dw203-h152-k-no!7i4000!8i3000!4m7!3m6!1s0xd4229157fead1c1:0x29eb160572bb9256!8m2!3d40.4721436!4d-3.6825397!10e5!16s%2Fg%2F120zcmlb'
@@ -76,9 +75,7 @@ photos:
       Un cartel de andén visto desde abajo, de noche, bajo una marquesina
       antigua, con un reloj redondo iluminado colgado encima y rascacielos al
       fondo.
-    caption: >-
-      Madrid Chamartín, vía 12, con un reloj colgado encima, aparte del
-      cartel. Se retiró en 2026.
+    caption: Madrid Chamartín, vía 12, con un reloj colgado encima; se retiró en 2026.
     place: Madrid Chamartín
     author: Usuario de Google Maps
     sourceUrl: 'https://www.google.com/maps/place/Madrid-Chamart%C3%ADn/@40.4723097,-3.6824374,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgIDGip2ShgE!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FANWiy9RSQ5jG9KSdOfziGseb4ldgmxG6-hZmesKuvCP_l8_U1HtDSsNZiHskjXzGtgSybV5FXXMUoRFXDzC6OaonUADlURm5vw_Qs6k8ddb8ZhZamcjiAcTl5uBSFOK-o1Q7kJHweTnA0Q%3Dw203-h270-k-no!7i3024!8i4032!4m7!3m6!1s0xd4229157fead1c1:0x29eb160572bb9256!8m2!3d40.4721436!4d-3.6825397!10e5!16s%2Fg%2F120zcmlb'
@@ -88,10 +85,8 @@ photos:
     src: ./chamartin-vias-18-19.jpg
     alt: >-
       Dos carteles de andén colgados uno junto al otro de una pared, con dos
-      pantallas de vídeo encima; viajeros de espaldas en primer término.
-    caption: >-
-      Madrid Chamartín, vías 18 y 19, con el número a la izquierda en un cartel
-      y a la derecha en el otro. Ya retirados.
+      pantallas de vídeo encima.
+    caption: Madrid Chamartín, vías 18 y 19, uno de cada mano; ya retirados.
     place: Madrid Chamartín
     author: Usuario de Google Maps
     sourceUrl: 'https://www.google.com/maps/place/Madrid-Chamart%C3%ADn/@40.4721436,-3.6825397,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgICXlv3sZQ!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FANWiy9RIQ1lYC6-NCdX8U_tji1y1Y_mFxc8yiUFhaSVGgx0g4qzypynqvPBsFBmKRa1bNCKPwGq5OVzfkMMSa_idpOshA1c8DnA6k5g2GnEWwRRAb9le7L1XJS4g6vdR-cs2T5BHX-Pp%3Dw203-h152-k-no!7i2193!8i1645!4m7!3m6!1s0xd4229157fead1c1:0x29eb160572bb9256!8m2!3d40.4721436!4d-3.6825397!10e5!16s%2Fg%2F120zcmlb'
@@ -103,27 +98,40 @@ replica:
 stage: stub
 ---
 
-Es el cartel que anuncia el próximo tren de una vía en las estaciones de
-[ADIF](../../operadores/adif/). Lo hizo [MP Electronics](../../fabricantes/mp-electronics/)
-con el mismo diseño que sus
-[tableros de salidas y llegadas](../mp-electronics-adif-teleindicador/): caja
-oscura, rótulos impresos en castellano e inglés (y en la lengua cooficial
-donde la hay) y paneles de LED separados, con la misma tipografía.
+Es el cartel de [LED](../../tecnologias/led/) que anuncia el próximo tren de
+una vía en estaciones de [ADIF](../../operadores/adif/). Tiene el mismo diseño
+que los [tableros de salidas y llegadas](../mp-electronics-adif-teleindicador/)
+de [MP Electronics](../../fabricantes/mp-electronics/), y de su
+[versión vertical](../mp-electronics-adif-anden-vertical/) hay una fotografía
+de fábrica de la propia empresa. Se ha fotografiado en Madrid Chamartín. Lo
+que comparte con los demás equipos de la serie se cuenta en la
+[familia](../../familias/mp-electronics-adif/).
 
-Tiene tres filas. En la primera van la hora y el tren; en la segunda, el
-destino; la tercera recorre las paradas o los avisos. Al lado, el número de vía impreso en grande y una franja verde que
-llega de arriba abajo.
+## Cómo es
+
+Una caja oscura con rótulos impresos en castellano e inglés y tres filas de
+paneles de LED separados, con la tipografía de los tableros. Al lado, el
+número de vía impreso en grande y una franja verde que llega de arriba abajo.
 
 Se hace en dos manos: con la vía y la franja a la izquierda de las filas o a
-la derecha. En Madrid Chamartín se ven las dos, y en alguna vía un reloj
-redondo cuelga encima del cartel, aparte de él. Hay también una versión con
-[un reloj Festina a un lado](../mp-electronics-adif-anden-reloj/) y otra
-[con el reloj encima de las filas](../mp-electronics-adif-anden-vertical/).
+la derecha. El número de vía es de trazo fino o, como en la vía 1 de Madrid
+Chamartín, grueso. Hay también una versión con
+[un reloj a un lado](../mp-electronics-adif-anden-reloj/).
+
+## Qué muestra
+
+En la primera fila van la hora y el tren; en la segunda, el destino; la
+tercera recorre las paradas o los avisos.
+
+## Dónde y cuándo
+
+En Madrid Chamartín cuelga de dos barras bajo las marquesinas de los andenes,
+y se ven las dos manos. Los de las vías 12, 18 y 19 ya se han retirado; el de
+la 12, que tenía un reloj redondo colgado encima, aparte del cartel, en 2026.
 
 ## Lo que no se sabe
 
-- **Cuándo se instalaron**, y en qué estaciones.
-- **Qué decide la tercera fila**: cuándo recorre las paradas y cuándo da
-  otros avisos.
+- **Cuándo se instalaron.**
+- **En qué otras estaciones hay o hubo.**
 
 Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

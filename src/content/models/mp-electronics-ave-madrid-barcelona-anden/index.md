@@ -2,8 +2,8 @@
 name: Teleindicador LED de andén con reloj de MP Electronics de la alta velocidad Madrid-Barcelona
 summary: >-
   El cartel de andén de Lleida Pirineus, Camp de Tarragona y Tarragona: hora,
-  tren y destino en tres filas de LED, el número de vía impreso en grande y un reloj
-  de agujas. Llevó primero una cara blanca y después la de adif.
+  tren y destino en tres filas de LED, el número de vía impreso en grande y un
+  reloj de agujas. Llevó primero una cara blanca y después la de ADIF.
 kind: platform-indicator
 technologies:
   - led
@@ -35,7 +35,7 @@ variants:
       cara: white
       esfera: original
   - id: adif
-    name: Cara de adif
+    name: Cara de ADIF
     description: >-
       Oscura, con los rótulos en castellano, catalán e inglés y el número de
       vía en blanco, y el reloj de Festina.
@@ -45,9 +45,8 @@ variants:
   - id: esfera-mp
     name: Con esfera de MP Electronics
     description: >-
-      Con la cara de adif y un reloj con la esfera de la propia MP
-      Electronics, sin números y con su logotipo entero bajo las 12, como el
-      que lleva también el marco (Tarragona).
+      Con la cara de ADIF y un reloj con la esfera de MP Electronics, sin
+      números y con su logotipo, que va también en el marco (Tarragona).
     replicaPreset:
       cara: adif
       esfera: mp
@@ -78,10 +77,10 @@ photos:
   - id: lleida-2006
     src: ./lleida-2006.jpg
     alt: >-
-      Cartel de andén de cara blanca colgado junto a un pilar azul, con tres
-      filas de LED ámbar, el número de vía en azul y un reloj de agujas a la
-      derecha.
-    caption: Lleida Pirineus en 2006, con la cara blanca.
+      Un cartel de andén de cara blanca colgado junto a un pilar azul, con
+      tres filas de LED ámbar, el número de vía en azul y un reloj de agujas a
+      la derecha.
+    caption: Lleida Pirineus, 2006, con la cara blanca.
     date: '2006-12-28'
     place: Lleida Pirineus
     author: Bernat Borràs
@@ -91,9 +90,9 @@ photos:
   - id: lleida-2008
     src: ./lleida-2008.jpg
     alt: >-
-      El mismo cartel con la cara oscura de adif, sobre un andén al que llega
-      un tren de alta velocidad.
-    caption: Lleida Pirineus en 2008, ya con la cara de adif.
+      Un cartel de andén con la cara oscura de ADIF, sobre un andén al que
+      llega un tren de alta velocidad.
+    caption: Lleida Pirineus, 2008, ya con la cara de ADIF.
     date: '2008-01-21'
     place: Lleida Pirineus
     author: Bernat Borràs
@@ -103,9 +102,9 @@ photos:
   - id: lleida-via-2-2008
     src: ./lleida-via-2-2008.jpg
     alt: >-
-      Un tren de alta velocidad parado en la estación; arriba a la derecha,
-      carteles de andén con el reloj a la izquierda.
-    caption: Lleida Pirineus en 2008, carteles con el reloj a la izquierda.
+      Carteles de andén con el reloj a la izquierda, en lo alto de un andén
+      con un tren de alta velocidad parado.
+    caption: Lleida Pirineus, 2008, con el reloj a la izquierda.
     date: '2008-02-23'
     place: Lleida Pirineus
     author: Bernat Borràs
@@ -115,9 +114,9 @@ photos:
   - id: lleida-vias-5-6-2017
     src: ./lleida-vias-5-6-2017.jpg
     alt: >-
-      Un andén cubierto con dos carteles colgados a los lados de un pilar, uno
-      con el reloj a la izquierda y otro con el reloj a la derecha.
-    caption: Lleida Pirineus en 2017, uno de cada mano.
+      Dos carteles de andén colgados a los lados de un pilar, uno con el reloj
+      a la izquierda y otro con el reloj a la derecha.
+    caption: Lleida Pirineus, 2017, uno de cada mano.
     date: '2017-01-18'
     place: Lleida Pirineus
     author: Bernat Borràs
@@ -127,9 +126,9 @@ photos:
   - id: lleida-2023
     src: ./lleida-2023.jpg
     alt: >-
-      Viajeros en un andén bajo un cartel de adif con un reloj Festina a la
-      izquierda, el número de vía y tres filas de LED ámbar.
-    caption: Lleida Pirineus, con la esfera de Festina.
+      Un cartel de andén de ADIF con un reloj Festina a la izquierda, el
+      número de vía y tres filas de LED ámbar, sobre viajeros en un andén.
+    caption: Lleida Pirineus, 2023, con la esfera de Festina.
     date: '2023'
     place: Lleida Pirineus
     author: La Vanguardia
@@ -139,9 +138,9 @@ photos:
   - id: camp-de-tarragona-2021
     src: ./camp-de-tarragona-2021.jpg
     alt: >-
-      Andén de una estación al aire libre; bajo la marquesina cuelga un cartel
-      de adif con el reloj a la derecha y la última fila en rojo.
-    caption: Camp de Tarragona en 2021.
+      Un cartel de andén de ADIF colgado bajo la marquesina de una estación al
+      aire libre, con el reloj a la derecha y la última fila en rojo.
+    caption: Camp de Tarragona, 2021, con la tercera fila en rojo.
     date: '2021-10-01'
     place: Camp de Tarragona
     author: Bernat Borràs
@@ -151,9 +150,9 @@ photos:
   - id: tarragona
     src: ./tarragona.jpg
     alt: >-
-      Bajo una marquesina, un cartel de andén de adif colgado de un pilar, con
+      Un cartel de andén de ADIF colgado de un pilar bajo una marquesina, con
       las filas a la izquierda, el número de vía y un reloj a la derecha.
-    caption: Tarragona, con el reloj de esfera de MP Electronics.
+    caption: Tarragona, con la esfera de MP Electronics.
     place: Tarragona
     author: Usuario de minube
     sourceUrl: https://www.minube.com/rincon/estacion-de-tren-de-tarragona-a94369
@@ -171,45 +170,51 @@ replica:
 stage: stub
 ---
 
-Es el cartel que anuncia el próximo tren de cada vía en Lleida Pirineus y en
-Camp de Tarragona, estaciones de la línea de alta velocidad Madrid-Barcelona;
-también se ha fotografiado en Tarragona, fuera de ella. Lo hizo
-[MP Electronics](../../fabricantes/mp-electronics/), como el
-[tablero de salidas](../mp-electronics-ave-madrid-barcelona-teleindicador/) del
-vestíbulo de Lleida; su placa va en el marco, bajo las filas.
+Es el cartel de [LED](../../tecnologias/led/) con reloj de agujas que anuncia
+el próximo tren de cada vía en Lleida Pirineus y en Camp de Tarragona,
+estaciones de la línea de alta velocidad Madrid-Barcelona; también se ha
+fotografiado en Tarragona, fuera de ella. Lo hizo
+[MP Electronics](../../fabricantes/mp-electronics/), cuya placa va en el
+marco, bajo las filas. Lo que comparte con el
+[tablero de salidas](../mp-electronics-ave-madrid-barcelona-teleindicador/)
+de Lleida se cuenta en la
+[familia](../../familias/mp-electronics-ave-madrid-barcelona/).
 
 ## Cómo es
 
-Tiene tres filas de paneles de LED. En la primera van dos paneles, la hora y el
-tren; en la segunda, el destino; la tercera, del mismo ancho, recorre las
-paradas o da avisos. Encima de cada panel va impreso su rótulo. Al lado de las
-filas, el número de vía, impreso en grande bajo la palabra «Vía», y un reloj
-redondo de agujas, con aro metálico.
+Tiene tres filas de paneles de LED, cada panel con su rótulo impreso encima.
+Al lado de las filas, el número de vía, impreso en grande bajo la palabra
+«Vía», y un reloj redondo de agujas, con aro metálico. Se hace en dos manos:
+con el reloj en el extremo derecho o en el izquierdo.
 
-No es el [cartel de andén de MP Electronics para ADIF](../mp-electronics-adif-anden-reloj/):
+No es el
+[cartel de andén de MP Electronics para ADIF](../mp-electronics-adif-anden-reloj/):
 no lleva la franja verde, el número de vía queda entre las filas y el reloj, y
 la hora y el tren comparten la primera fila.
 
-Se hace en dos manos: con el reloj en el extremo derecho o en el izquierdo. En
-Lleida hay de las dos, a veces en el mismo andén.
+En la fotografía de 2006 tiene la cara blanca, con los rótulos y el número de
+vía en azul; en las de 2008 ya lleva la oscura de ADIF, sobre la misma caja y
+las mismas filas. El reloj, blanco en 2006, lleva después la esfera del
+[reloj Festina de ADIF](../festina-adif-reloj/) o, en uno de Tarragona, la de
+MP Electronics, sin números.
 
-## Las dos caras
+## Qué muestra
 
-En 2006 tenía la cara blanca, con los rótulos y el número de vía en azul; en
-2008 ya llevaba la oscura de adif. La caja, las filas y el reloj son los
-mismos: se cambió la cara. En lugar del reloj blanco de entonces, unos
-carteles llevan ahora el [reloj Festina de ADIF](../festina-adif-reloj/) y
-otros, como uno de Tarragona, uno con la esfera de MP Electronics, sin
-números.
+En la primera fila van dos paneles, la hora y el tren; en la segunda, el
+destino; la tercera, del mismo ancho, recorre las paradas o da avisos. En
+Camp de Tarragona la tercera fila se ha fotografiado en rojo; en Lleida, en
+ámbar.
 
-En Camp de Tarragona la tercera fila se ha fotografiado en rojo; en Lleida,
-en ámbar.
+## Dónde y cuándo
+
+En Lleida Pirineus se ha fotografiado de 2006 a 2023, con carteles de las dos
+manos, a veces en el mismo andén; en Camp de Tarragona, en 2021, bajo la
+marquesina del andén. La fotografía de Tarragona no tiene fecha.
 
 ## Lo que no se sabe
 
-- **Cuándo se instalaron**, y en qué otras estaciones de la línea.
-- **De quién era la esfera blanca** del reloj de los primeros años.
-- **Qué decide la tercera fila**: cuándo recorre las paradas y cuándo da
-  avisos, y cuándo va en rojo.
+- **Cuándo se instalaron.**
+- **En qué otras estaciones de la línea los hubo.**
+- **De quién era la esfera blanca del reloj de los primeros años.**
 
 Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

@@ -1,7 +1,7 @@
 ---
 name: Panel de salidas y llegadas de cristal líquido de Ikusi, aeropuertos de Aena
 summary: >-
-  El panel de salidas y llegadas de muchos aeropuertos de Aena: filas de
+  El panel de salidas y llegadas de varios aeropuertos de Aena: filas de
   módulos de cristal líquido, uno por carácter, bajo una cabecera impresa con
   el pictograma de Aena y los rótulos en castellano, en inglés y, según el
   aeropuerto, en otra lengua.
@@ -25,22 +25,22 @@ status: unknown
 locations:
   - site: es/aeropuerto-de-valencia
     status: unknown
-    note: Salidas, con los rótulos también en valenciano. Fotografiado hacia 2014.
+    note: En una fotografía publicada en 2014.
   - site: es/aeropuerto-de-bilbao
     status: retired
-    note: Con marco de aluminio y los rótulos también en euskera, de dos en dos. Fotografiados en 2010 y en 2015; ya retirados.
+    note: De dos en dos; fotografiados en 2010 y en 2015, y ya retirados.
   - site: es/aeropuerto-de-tenerife-norte
     status: unknown
-    note: Con marco de aluminio y los rótulos también en alemán. Fotografiado en 2012.
+    note: Fotografiado en 2012.
   - site: es/aeropuerto-de-barcelona-el-prat
     status: unknown
-    note: Terminal B, con los rótulos también en catalán.
+    note: Terminal B.
   - site: es/aeropuerto-de-madrid-barajas
     status: unknown
-    note: Terminal T2, con reloj y filete amarillo.
+    note: Terminal T2.
   - site: es/aeropuerto-de-asturias
     status: unknown
-    note: Con reloj y filete amarillo, y «Terminal T1» impreso en la cabecera. Fotografiado en 2018.
+    note: Fotografiado en 2018.
 variants:
   - id: valencia
     name: Valencia
@@ -116,7 +116,8 @@ variants:
     name: Madrid-Barajas, terminal T2
     description: >-
       Con reloj y filete amarillo, «Terminal T2» en la cabecera y al menos 52
-      caracteres por fila. Se ven nueve filas, y puede que tenga más.
+      caracteres por fila. La fotografía deja ver nueve filas, y no el borde
+      de abajo.
     replicaPreset:
       modelo: reloj
       lengua: ''
@@ -143,7 +144,7 @@ photos:
     alt: >-
       Un panel de salidas de doce filas de caracteres amarillos, con la
       cabecera impresa en valenciano, inglés y castellano.
-    caption: Salidas del aeropuerto de Valencia. Publicada en 2014.
+    caption: Aeropuerto de Valencia. Publicada en 2014.
     place: Aeropuerto de Valencia
     author: Valencia Low Cost
     sourceUrl: http://aeropuerto-valencia.es/wp-content/uploads/2014/01/rotterdam01.jpg
@@ -152,9 +153,9 @@ photos:
   - id: bilbao-retrasos
     src: ./bilbao-retrasos.jpg
     alt: >-
-      Una viajera de espaldas mira un panel de salidas de marco de aluminio,
-      de doce filas y con los rótulos también en euskera.
-    caption: Salidas del aeropuerto de Bilbao.
+      Un panel de salidas de marco de aluminio, de doce filas y con los
+      rótulos también en euskera, ante una viajera de espaldas.
+    caption: Aeropuerto de Bilbao.
     place: Aeropuerto de Bilbao
     author: RTVE
     sourceUrl: https://img.rtve.es/n/1997323/?w=1600
@@ -163,9 +164,9 @@ photos:
   - id: bilbao-2015
     src: ./bilbao-2015.jpg
     alt: >-
-      De frente, dos paneles de salidas de doce filas, uno junto al otro, con
-      los rótulos en euskera, inglés y castellano.
-    caption: Dos paneles de salidas de Bilbao, julio de 2015.
+      Dos paneles de salidas de doce filas, uno junto al otro, con los
+      rótulos en euskera, inglés y castellano.
+    caption: Aeropuerto de Bilbao, 2015.
     date: '2015-07'
     place: Aeropuerto de Bilbao
     author: El Mundo
@@ -177,7 +178,7 @@ photos:
     alt: >-
       Dos paneles de salidas de marco de aluminio, uno junto al otro, bajo un
       reloj, sobre el vestíbulo de una terminal.
-    caption: Bilbao, abril de 2010, con muchos vuelos cancelados.
+    caption: Aeropuerto de Bilbao, 2010.
     date: '2010-04'
     place: Aeropuerto de Bilbao
     author: El Mundo
@@ -189,7 +190,7 @@ photos:
     alt: >-
       Un panel de salidas de ocho filas con marco de aluminio y los rótulos
       también en alemán.
-    caption: Tenerife Norte, enero de 2012, tras el cierre de Spanair.
+    caption: Aeropuerto de Tenerife Norte, 2012.
     date: '2012-01'
     place: Aeropuerto de Tenerife Norte
     author: Diario de Avisos
@@ -201,7 +202,7 @@ photos:
     alt: >-
       Paneles de salidas de marco de aluminio, uno junto a otro, colgados del
       techo de una terminal.
-    caption: Un aeropuerto de Canarias, septiembre de 2022.
+    caption: Un aeropuerto de Canarias, 2022.
     date: '2022-09'
     author: Diario de Avisos
     sourceUrl: https://cdn.diariodeavisos.com/wp-content/uploads/2022/09/WhatsApp-Image-2022-09-25-at-12.03.28-PM.jpeg
@@ -210,9 +211,9 @@ photos:
   - id: canarias-llegadas-2023
     src: ./canarias-llegadas-2023.jpg
     alt: >-
-      De cerca y en ángulo, las filas de un panel de llegadas de marco de
-      aluminio, con el logotipo de Ikusi abajo a la derecha.
-    caption: Llegadas en un aeropuerto de Canarias, julio de 2023. Al final de cada fila, los dos módulos sin cristal.
+      Las filas de un panel de llegadas de marco de aluminio, de cerca y en
+      ángulo, con el logotipo de Ikusi abajo a la derecha.
+    caption: Un aeropuerto de Canarias, 2023. Al final de cada fila, los dos módulos sin cristal.
     date: '2023-07'
     author: Diario de Avisos
     sourceUrl: https://cdn.diariodeavisos.com/wp-content/uploads/2023/07/AENA-1-1024x619.jpg
@@ -223,7 +224,7 @@ photos:
     alt: >-
       Un panel de llegadas de diez filas, de marco gris oscuro, con los
       rótulos en alemán, inglés y castellano.
-    caption: Llegadas en un aeropuerto de Canarias.
+    caption: Un aeropuerto de Canarias. Panel de llegadas.
     author: Cadena SER
     sourceUrl: https://cloudfront-eu-central-1.images.arcpublishing.com/prisaradio/NVJM7NNJ6RLRFFHEMFUDTLVY4Q.jpg
     source: Cadena SER
@@ -233,7 +234,7 @@ photos:
     alt: >-
       Un panel de salidas de diez filas, de marco gris oscuro y con el título
       pequeño, junto al borde de otro.
-    caption: Salidas en un aeropuerto de Canarias.
+    caption: Un aeropuerto de Canarias. Panel de salidas con el título pequeño.
     author: elDiario.es
     sourceUrl: https://static.eldiario.es/clip/a8e16716-3b24-46d3-acec-cd2c0bd1369c_twitter-aspect-ratio_default_0.jpg
     source: elDiario.es
@@ -243,7 +244,7 @@ photos:
     alt: >-
       Un panel de salidas de diez filas con «Terminal B» impreso en grande en
       la cabecera y los rótulos también en catalán.
-    caption: Terminal B del aeropuerto de Barcelona-El Prat.
+    caption: Aeropuerto de Barcelona-El Prat, terminal B.
     place: Aeropuerto de Barcelona-El Prat
     author: Depositphotos
     sourceUrl: https://st.depositphotos.com/1003345/3071/i/600/depositphotos_30716961-stock-photo-departures-board-isolated.jpg
@@ -254,7 +255,7 @@ photos:
     alt: >-
       Un panel de salidas de ocho filas, de marco negro con las esquinas
       redondeadas, sobre el rótulo de las puertas de embarque.
-    caption: El panel de esquinas redondeadas, en un aeropuerto que no se conoce.
+    caption: Un aeropuerto que no se conoce. El panel de esquinas redondeadas.
     author: Grupo Joly
     sourceUrl: https://static.grupojoly.com/clip/44b5c85c-6cd7-4a30-b8ce-703b12a768e2_16-9-aspect-ratio_1600w_0.webp
     source: Grupo Joly
@@ -264,7 +265,7 @@ photos:
     alt: >-
       La parte de arriba de un panel de salidas, con el reloj de cristal
       líquido a la izquierda del pictograma y «Terminal T2» en grande.
-    caption: Terminal T2 de Madrid-Barajas. A la izquierda de la cabecera, el reloj.
+    caption: Aeropuerto de Madrid-Barajas, terminal T2. A la izquierda de la cabecera, el reloj.
     place: Aeropuerto de Madrid-Barajas
     author: EFE
     sourceUrl: https://s03.s3c.es/imag/_v0/770x420/b/3/6/panel-salidas-llegadas-aeropuerto-huelga-retraso-770-EFE.jpg
@@ -275,7 +276,7 @@ photos:
     alt: >-
       Un panel de salidas con filete amarillo, encendido pero sin vuelos, en
       el que se ven todos los cristales de cada fila.
-    caption: Asturias, septiembre de 2018. Sin vuelos, se ven todos los módulos; el reloj, arriba a la izquierda, está apagado.
+    caption: Aeropuerto de Asturias, 2018. Sin vuelos y con el reloj apagado.
     date: '2018-09'
     place: Aeropuerto de Asturias
     author: La Voz de Asturias
@@ -287,7 +288,7 @@ photos:
     alt: >-
       Un panel de salidas con filete amarillo y «Terminal T1» en la cabecera,
       visto desde abajo y de lado.
-    caption: Asturias, febrero de 2018.
+    caption: Aeropuerto de Asturias, 2018.
     date: '2018-02'
     place: Aeropuerto de Asturias
     author: RTPA
@@ -305,36 +306,54 @@ replica:
 stage: stub
 ---
 
-Es el panel de salidas y llegadas que [Ikusi](../../fabricantes/ikusi/)
-hizo para los aeropuertos de Aena. Se ha fotografiado en Valencia, Bilbao,
-Barcelona, Madrid-Barajas, Asturias y varios aeropuertos de Canarias, en
-fotografías que van de 2010 a 2023. En noviembre de 1991, según *Vía
-Libre*, Ikusi fue elegida para los sistemas de información al público de
-los aeropuertos de Barcelona y Sevilla, con teleindicadores de cristal
-líquido; no se sabe si eran estos.
+Es un panel de salidas y llegadas de
+[cristal líquido](../../tecnologias/lcd/) de los aeropuertos de Aena, con
+el logotipo de [Ikusi](../../fabricantes/ikusi/) en el marco, abajo a la
+derecha. Se ha fotografiado en Valencia, Bilbao, Barcelona, Madrid-Barajas,
+Asturias y varios aeropuertos de Canarias, entre 2010 y 2023.
 
 ## Cómo es
 
 Arriba va una cabecera impresa: el pictograma de Aena, un avión negro sobre
-un cuadrado amarillo (despegando en las salidas, aterrizando con las ruedas
-fuera en las llegadas), y a su lado el título en dos o tres lenguas. Debajo,
-sobre cada columna, su rótulo en las mismas lenguas y en el mismo orden: la
-del lugar arriba, si la hay, luego el inglés y por último el castellano, en
-amarillo y en negrita.
+un cuadrado amarillo (despegando en las salidas, aterrizando en las
+llegadas), y a su lado el título en dos o tres lenguas. Debajo, sobre cada
+columna, su rótulo en amarillo y en las mismas lenguas: la del lugar arriba,
+si la hay, luego el inglés y por último el castellano.
 
 Cada fila es un carril con módulos encajados, uno por carácter, como en los
 [carteles de andén de Ikusi en Atocha Cercanías](../ikusi-anden-atocha/):
-un bloque de plástico oscuro con su cristal y, encima y debajo del cristal,
-una ranura a lo largo. Cada extremo de la fila acaba en dos módulos iguales
-pero sin cristal. Los caracteres son amarillos, de 7 puntos de ancho por 11
-de alto, con trazos de dos puntos. Los cristales sin carácter brillan
-débilmente, cada uno con su tono: en verde oliva en Bilbao, Valencia,
-Barcelona y Madrid, y entre el ámbar y el gris en Canarias y en Asturias.
+un bloque de plástico oscuro con su cristal y una ranura encima y otra
+debajo. Cada extremo de la fila acaba en dos módulos iguales pero sin
+cristal. Los caracteres son amarillos, de 7 puntos de ancho por 11 de alto,
+con trazos de dos puntos. En casi todos los paneles que dejan contarlos,
+cada fila tiene 51 caracteres.
+
+### Variantes
+
+Se han fotografiado paneles de ocho, de diez y de doce filas. El marco es
+gris oscuro o de aluminio, como en Bilbao y Tenerife Norte; en los de
+aluminio, el símbolo del logotipo de Ikusi es verde. Uno, de un aeropuerto
+que no se conoce, tiene el marco negro y las esquinas redondeadas. El fondo
+de los cristales es verde oliva en Bilbao, Valencia, Barcelona y Madrid, y
+entre el ámbar y el gris en Canarias y en Asturias.
+
+La cabecera lleva, además del castellano y el inglés, el valenciano en
+Valencia, el catalán en Barcelona, el euskera en Bilbao y el alemán en
+Canarias; en Madrid y Asturias, solo castellano e inglés. El pictograma y
+el título se imprimieron en tres tamaños. En Barcelona, tras el título, va
+«Terminal B» en grande.
+
+Los de la terminal T2 de Barajas y los de Asturias son distintos: un filete
+amarillo recorre el marco, la cabecera lleva el nombre de la terminal entre
+el pictograma y el título, y arriba a la izquierda tienen un reloj de cinco
+módulos, como los de las filas pero más grandes. Las filas de Barajas tienen
+al menos 52 caracteres.
+
+## Qué muestra
 
 El panel no tiene columnas propias: cada fila es una sola tira de módulos, y
-entre lo que se escribe en ella queda un módulo en blanco. En casi todos los
-paneles que dejan contarlos, cada fila tiene 51 caracteres. Por eso lo que
-va en cada parte de la fila cambia de un aeropuerto a otro:
+entre lo que se escribe en ella queda un módulo en blanco. Lo que va en cada
+parte de la fila cambia de un aeropuerto a otro:
 
 | Aeropuerto | Columnas |
 | --- | --- |
@@ -343,51 +362,29 @@ va en cada parte de la fila cambia de un aeropuerto a otro:
 | Canarias y Barcelona | Las mismas, con una puerta más corta y más sitio para las observaciones |
 | Madrid-Barajas T2 | Las mismas, con el vuelo más corto y los mostradores de tres cifras |
 
-Las filas de Barajas no caben en 51 caracteres: tienen al menos 52. En el
-panel de esquinas redondeadas, los mostradores se escriben con una *a*
-minúscula entre los dos números, el único carácter en minúscula que se ha
-visto. Las observaciones van rotando entre el castellano, el inglés y la
-otra lengua del panel, si la tiene: en las fotografías se ven unas veces en
-castellano, otras en inglés y, en Canarias, en alemán.
+Las observaciones aparecen, según la fotografía, en castellano, en inglés o,
+en Canarias, en alemán. En el panel de esquinas redondeadas, los mostradores
+se escriben con una *a* minúscula entre los dos números, el único carácter
+en minúscula que se ha visto.
 
-## Variantes
+## Dónde y cuándo
 
-El número de filas cambia de un panel a otro: se han fotografiado de ocho,
-de diez y de doce. El marco es gris oscuro o de
-aluminio, como en Bilbao y Tenerife Norte; en los de aluminio, el símbolo del
-logotipo de Ikusi, abajo a la derecha, es verde. Uno, de un aeropuerto que no
-se conoce, tiene el marco negro y las esquinas redondeadas.
+En las fotografías de Bilbao, de 2010 y 2015, los paneles cuelgan de dos en
+dos, uno junto al otro, y el de la derecha sigue con los vuelos del de la
+izquierda.
 
-La cabecera lleva, además del castellano y el inglés, el valenciano en
-Valencia, el catalán en Barcelona, el euskera en Bilbao y el alemán en
-Canarias; en Madrid y Asturias, solo castellano e inglés. El pictograma y el
-título se imprimieron en tres tamaños. En Barcelona, tras el título, va
-«Terminal B» en grande.
-
-Los de la terminal T2 de Barajas y los de Asturias son de otro modelo: un
-filete amarillo recorre el marco, la cabecera lleva el nombre de la
-terminal entre el pictograma y el título, y arriba a la izquierda tiene un
-reloj de cinco módulos, como los de las filas pero más grandes, en una
-ventana oscura. En las fotografías de Asturias el reloj está apagado. En
-Bilbao los paneles cuelgan de dos en dos, uno junto al otro, y el de la
-derecha sigue con los vuelos del de la izquierda.
+En noviembre de 1991, según *Vía Libre*, Ikusi fue elegida para los sistemas
+de información al público de los aeropuertos de Barcelona y Sevilla, con
+teleindicadores de cristal líquido; no se sabe si eran estos.
 
 ## Lo que no se sabe
 
-- **Cuándo se instalaron**, en qué otros aeropuertos hubo y cuántos quedan:
-  los de Bilbao ya se han retirado, y de los demás no se sabe. Las
-  fotografías van de 2010 a 2023.
-- **Las medidas.** Las fotografías solo dan las proporciones; ningún panel
-  se ha medido.
-- **Cuántos caracteres tienen las filas de Barajas T2**, y cuántas filas los
-  paneles: la fotografía no deja ver los bordes.
-- **Los paneles de llegadas fuera de Canarias**: cómo se reparten sus
-  columnas y qué dicen sus rótulos en valenciano, catalán y euskera. La
-  réplica los deduce de los de salidas y usa las palabras habituales.
-- **Cuánto dura cada lengua en las observaciones**, y qué dicen en
-  valenciano, catalán y euskera, que no se han fotografiado. La réplica
-  cambia cada cinco segundos y usa las palabras habituales.
-- **Qué significa la letra sola** que, en las llegadas fotografiadas en
-  Canarias, va delante de las observaciones.
+- **Cuándo se instalaron, en qué otros aeropuertos los hubo y cuántos
+  quedan.**
+- **En qué aeropuerto está el panel de esquinas redondeadas.**
+- **Cómo eran los paneles de llegadas fuera de Canarias.** No se han
+  fotografiado.
+- **Qué significa la letra sola que va delante de las observaciones.** Se ve
+  en las llegadas fotografiadas en Canarias.
 
-Si tienes más fotografías o datos, [puedes aportarlos](../../contribuir/).
+Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

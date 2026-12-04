@@ -42,9 +42,9 @@ photos:
   - id: chamartin-anos-80
     src: ./chamartin-anos-80.jpg
     alt: >-
-      El vestíbulo de Chamartín con viajeros caminando bajo dos paneles de
-      salidas de largo recorrido que comparten marco y rótulo.
-    caption: Chamartín, años ochenta.
+      Dos paneles de salidas de largo recorrido que comparten marco y rótulo,
+      sobre viajeros que caminan por el vestíbulo de Chamartín.
+    caption: Madrid-Chamartín, años ochenta.
     place: Madrid Chamartín
     author: José Miguel Gómez
     sourceUrl: https://x.com/ger58056/status/2087574002772357238
@@ -53,9 +53,9 @@ photos:
   - id: chamartin-archivo-renfe
     src: ./chamartin-archivo-renfe.jpg
     alt: >-
-      El vestíbulo de Chamartín desde un mostrador de información, con una
-      larga fila de paneles de salidas de paletas en lo alto.
-    caption: Chamartín, años ochenta, en una fotografía del archivo de Renfe.
+      Una larga fila de paneles de salidas de paletas en lo alto del vestíbulo
+      de Chamartín, vista desde un mostrador de información.
+    caption: Madrid-Chamartín, años ochenta.
     place: Madrid Chamartín
     author: Archivo Renfe
     sourceUrl: https://x.com/ger58056/status/1602384737305513986
@@ -64,19 +64,26 @@ photos:
 stage: stub
 ---
 
-Los [paneles de paletas de Solari](../solari-renfe-largo-recorrido/) de las
-salidas de largo recorrido no colgaban sueltos en el vestíbulo de
-Chamartín: iban de dos en dos bajo un mismo marco claro, con el rótulo
+Pares de [paneles de paletas de Solari](../solari-renfe-largo-recorrido/) de
+las salidas de largo recorrido, en el vestíbulo de Chamartín.
+
+## Cómo es
+
+Los paneles iban de dos en dos bajo un mismo marco claro, con el rótulo
 «Salidas largo recorrido» a lo largo de los dos y el nombre del fabricante en
 el borde inferior. El segundo panel de cada par sigue con los trenes del
 primero.
 
-Los pares se sucedían en fila a lo largo del vestíbulo. La réplica
-muestra uno.
+La réplica muestra un par. Las medidas del dibujo son proporciones tomadas de
+las fotografías, no tamaños medidos.
+
+## Dónde y cuándo
+
+En las dos fotografías conocidas los pares se suceden en fila a lo largo del
+vestíbulo, sobre las taquillas y los accesos a las vías.
 
 ## Lo que no se sabe
 
-- **Cuántos pares había**, y si todos eran de salidas de largo recorrido.
-- **Las medidas.** La réplica las estima a partir de las fotografías.
+- **Cuántos pares había y si todos eran de salidas de largo recorrido.**
 
 Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

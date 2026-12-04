@@ -8,28 +8,26 @@ o mira [cómo contribuir](../contribuir/).
 
 ### Tableros de llegadas y salidas de Málaga María Zambrano
 
-Tableros de llegadas de adif con el mismo aspecto que los
-[de MP Electronics](../catalogo/mp-electronics-adif-teleindicador/): cabecera
-verde, siete filas en ámbar con hora, procedencia, tren, vía y observaciones,
-y una fila roja de avisos. Se distinguen porque esa fila de avisos ocupa casi
-todo el ancho del tablero, bajo todas las columnas, en lugar de dejar
-márgenes a los lados. En dos de las fotografías se lee en el marco, abajo a la
-derecha, una placa de «ALBA ELECTRÓNICA». Por los trenes y los avisos (Álora,
-El Chorro-Caminito, Antequera, Ronda) parecen estar en Málaga María Zambrano.
+Tableros de ADIF con el mismo aspecto que los
+[de MP Electronics](../catalogo/mp-electronics-adif-teleindicador/), salvo que
+la fila roja de avisos ocupa casi todo el ancho del tablero. En dos de las
+fotografías se lee en el marco una placa de «ALBA ELECTRÓNICA». La estación se
+deduce de los trenes que anuncian (Álora, Antequera, Ronda) y no está
+comprobada.
 
 Alba Electrónica, S.A. nació en 1986 para hacer sistemas electrónicos de
 información al público y, según la historia que publica en su
 [web](https://www.alba-electronica.com/), en 2010 instaló sus teleindicadores
-en las principales estaciones del AVE. En 2005 se unió al grupo Postigo, y en
-2020 Fixalia compró sus activos.
+en las principales estaciones del AVE.
 
 **Falta:**
 
 - **Fotografías con autor y fuente.** Las que se conocen no los tienen.
-- **Comprobar la estación**, y si hay tableros de Alba en otras.
-- **Cómo distinguirlos de los de [DSTA](#dsta) y de MP Electronics**, más allá
-  de la fila de avisos.
-- **Las fechas**: cuándo se instalaron y si siguen en servicio.
+- **Comprobar la estación.**
+- **Si hay tableros de Alba en otras estaciones.**
+- **Cómo distinguirlos de los de [DSTA](#dsta) y de MP Electronics.** Solo se
+  conoce la diferencia de la fila de avisos.
+- **Cuándo se instalaron y si siguen en servicio.**
 
 ## DSTA
 
@@ -38,19 +36,13 @@ en las principales estaciones del AVE. En 2005 se unió al grupo Postigo, y en
 DSTA, S.L., de Tres Cantos (Madrid), dice en su
 [ficha de Railway Technology](https://www.railway-technology.com/contractors/signal/dsta/)
 que suministra pantallas de información a la operadora ferroviaria nacional
-desde 2003, que la mayoría de los carteles de Cercanías de España los diseña y
-fabrica ella, y que hizo los carteles de andén «para el servicio de
-Cercanías de las principales ciudades». La misma ficha muestra, como suyo, un
-«tablero de vestíbulo» en Sevilla-Santa Justa: una fila de tableros de salidas
-y llegadas de adif con el mismo aspecto que los
-[de MP Electronics](../catalogo/mp-electronics-adif-teleindicador/), en los que
-el producto y el número del tren se escriben juntos («AVE-02170»).
-
-Describe también unos paneles de andén de ocho líneas, las siete primeras en
-ámbar y la octava bicolor, roja y ámbar, con caracteres de 83,5 mm en 11 × 7 o
-5 × 7 puntos. Coincide con el tablero de MP Electronics de este archivo: siete
-filas, una fila de avisos debajo y letras de 11 puntos de alto.
-Según una
+desde 2003 y que diseña y fabrica la mayoría de los carteles de Cercanías de
+España. La ficha muestra, como suyo, un «tablero de vestíbulo» en
+Sevilla-Santa Justa: una fila de tableros de salidas y llegadas de ADIF con el
+mismo aspecto que los
+[de MP Electronics](../catalogo/mp-electronics-adif-teleindicador/). Describe
+también unos paneles de andén de ocho líneas, siete en ámbar y la octava
+bicolor, con caracteres de 83,5 mm en 11 × 7 o 5 × 7 puntos. Según una
 [nota de prensa](https://www.railway-technology.com/contractors/signal/dsta/pressreleases/press2-97/)
 de enero de 2011, DSTA diseñó, fabricó e instaló la información al viajero de
 la estación de Valencia-Joaquín Sorolla, abierta en diciembre de 2010: 55
@@ -59,34 +51,27 @@ vestíbulo, en castellano, inglés y valenciano.
 
 En el acceso a las vías de alta velocidad de Santa Justa se ha leído la placa
 de DSTA en los cuatro tableros que cuelgan sobre los controles de seguridad,
-dos de llegadas y dos de salidas con un reloj Festina cuadrado en medio. Por
-eso no se atribuyen a MP Electronics. Falta una fotografía que recoja la
-placa.
-
-Otros tableros de este diseño que se han fotografiado con placa, como uno de
-Barcelona-Sants, llevan la de MP Electronics, y los de Málaga María Zambrano
-la de [Alba Electrónica](#alba-electrónica). Puede que unas empresas
-fabricaran para otras, o que alguna hiciera la integración.
+dos de llegadas y dos de salidas con un reloj Festina cuadrado en medio; no
+hay fotografía que la recoja. Otros tableros de este diseño fotografiados con
+placa llevan la de MP Electronics, como uno de Barcelona-Sants, o la de
+[Alba Electrónica](#alba-electrónica), como los de Málaga María Zambrano.
 
 **Falta:**
 
-- **Una fotografía de la placa** de los tableros de Sevilla-Santa Justa, y de
+- **Una fotografía de la placa.** De los tableros de Sevilla-Santa Justa y de
   los de Valencia-Joaquín Sorolla.
-- **Qué relación hay entre DSTA, MP Electronics y Alba Electrónica**, y quién
-  hizo cada tablero.
-- **Cómo distinguir sus tableros**, que son casi iguales.
+- **Qué relación hay entre DSTA, MP Electronics y Alba Electrónica.**
+- **Cómo distinguir sus tableros.** Son casi iguales.
 - **Qué carteles de Cercanías son de DSTA.**
 
 ## Ikusi
 
 ### Tablero de salidas de alta velocidad
 
-Un tablero azul titulado «Próximas salidas», con las columnas Tren, Destino,
-Hora y Vía en ocho líneas. Solo anuncia trenes «T.A.V.» y Talgo hacia
-Córdoba, Sevilla, Málaga, Cádiz y Ciudad Real-Puertollano, por las vías 07 a
-09. Los caracteres son del mismo cristal líquido que los
+Un tablero azul de ocho líneas titulado «Próximas salidas», que anuncia trenes
+hacia Andalucía y Ciudad Real y los llama «T.A.V.». Está aquí porque sus
+caracteres de cristal líquido son como los de los
 [carteles de andén de Ikusi de Atocha Cercanías](../catalogo/ikusi-anden-atocha/).
-Debajo hay una tienda Rail-Press.
 
 Fotografías: Docutren,
 [FD_05733](https://archivo.docutren.com/uploads/r/fototeca-2/d/6/8/d68ec69c2aaa8e9cbea6391c3d8c873522671d1b35c0e3aa6707bbe600a9fe32/FD_05733_141.jpg)
@@ -95,20 +80,18 @@ y
 
 **Falta:**
 
-- **El lugar.** Por los trenes podría ser Madrid-Puerta de Atocha, pero no
-  está comprobado.
-- **La fecha.** Que los trenes se llamen «T.A.V.» y no AVE hace pensar en los
-  primeros tiempos de la línea Madrid-Sevilla, pero es una suposición.
-- **El autor de las fotografías** y sus derechos.
+- **El lugar.** Debajo del tablero hay una tienda Rail-Press.
+- **La fecha.**
+- **Confirmar el fabricante.**
+- **El autor de las fotografías y sus derechos.**
 
 ### Tablero del vestíbulo de Atocha Cercanías
 
-En el vestíbulo, entre dos columnas redondas y junto a los tornos de acceso,
-colgaba un tablero «Próximas salidas» de cristal líquido, con dos partes:
-«Cercanías» a la izquierda y «Regionales y Largo Recorrido» a la derecha.
-Tenía unas diez líneas en amarillo y una línea roja debajo. Tiene la misma
-división que el [panel de PAGE Ibérica](#panel-del-vestíbulo-de-atocha-cercanías)
-que estuvo después en el vestíbulo, y puede que este lo sustituyera.
+En el vestíbulo, junto a los tornos de acceso, colgaba un tablero «Próximas
+salidas» de cristal líquido, con dos partes: «Cercanías» a la izquierda y
+«Regionales y Largo Recorrido» a la derecha. La misma división tenía el
+[panel de PAGE Ibérica](#panel-del-vestíbulo-de-atocha-cercanías) del mismo
+vestíbulo.
 
 Fotografía: Docutren,
 [FD_05799](https://archivo.docutren.com/uploads/r/fototeca-2/3/0/7/307bcb5e27b6f43415501cee63d9ffe39414cbac95b63af6f6d1c0e9462d1c30/FD_05799_141.jpg).
@@ -117,7 +100,7 @@ Fotografía: Docutren,
 
 - **Una fotografía de más calidad.** La que se conoce es demasiado pequeña
   para leer el tablero.
-- **El autor de la fotografía** y sus derechos.
+- **El autor de la fotografía y sus derechos.**
 
 ### Panel de la pasarela de Atocha Cercanías
 
@@ -125,43 +108,41 @@ En la fotografía que abre el dossier de Cercanías de *Vía Libre* de enero de
 1995 se ve, al fondo y sobre las vías, un panel ancho de varias líneas de
 caracteres amarillo verdoso: el de la pasarela, antes del
 [panel de PAGE Ibérica](../catalogo/page-iberica-pasarela-atocha/) que hay hoy.
-Por la tecnología y la época, sería de Ikusi, como los carteles de andén de
-entonces.
 
-Un reportaje de RTVE emitido en 1999, «Viajeros al tren», «El tren de todos
-los días», lo muestra de cerca unos segundos, hacia el minuto 18:31, entre
-planos de la pasarela; probablemente es el mismo panel. Se titula «Salidas
-Inmediatas» y tiene cinco líneas en tres grupos de columnas, cada uno con la
-hora, el destino y la vía de un tren: los dos primeros, de Cercanías, y el
-tercero, de regionales y Talgo, con el tipo de tren al final. Los destinos que
-no caben en su sitio van cortados, y dos destinos se juntan con una barra. Los
-caracteres son módulos sueltos de cristal líquido, y los que quedan en blanco
-brillan en un verde apagado, como en los
-[carteles de andén de Ikusi](../catalogo/ikusi-anden-atocha/). En los segundos
-del plano no cambia nada en el panel.
+Un reportaje de RTVE emitido en 1999 muestra de cerca, hacia el minuto 18:31
+y entre planos de la pasarela, un panel titulado «Salidas Inmediatas»: cinco
+líneas en tres grupos de columnas con hora, destino y vía, dos de Cercanías y
+uno de regionales y Talgo. Está aquí porque sus caracteres son módulos sueltos
+de cristal líquido y los que quedan en blanco brillan en un verde apagado,
+como en los [carteles de andén de Ikusi](../catalogo/ikusi-anden-atocha/).
 
-![Un panel oscuro titulado «Salidas Inmediatas», con cinco líneas de caracteres amarillos sobre módulos verdes, y debajo, desenfocadas, las cabezas de la gente.](./pendientes/ikusi-salidas-inmediatas-atocha.jpg)
+![Un panel oscuro con cinco líneas de caracteres amarillos sobre módulos verdes.](./pendientes/ikusi-salidas-inmediatas-atocha.jpg)
 
 Fotograma: RTVE, de [«Viajeros al tren», «El tren de todos los días»](https://www.rtve.es/play/videos/viajeros-al-tren/tren-todos-dias-06-07-1999-caminero/),
 emitido en 1999. Derechos reservados, reproducido con crédito.
 
-**Falta:** saber quién lo fabricó, comprobar que el del reportaje es el de la
-pasarela, verlo entero (el plano deja fuera su extremo izquierdo) y saber
-cuándo se instaló y cuándo se retiró.
+**Falta:**
+
+- **Quién lo fabricó.**
+- **Comprobar que el panel del reportaje es el de la pasarela.**
+- **Verlo entero.** El plano deja fuera su extremo izquierdo.
+- **Cuándo se instaló y cuándo se retiró.**
 
 ### Carteles de andén de Bilbao
 
-En un reportaje de *Vía Libre* de julio y agosto de 2000 sobre las nuevas
-estaciones de Cercanías de Bilbao, la del andén central de Autonomía muestra
-dos carteles colgados del techo, uno a cada lado de un reloj: cada uno con el
-logotipo de Cercanías, «Vía» y su número impresos, el destino y los minutos
-en caracteres amarillos, y una franja roja debajo. Se parecen a los de
-[Ikusi de Atocha Cercanías](../catalogo/ikusi-anden-atocha/), pero la caja es
-distinta, con los bordes redondeados. *Vía Libre* contaba en 1997 que los
+Un reportaje de *Vía Libre* de julio y agosto de 2000 sobre las nuevas
+estaciones de Cercanías de Bilbao muestra, en el andén central de Autonomía,
+dos carteles colgados del techo, uno a cada lado de un reloj, con caracteres
+amarillos y una franja roja debajo. Se parecen a los de
+[Ikusi de Atocha Cercanías](../catalogo/ikusi-anden-atocha/), pero la caja
+tiene los bordes redondeados. *Vía Libre* contaba en 1997 que los
 teleindicadores de Cercanías Bilbao eran de Ikusi.
 
-**Falta:** confirmar el fabricante, fotografías de cerca y en qué otras
-estaciones de Bilbao había.
+**Falta:**
+
+- **Confirmar el fabricante.**
+- **Fotografías de cerca.**
+- **En qué otras estaciones de Bilbao había.**
 
 ### Cartel de andén de dos vías de Euskotren, Derio
 
@@ -169,11 +150,9 @@ Sobre el andén de Derio, entre las vías 1 y 2, colgaba un cartel de dos filas
 de los mismos módulos de cristal líquido que los
 [carteles de andén de Ikusi de Euskotren](../catalogo/ikusi-euskotren-anden/),
 21 caracteres por fila, una fila por vía, con la hora y el destino del
-próximo tren. No tiene placa ni rótulos sobre las filas: las vías van
-impresas en amarillo a los lados, el 1 a la derecha de la fila de arriba con
-una flecha hacia la derecha, y el 2 a la izquierda de la de abajo con una
-flecha hacia la izquierda. Lleva el logotipo de Ikusi abajo, a la derecha. Ya
-no está en servicio.
+próximo tren. No tiene rótulos sobre las filas: el número de cada vía va
+impreso en amarillo a un lado, con una flecha. Lleva el logotipo de Ikusi
+abajo, a la derecha.
 
 Fotografías: Zarateman,
 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Derio_-_Estaci%C3%B3n_de_Euskotren_2.jpg)
@@ -182,84 +161,81 @@ Fotografías: Zarateman,
 
 **Falta:**
 
-- **Más fotografías**, de cerca y de frente.
-- **En qué otras estaciones** hubo carteles como este.
-- **Cuántos módulos en blanco** hay en cada extremo de las filas: en la
-  fotografía de noche parece haber uno.
+- **Más fotografías, de cerca y de frente.**
+- **En qué otras estaciones hubo carteles como este.**
 - **Cuándo se instaló y cuándo se retiró.**
 
 ### Otras estaciones
 
 Según *Vía Libre*, Ikusi instaló sistemas de información al público de Renfe
-en estas estaciones, de las que no se conocen fotografías:
+en Alicante, Zaragoza-El Portillo, Gijón e Irún (marzo de 1992) y, con paneles
+de cristal líquido, en Lorca, Logroño, Cáceres, Mérida y Badajoz (diciembre de
+1994).
 
-- Alicante, Zaragoza-El Portillo, Gijón e Irún (marzo de 1992).
-- Lorca, Logroño, Cáceres, Mérida y Badajoz, con paneles de cristal líquido
-  (diciembre de 1994).
+**Falta:**
 
-**Falta:** fotografías de cualquiera de ellas.
+- **Fotografías de cualquiera de ellas.** No se conoce ninguna.
 
 ## PAGE Ibérica
 
 ### Panel del vestíbulo de Atocha Cercanías
 
-El gran panel del vestíbulo de Atocha Cercanías, colgado sobre las
-taquillas y ya retirado. Reunía en una sola caja gris lo que en otras
-estaciones de la [familia](../familias/page-iberica-electromagneticos-cercanias-madrid/)
-ocupaba varios carteles:
-
-- **Cercanías**, a la izquierda: diez líneas flip-dot con la vía, el destino
-  y los minutos que faltan o la hora, y una fila de LED debajo.
-- **Largo Recorrido y Regionales**, a la derecha: cuatro líneas de salidas y
-  cuatro de llegadas, cada bloque con su propia fila de LED.
-- **En medio**, un reloj y cuatro pantallas de cristal líquido.
-- **Abajo**, una fila de LED que ocupa todo el ancho.
-
-Las líneas flip-dot escriben con la misma tipografía que los
+El gran panel del vestíbulo de Atocha Cercanías, colgado sobre las taquillas
+y ya retirado. Reunía en una sola caja gris lo que en otras estaciones de la
+[familia](../familias/page-iberica-electromagneticos-cercanias-madrid/)
+ocupaba varios carteles: a la izquierda, diez líneas flip-dot de Cercanías; a
+la derecha, cuatro de salidas y cuatro de llegadas de Largo Recorrido y
+Regionales; en medio, un reloj y cuatro pantallas de cristal líquido, y filas
+de LED bajo cada bloque y a todo lo ancho. Las líneas flip-dot escriben con la
+misma tipografía que los
 [teleindicadores de andén](../catalogo/page-iberica-anden-atocha/) de la
-estación, con «min» en minúsculas. Puede que sustituyera al
-[tablero de Ikusi](#tablero-del-vestíbulo-de-atocha-cercanías), que tenía la
-misma división.
+estación.
 
-![Vestíbulo de Atocha Cercanías, con gente pasando delante de las taquillas. Encima, el panel gris, con las líneas de Cercanías a la izquierda, un reloj y cuatro pantallas en el centro, las de Largo Recorrido a la derecha y una fila de LED a todo lo ancho.](./pendientes/page-iberica-vestibulo-atocha.jpg)
+![El panel gris del vestíbulo de Atocha Cercanías sobre las taquillas, con gente pasando por delante.](./pendientes/page-iberica-vestibulo-atocha.jpg)
 
 Fotografía: Gonzalo Vázquez Hidalgo. Derechos reservados, reproducida con
 crédito.
 
 **Falta:**
 
-- **Cuándo se instaló y cuándo se retiró**, y qué lo sustituyó.
-- **Qué mostraban las filas de LED y las pantallas.** En la fotografía, la
-  fila de Cercanías y la de abajo están apagadas, y las pantallas apenas se
-  leen.
-- **Más fotografías**, sobre todo de cerca.
+- **Cuándo se instaló, cuándo se retiró y qué lo sustituyó.**
+- **Qué mostraban las filas de LED y las pantallas.** En la fotografía están
+  apagadas o apenas se leen.
+- **Más fotografías, sobre todo de cerca.**
 
 ### Tablero de llegadas y salidas en castellano y catalán
 
 Un tablero «Próximas llegadas y salidas / Properes arribades i sortides»,
 fotografiado en los anuncios de PAGE Ibérica en *Vía Libre* en 1989. Anuncia
-trenes de Lérida, Cervera, Tarragona y Pobla de Segur, lo que apunta a la
-estación de Lleida. *Trenes Hoy* (n.º 11) cuenta que Lleida estrenó
-teleindicadores automáticos en castellano y catalán.
+trenes de Lérida, Cervera, Tarragona y Pobla de Segur. *Trenes Hoy* (n.º 11)
+cuenta que Lleida estrenó teleindicadores automáticos en castellano y catalán.
 
-**Falta:** confirmar que es Lleida y que es el mismo equipo, y fotografías.
+**Falta:**
+
+- **Confirmar que es Lleida y que es el mismo equipo.**
+- **Fotografías.**
 
 ### Indicador de vía de Cercanías con destino Orduña
 
-En los mismos anuncios de 1989: un indicador de la vía 6, con la salida y la
-llegada, el tipo de tren y la hora («Cercan 20H15»), el destino, «Orduña», y
-una fila roja de texto, con la placa de PAGE Ibérica. Por el destino, es del
-núcleo de Bilbao. *Trenes Hoy* (n.º 3) cuenta que Bilbao-Abando estrenó
-teleindicadores en el vestíbulo y los andenes en 1987.
+Un indicador de vía con la placa de PAGE Ibérica, fotografiado en los mismos
+anuncios de 1989. Anuncia un Cercanías a Orduña, destino del núcleo de Bilbao,
+y lleva una fila roja de texto. *Trenes Hoy* (n.º 3) cuenta que Bilbao-Abando
+estrenó teleindicadores en el vestíbulo y los andenes en 1987.
 
-**Falta:** la estación, y fotografías.
+**Falta:**
+
+- **La estación.**
+- **Fotografías.**
 
 ### Alcázar de San Juan
 
 *Trenes Hoy* (n.º 23) menciona una partida de teleindicadores para la
 estación de Alcázar de San Juan, a cargo de PAGE Ibérica.
 
-**Falta:** leer la noticia completa, y fotografías.
+**Falta:**
+
+- **Leer la noticia completa.**
+- **Fotografías.**
 
 ## Solari
 
@@ -271,120 +247,121 @@ artículo muestra un tablero de paletas «Sortides trajecte llarg» y los doce
 indicadores de vía nuevos, de doble cara, con matriz de puntos
 electromecánicos y una línea de diodos.
 
-**Falta:** fotografías de los equipos y saber cuándo se retiraron.
+**Falta:**
+
+- **Fotografías de los equipos.**
+- **Cuándo se retiraron.**
 
 ### Tablero de llegadas de Rodalies de Barcelona
 
 Un tablero de paletas de llegadas, con las columnas «Tren» y
-«Procedencia / Procedència» y, en la del tren, placas rojas con «Rodalies».
-Sale en un reportaje de RTVE emitido en 1999, «Viajeros al tren», «El tren de
-todos los días», hacia el minuto 23:51, después de unos primeros planos de las
-paletas de una fila cambiando. Por los orígenes de los trenes es de Rodalies
-de Barcelona, pero el reportaje no dice en qué estación está. Por las paletas
-parece de Solari, como los [paneles de Chamartín](../catalogo/solari-renfe-largo-recorrido/),
-pero no está comprobado.
+«Procedencia / Procedència» y placas rojas de «Rodalies». Sale en un reportaje
+de RTVE emitido en 1999, hacia el minuto 23:51, que no dice en qué estación
+está. Unos primeros planos dejan ver el orden de las cuarenta paletas de un
+carácter: el blanco, las cifras, el alfabeto y, al final, «-», «.» y «Ñ». Está
+aquí porque sus paletas se parecen a las de los
+[paneles de Chamartín](../catalogo/solari-renfe-largo-recorrido/).
 
-En los primeros planos se ve, paleta a paleta, el orden de las de un
-carácter: el blanco, las cifras del 1 al 0, el alfabeto sin la Ñ y, al final,
-«-», «.» y «Ñ», cuarenta en total. Las cinco paletas de la fila que se ven
-caen al mismo ritmo, unas nueve por segundo, y cada una se para cuando llega
-a la suya.
+![Un tablero de paletas oscuro de cinco filas, con una placa roja a la izquierda de cada una y nombres en letras blancas a la derecha.](./pendientes/solari-rodalies-procedencia.jpg)
 
-![Un tablero de paletas oscuro con cinco filas: a la izquierda, en cada una, una placa roja con «Rodalies»; a la derecha, los nombres de los orígenes en letras blancas, cortados por el borde del plano.](./pendientes/solari-rodalies-procedencia.jpg)
-
-![Primer plano de las paletas de tres filas de un tablero; las de la fila del medio están cayendo y muestran a la vez la mitad de dos letras.](./pendientes/solari-rodalies-paletas.jpg)
+![Las paletas de tres filas de un tablero, de cerca, con las de la fila del medio cayendo.](./pendientes/solari-rodalies-paletas.jpg)
 
 Fotogramas: RTVE, de [«Viajeros al tren», «El tren de todos los días»](https://www.rtve.es/play/videos/viajeros-al-tren/tren-todos-dias-06-07-1999-caminero/),
 emitido en 1999. Derechos reservados, reproducidos con crédito. El del tablero
-entero está compuesto de 99 fotogramas seguidos.
+entero es un fotograma compuesto.
 
 **Falta:**
 
-- **La estación.** Podría ser Barcelona-Sants, donde Solari tenía el sistema
-  desde 1980 (véase [arriba](#barcelona-sants)), pero es una suposición.
-- **El fabricante.** Que sea de Solari es una suposición.
-- **Fotografías del tablero entero** y saber cuándo se instaló y cuándo se
-  retiró.
+- **La estación.**
+- **Confirmar el fabricante.**
+- **Fotografías del tablero entero.**
+- **Cuándo se instaló y cuándo se retiró.**
 
 ### Relojes de andén de Chamartín
 
 Relojes de paletas, con la hora y los minutos en una caja clara, colgados
-bajo las marquesinas de los andenes de Chamartín, junto a los
-[indicadores de andén de paletas](../catalogo/solari-renfe-anden/).
-Por las paletas parecen de Solari, como los indicadores, pero no está
-comprobado.
+bajo las marquesinas de los andenes de Chamartín. Están aquí porque van junto
+a los [indicadores de andén de paletas](../catalogo/solari-renfe-anden/) de
+Solari.
 
 Fotografías: [Forotrenes](https://www.forotrenes.com/foro/download/file.php?id=66181&mode=view)
 y [Crea Madrid Nuevo Norte](https://creamadridnuevonorte.com/app/uploads/2022/03/expreso-rapide-estrella-puerta-del-sol-estacion-de-chamartin-madrid.jpg).
 
 **Falta:**
 
-- **El fabricante.** Que sean de Solari es una suposición.
-- **Fotografías más cercanas**, de la caja y de las paletas.
-- **Las fechas** de las fotografías, y cuándo se retiraron.
-- **Los autores de las fotografías** y sus derechos.
+- **Confirmar el fabricante.**
+- **Fotografías más cercanas, de la caja y de las paletas.**
+- **Las fechas de las fotografías y cuándo se retiraron.**
+- **Los autores de las fotografías y sus derechos.**
 
 ## Otros
 
 ### León
 
 *Trenes Hoy* (n.º 3) da noticia de teleindicadores electrónicos en la
-estación de León, con indicadores en los andenes. No son los
-[tableros de MP Electronics](../catalogo/mp-electronics-adif-teleindicador/)
-de hoy.
+estación de León, con indicadores en los andenes.
 
-**Falta:** quién los fabricó, y fotografías.
+**Falta:**
+
+- **Quién los fabricó.**
+- **Fotografías.**
 
 ### Indicador de andén de Metrovalencia
 
 Un cartel de andén de Ferrocarrils de la Generalitat Valenciana, colgado
 del techo, con un reloj de LED rojos arriba y, debajo, las columnas «Hores»,
-«Destinació» y «Via» impresas en amarillo. Tiene dos filas de caracteres
-ámbar, con la hora, la vía y el destino de cada tren, y una franja roja
-debajo. Los caracteres parecen discos giratorios, y en la fotografía de
-Reddit varios de los del destino se ven a medio girar; el de la FGV lleva su
-logotipo bajo la franja roja.
+«Destinació» y «Via» impresas en amarillo, dos filas de caracteres ámbar y
+una franja roja. En la fotografía de
+Reddit varios caracteres se ven a medio girar, como si fueran de discos; la de
+Xàtiva deja ver una placa pequeña en una esquina, que no se lee con esa
+resolución.
 
-Fotografías:
-
-- Una [fotografía](https://preview.redd.it/metrovalencia-tanto-cuesta-arreglar-esto-v0-nzip5di3w8uf1.jpeg?width=1080&crop=smart&auto=webp&s=0c147d6508f11f3fe42b72462b02bf3e3ae0547d)
-  de un mensaje de Reddit sobre Metrovalencia, sin estación conocida.
-- Una [fotografía](https://thegfsojourner.com/wp-content/uploads/2023/09/PXL_20230312_072717646-772x1024.jpg)
-  de la entrada «[How to get to Castellón from Valencia](https://thegfsojourner.com/how-to-get-to-castellon-from-valencia/)»
-  del blog The GF Sojourner (septiembre de 2023), tomada en la parada de
-  Xàtiva, en el andén hacia el aeropuerto. Lleva una placa pequeña en la
-  esquina de abajo a la izquierda, que no se lee con esta resolución.
+Fotografías: una de un
+[mensaje de Reddit](https://preview.redd.it/metrovalencia-tanto-cuesta-arreglar-esto-v0-nzip5di3w8uf1.jpeg?width=1080&crop=smart&auto=webp&s=0c147d6508f11f3fe42b72462b02bf3e3ae0547d)
+sobre Metrovalencia, sin estación conocida, y
+[otra](https://thegfsojourner.com/wp-content/uploads/2023/09/PXL_20230312_072717646-772x1024.jpg)
+de la entrada «[How to get to Castellón from Valencia](https://thegfsojourner.com/how-to-get-to-castellon-from-valencia/)»
+del blog The GF Sojourner (septiembre de 2023), tomada en la parada de Xàtiva.
 
 **Falta:**
 
-- **El fabricante.** La placa de la esquina podría decirlo, con una fotografía mejor.
-- **La estación** de la fotografía de Reddit, y en cuántas otras paradas
-  hay carteles como este.
-- **Los autores de las fotografías**, sus fechas y sus derechos. Hasta tenerlos
+- **El fabricante.** Lo diría una fotografía en la que se lea la placa.
+- **La estación de la fotografía de Reddit.**
+- **En qué otras paradas hay carteles como este.**
+- **Los autores de las fotografías, sus fechas y sus derechos.** Hasta tenerlos
   no se incluyen en el archivo.
-- **Más fotografías**, de cerca y de frente, y saber si los discos son
-  electromagnéticos.
+- **Más fotografías, de cerca y de frente.**
+- **Si los discos son electromagnéticos.**
 
 ### Equipo de FGC en un tuit
 
 Un [tuit de @martnmontn](https://x.com/martnmontn/status/2127352453746085933)
 con equipo de información de Ferrocarrils de la Generalitat de Catalunya
-(FGC).
+(FGC). El tuit no se pudo leer al recogerlo.
 
-**Falta:** ver el equipo (el tuit no se pudo leer al recogerlo), la estación,
-el fabricante, y el autor de las fotografías y sus derechos.
+**Falta:**
+
+- **Ver el equipo.**
+- **La estación.**
+- **El fabricante.**
+- **El autor de las fotografías y sus derechos.**
 
 ### Indicador de paletas de Nürnberg Nordbahnhof (Alemania)
 
 En la antigua estación del norte de Núremberg hay, desde 2019, una obra de
 arte de Alexander Laner hecha con un indicador de andén de paletas retirado
-de Deutsche Bahn, colgado de un mástil con su reloj. Su caja, azul y de
-esquinas redondeadas, con el reloj en otra caja igual al lado, se parece mucho
-a la de los [indicadores de cristal líquido de AEG del AVE](../catalogo/aeg-anden-ave/).
-Hay una [fotografía de Mezgrman](https://commons.wikimedia.org/wiki/File:Alexander_Laner_Nordbahnhof.jpg)
-(CC BY-SA 4.0) en Wikimedia Commons, y la ciudad lo describe en su
-[página del proyecto](https://www.nuernberg.de/internet/symposion_urbanum/projekte_su_2019.html).
+de Deutsche Bahn, colgado de un mástil con su reloj; la ciudad lo describe en
+su [página del proyecto](https://www.nuernberg.de/internet/symposion_urbanum/projekte_su_2019.html).
+Su caja, azul y de esquinas redondeadas, con el reloj en otra igual al lado,
+se parece a la de los
+[indicadores de cristal líquido de AEG del AVE](../catalogo/aeg-anden-ave/).
 
-**Falta:** quién hizo el indicador y su caja, cuándo, y dónde estuvo en
-servicio; y si AEG usó la misma caja para pantallas de paletas y de cristal
-líquido.
+Fotografía: Mezgrman,
+[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alexander_Laner_Nordbahnhof.jpg)
+(CC BY-SA 4.0).
+
+**Falta:**
+
+- **Quién hizo el indicador y su caja, y cuándo.**
+- **Dónde estuvo en servicio.**
+- **Si AEG usó la misma caja para pantallas de paletas y de cristal líquido.**

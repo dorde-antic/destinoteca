@@ -1,9 +1,10 @@
 ---
 name: Teleindicador electromagnético de andén de PAGE Ibérica, matriz continua
 summary: >-
-  Versión posterior del cartel de andén de Cercanías Madrid: la misma caja,
-  pero con una matriz flip-dot continua iluminada por LED, una tipografía
-  gruesa y proporcional, y la hora de salida en lugar de los minutos.
+  Otra versión del cartel de andén de Cercanías Madrid: la misma caja, pero
+  con una matriz flip-dot continua iluminada por LED, una tipografía gruesa y
+  proporcional, y la hora de salida en lugar de los minutos. Solo se conoce
+  en Alcalá de Henares.
 kind: platform-indicator
 technologies:
   - flip-dot
@@ -27,14 +28,14 @@ status: retired
 locations:
   - site: es/alcala-de-henares
     status: retired
-    note: El único lugar donde se conoce esta versión. Fotografiados los de las vías 1, 2 y 4; ya retirados.
+    note: Fotografiados los de las vías 1, 2 y 4.
 photos:
   - id: alcala-via-2
     src: ./alcala-via-2.jpg
     alt: >-
-      Cartel colgado de la marquesina de un andén de Alcalá de Henares, con
-      trenes de Cercanías al fondo, anunciando un tren y su hora de salida.
-    caption: Vía 2, Alcalá de Henares.
+      Un cartel encendido, colgado de la marquesina de un andén de Alcalá de
+      Henares, con trenes de Cercanías al fondo.
+    caption: Alcalá de Henares. El cartel de la vía 2.
     place: Alcalá de Henares
     author: Usuario de Google Maps
     sourceUrl: https://maps.app.goo.gl/H5NzRqnCifdzj52T7
@@ -43,9 +44,9 @@ photos:
   - id: alcala-via-1
     src: ./alcala-via-1.jpg
     alt: >-
-      Cartel colgado de la marquesina de un andén, sobre un tren de Cercanías
-      que pasa en primer plano, movido.
-    caption: Vía 1, mayo de 2019.
+      Un cartel colgado de la marquesina de un andén, sobre un tren de
+      Cercanías que pasa.
+    caption: Alcalá de Henares, mayo de 2019. El cartel de la vía 1.
     place: Alcalá de Henares
     author: SER Guadalajara
     sourceUrl: https://cadenaser.com/emisora/2019/05/09/ser_guadalajara/1557400293_287651.html
@@ -54,9 +55,9 @@ photos:
   - id: alcala-via-4
     src: ./alcala-via-4.jpg
     alt: >-
-      Cartel colgado bajo la marquesina de Alcalá de Henares, junto a un reloj
-      de estación, sobre un andén lleno de gente y de personal de seguridad.
-    caption: Vía 4, fuera de servicio tras un accidente.
+      Un cartel colgado bajo la marquesina de Alcalá de Henares, junto a un
+      reloj de estación, sobre un andén lleno de gente.
+    caption: Alcalá de Henares. El cartel de la vía 4, fuera de servicio tras un accidente.
     place: Alcalá de Henares
     author: Dream Alcalá
     sourceUrl: https://www.dream-alcala.com/accidente-tren-la-estacion-renfe-alcala-henares/
@@ -72,38 +73,46 @@ replica:
 stage: stub
 ---
 
-Es una versión posterior del
-[teleindicador de andén](../page-iberica-anden-electromagnetico/) de la misma
-familia, que solo se conoce en Alcalá de Henares, donde ya se ha retirado. Conserva la caja, el logotipo de Cercanías, el vinilo con el número
-de vía y la fila de LED roja de debajo, pero cambia casi todo lo demás.
+Cartel de andén de Renfe Cercanías Madrid con una matriz
+[flip-dot](../../tecnologias/flip-dot/) continua iluminada por
+[LED](../../tecnologias/led/). Es otra versión del
+[teleindicador de andén](../page-iberica-anden-electromagnetico/) de
+[PAGE Ibérica](../../fabricantes/page-iberica/), en su misma caja. Solo se
+conoce en Alcalá de Henares, donde ya se ha
+retirado. Lo que comparte con los demás se cuenta en su
+[familia](../../familias/page-iberica-electromagneticos-cercanias-madrid/).
 
-## Qué cambia
+## Cómo es
 
-| | Versión anterior | Esta versión |
+Conserva del cartel de andén la caja, el logotipo de Cercanías, el vinilo con
+el número de vía y la fila de LED roja de debajo.
+
+| | Cartel de andén | Esta versión |
 | --- | --- | --- |
 | Línea flip-dot | 16 módulos de carácter separados, de 5 × 7 puntos | Una sola matriz continua de 7 filas |
 | Iluminación | Un tubo fluorescente bajo la línea | Un LED en la esquina inferior derecha de cada punto |
 | Tipografía | 5 × 7, de ancho fijo | Gruesa, con trazos de dos puntos, y de ancho variable |
-| A la derecha | Los minutos que faltan, junto a un «min.» fijo | La hora de salida |
 | Rótulos | «Vía», «Próxima Llegada» y «min.» | Solo «Vía» |
 
-## La tipografía
+Las letras tienen entre 4 y 7 puntos de ancho y se separan por una columna en
+blanco. En las fotografías solo aparece parte del abecedario; el resto de las
+letras de la réplica se han dibujado en el mismo estilo.
 
-Las letras tienen entre 4 y 7 puntos de ancho (la I y el 1 son estrechos; la
-D, la M, la S y la V, anchos) y se separan por una columna en blanco. Las que
-aparecen en fotografías (A, C, D, E, G, H, I, J, L, M, N, O, R, S, T y V, los
-dígitos 0, 1 y 2 y los dos puntos) se han copiado punto por punto en la
-réplica; el resto se han dibujado en el mismo estilo y pueden no coincidir con
-las reales.
+## Qué muestra
+
+El destino del próximo tren, a la izquierda, y su hora de salida, a la
+derecha, donde el cartel de andén da los minutos que faltan.
+
+## Dónde y cuándo
+
+Se han fotografiado los de las vías 1, 2 y 4 de Alcalá de Henares, colgados
+de la marquesina; la fotografía de la vía 1 es de mayo de 2019.
 
 ## Lo que no se sabe
 
-- **Cuántas columnas tiene la matriz.** Parece tan ancha como la fila de LED
-  de debajo. La réplica le supone 96 columnas, más o menos el paso de punto
-  de los módulos de la versión anterior a lo largo de ese ancho. Encaja con
-  una de las fotografías, pero en otra el texto ocupa casi toda la matriz, lo
-  que apuntaría a menos columnas.
+- **Cuántas columnas tiene la matriz.** La réplica le supone 96.
 - **Qué mostraba la fila de LED.** Está apagada en todas las fotografías.
-- **Cuándo se instalaron y cuándo se retiraron**, y si hubo más en otras estaciones.
+- **Cuándo se instalaron y cuándo se retiraron.**
+- **Si hubo más en otras estaciones.**
 
-Si tienes más fotografías o datos, [puedes aportarlos](../../contribuir/).
+Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

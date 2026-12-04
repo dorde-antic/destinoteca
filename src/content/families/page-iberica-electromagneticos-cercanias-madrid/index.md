@@ -29,57 +29,75 @@ references:
     note: Apartado de un reportaje sobre la información al viajero en Cercanías, con declaraciones de José María Navarro, de PAGE Ibérica. El mismo dossier da los nueve minutos con que aparece el tren en los carteles.
 ---
 
-Durante treinta años, quien esperaba un tren en muchas estaciones de
-Cercanías de Madrid miraba hacia uno de estos carteles: una caja colgada sobre
-el andén que decía, en puntos flip-dot, adónde iba el próximo tren y cuántos
-minutos faltaban. Los instaló [PAGE Ibérica](../../fabricantes/page-iberica/)
-desde 1994, con electrónica de [Telenorma](../../fabricantes/telenorma/), y se
-retiran a medida que se reforman las estaciones.
+Carteles [flip-dot](../../tecnologias/flip-dot/) de las estaciones de Renfe
+Cercanías Madrid, en los andenes y en los vestíbulos, que dicen adónde va el
+próximo tren y cuántos minutos faltan. Los instaló
+[PAGE Ibérica](../../fabricantes/page-iberica/) desde 1994, y a noviembre de
+2026 solo se sabe de unos pocos en servicio.
+
+## Cómo son
 
 Casi todos comparten el mismo lenguaje: caja negra, rótulos blancos fijos,
 texto en puntos flip-dot de 5 × 7 y una fila de LED roja para el texto que se
-mueve. Los de Atocha Cercanías, de caja gris, son la excepción.
-
-## Los carteles
-
-Se han visto en servicio estos montajes:
+mueve. Se han visto en servicio estos montajes:
 
 - **Cartel de andén de una cara**, con una línea de 16 caracteres y una fila
   de LED debajo. Es el
   [teleindicador de andén](../../catalogo/page-iberica-anden-electromagnetico/),
   el más extendido.
-- **Cartel de andén de matriz continua**, una
-  [versión posterior](../../catalogo/page-iberica-anden-continuo/) con la
-  misma caja, una matriz flip-dot continua iluminada por LED y la hora de
-  salida en lugar de los minutos. Solo se conoce en Alcalá de Henares, ya
-  retirado.
+- **Cartel de andén de matriz continua**,
+  [otra versión](../../catalogo/page-iberica-anden-continuo/) en la misma
+  caja, con una matriz flip-dot continua iluminada por LED y la hora de
+  salida en lugar de los minutos.
 - **Cartel de andén sin fila de LED**, el
-  [mismo cartel reducido a su línea flip-dot](../../catalogo/page-iberica-anden-sin-led/),
-  con los minutos y el «min.» pero sin más rótulos. Visto en Vallecas.
+  [mismo cartel reducido a su línea flip-dot](../../catalogo/page-iberica-anden-sin-led/).
 - **Cartel de andén de dos vías**, con
   [dos carteles en una caja](../../catalogo/page-iberica-anden-dos-vias/), uno
-  encima del otro, cada uno con su vía, su línea flip-dot y su fila de LED.
+  encima del otro.
 - **Cartel de andén de dos caras**, para andenes centrales. Todavía no tiene
-  ficha propia.
+  ficha.
+- **Paneles de vestíbulo**, con líneas de 20 caracteres, una por tren: el de
+  [dos líneas](../../catalogo/page-iberica-vestibulo-2-lineas/) y el de
+  [cuatro líneas](../../catalogo/page-iberica-vestibulo-4-lineas/).
 - **Los carteles de Atocha Cercanías**, de caja gris y con la placa de PAGE
-  bajo la pantalla. Sus líneas flip-dot son matrices continuas iluminadas por
-  LED, con una tipografía de trazo fino: el
-  [teleindicador de andén](../../catalogo/page-iberica-anden-atocha/), con un
-  panel LED bicolor de dos líneas debajo; el de
-  [acceso a andén](../../catalogo/page-iberica-acceso-anden-atocha/), con una
-  fila de LED roja; el [panel de la pasarela](../../catalogo/page-iberica-pasarela-atocha/),
-  con dos pantallas de cinco líneas, y el antiguo panel del vestíbulo, ya
-  retirado, con columnas para Cercanías y para Largo Recorrido y Regionales,
-  que todavía no tiene ficha: está
+  bajo la pantalla, que se cuentan en su
+  [propia familia](../../familias/page-iberica-electromagneticos-atocha-cercanias/).
+  El antiguo panel de su vestíbulo está
   [por documentar](../../pendientes/#panel-del-vestíbulo-de-atocha-cercanías).
-  Sustituyeron a unos [carteles de cristal líquido de Ikusi](../../catalogo/ikusi-anden-atocha/).
-- **Paneles de vestíbulo**, que apilan de dos a cuatro filas de 20 caracteres
-  para anunciar los trenes de toda la estación: el de
-  [dos líneas](../../catalogo/page-iberica-vestibulo-2-lineas/), visto en Tres
-  Cantos y en Delicias, y el de [cuatro líneas](../../catalogo/page-iberica-vestibulo-4-lineas/),
-  visto en Cantoblanco y en Pinar de las Rozas.
 
-## Dónde se instalaron
+De un cartel de andén se ha recuperado una línea flip-dot, que el proyecto
+[renfe-flipdot-re](https://github.com/oierlauzi/renfe-flipdot-re) ha abierto
+y documentado. En ella, cada carácter es un módulo independiente de 5 puntos
+de ancho por 7 de alto, de «placa móvil», como llama su etiqueta a la
+tecnología; la misma etiqueta los da como módulos de 100 mm. La línea no
+tiene luz propia: un tubo fluorescente debajo la alumbra de noche.
+
+## Quién los hizo
+
+En la línea recuperada, la electrónica y el panel flip-dot son de
+[Telenorma](../../fabricantes/telenorma/), de Fráncfort: su logotipo está en
+la placa base y en las placas portadoras del panel, y su etiqueta en la
+memoria EPROM. La placa exterior es de PAGE Ibérica y dice «FABRICADO».
+
+El firmware de esa línea no es un programa hecho a medida para Renfe, sino un
+terminal de visualización genérico, capaz de gobernar trece tipos de panel
+distintos, que se eligen con unos interruptores.
+
+## Cómo funcionaban
+
+Según *Vía Libre*, que describió el sistema en 1996 y 1997, se gobernaba
+desde la sala de pantallas de Madrid-Atocha y, si ese enlace fallaba, desde
+el centro de control de Cercanías o desde el ordenador de cada estación; los
+enlaces iban por cuadretes telefónicos y fibra óptica. Un tren aparecía en
+los carteles cuando faltaban nueve minutos para su llegada, y la megafonía
+automática lo anunciaba cuando faltaba uno.
+
+La línea recuperada no calcula nada. Según renfe-flipdot-re, recibe su texto
+ya compuesto por un enlace serie RS-422 de 7 bits, y es el equipo de aguas
+arriba el que vuelve a enviarlo cada vez que cambia el minuto. Al cambiar el
+texto solo se redibujan los caracteres que han cambiado.
+
+## Dónde y cuándo
 
 La primera noticia es de octubre de 1994. *Vía Libre* contaba entonces que
 los viajeros de la línea C-5 veían ya, en paneles teleindicadores instalados
@@ -97,85 +115,31 @@ En marzo de 1997, según un reportaje de la misma revista, el sistema de PAGE
 Ibérica estaba instalado en las líneas C-5 (Móstoles, Atocha, Fuenlabrada),
 C-8 (Atocha, Villalba) y C-10 (Villalba, Príncipe Pío, Atocha, Chamartín), y
 se estaba instalando en la C-4 (Atocha, Parla) y la C-1 (Tres Cantos, Atocha,
-Alcalá de Henares). Era un sistema de Madrid: en otras ciudades los
-suministradores eran otros, como AEG-Matra en Málaga y Valencia, Electrans en
-Barcelona o Ikusi en Bilbao.
+Alcalá de Henares). Según el mismo reportaje, en otras ciudades los
+suministradores eran otros: AEG-Matra en Málaga y Valencia, Electrans en
+Barcelona e Ikusi en Bilbao.
 
-## Cómo funcionaba
-
-Los datos venían del control de tráfico centralizado, que conoce la posición
-de cada tren por la señalización y enviaba a cada andén lo que le
-correspondía; el corazón del sistema estaba en la sala de pantallas de
-Madrid-Atocha. Si ese enlace fallaba, el sistema podía gobernarse desde el
-centro de control de Cercanías o desde el ordenador instalado en cada
-estación. Los enlaces iban por cuadretes telefónicos y fibra óptica, y todos
-los componentes se describían como comerciales, comprados en el mercado para
-facilitar el mantenimiento.
-
-Un tren aparecía en los carteles cuando faltaban nueve minutos para su
-llegada, y la megafonía automática lo anunciaba cuando faltaba uno.
-
-Los carteles no calculan nada. La línea recuperada de un cartel de andén
-recibe su texto ya compuesto por un enlace serie RS-422, y es el equipo de
-aguas arriba el que vuelve a enviarlo cada vez que cambia el minuto.
-
-## Quién los hizo
-
-PAGE Ibérica firmaba los carteles, pero no los construyó enteros. En la línea
-recuperada de un [cartel de andén](../../catalogo/page-iberica-anden-electromagnetico/),
-la electrónica y el panel flip-dot son de Telenorma, la empresa alemana
-heredera de *Telefonbau und Normalzeit*, de Fráncfort: su logotipo está en la
-placa base y en las placas portadoras del panel, y su etiqueta en la memoria
-EPROM. PAGE Ibérica los integró en un cartel: la caja, el tubo fluorescente y
-la placa exterior. Esa placa dice «FABRICADO», lo que encaja tanto con una
-fabricación bajo licencia como con un montaje alrededor de piezas compradas.
-
-El firmware apunta en la misma dirección. No es un programa hecho a medida
-para RENFE, sino un terminal de visualización genérico, capaz de gobernar
-trece tipos de panel distintos, que se eligen con unos interruptores. Encaja
-con que el ancho de la línea cambie de un miembro a otro de la familia: 16
-caracteres en el cartel de andén y 20 en los paneles de vestíbulo.
-
-## Las líneas flip-dot
-
-Cada carácter es un módulo independiente de 5 puntos de ancho por 7 de alto,
-de «placa móvil», como llama la etiqueta de la línea a la tecnología
-[flip-dot](../../tecnologias/flip-dot/). La etiqueta los da como módulos de
-100 mm; en la línea del cartel de andén que se ha medido, cada carácter se ve
-por un hueco de 8 cm de ancho por 11 cm de alto en la chapa de la cara, que
-está inclinada, y el módulo de detrás es unos milímetros menor. Al cambiar
-el texto solo se redibujan los caracteres que han cambiado.
-
-La línea se lee con luz natural sin iluminación propia. Un tubo fluorescente
-debajo de cada línea la alumbra de noche, y por eso las líneas de los paneles
-de vestíbulo están tan separadas.
+A noviembre de 2026, los únicos que se sabe que siguen en servicio son los
+carteles de andén de Méndez Álvaro y los de caja gris de Atocha Cercanías.
 
 ## Curiosidades
 
-**Los corazones.** Hacia el final los carteles fallaban a menudo, sobre todo en
-las comunicaciones: caracteres perdidos o equivocados eran una imagen corriente
-en el andén. Un fallo era especialmente reconocible: un corazón en mitad del
-destino. El juego de caracteres tiene un corazón en la posición `0x03`, y
-`0x03` es también el byte con el que el firmware marca el final del mensaje.
+**El corazón.** Según renfe-flipdot-re, el juego de caracteres de la línea
+tiene un corazón en la posición `0x03`, y `0x03` es también el byte con el
+que el firmware marca el final del mensaje.
 
 **La eñe duplicada.** El juego de caracteres es el CP437 de los primeros PC,
-con un cambio pensado para enlaces serie de 7 bits. En CP437 la `ñ` y la `Ñ`
-están en las posiciones `0xA4` y `0xA5`. Un enlace de 7 bits no transmite el
-bit más significativo, así que esos dos códigos llegan convertidos en `0x24` y
-`0x25`, que en CP437 son `$` y `%`. Para que la eñe se lea bien también en ese
-caso, la línea tiene dibujadas una `ñ` y una `Ñ` en esas dos posiciones, en
-lugar de `$` y `%`, además de las que ya tiene en su sitio. La fila de LED del
-[panel de cuatro líneas de Pinar de las Rozas](../../catalogo/page-iberica-vestibulo-4-lineas/#la-eñe-que-sale-como-q)
-no tenía ese arreglo, y allí la eñe salía como una Q.
+con un cambio pensado para el enlace serie de 7 bits. En CP437 la `ñ` y la `Ñ`
+están en las posiciones `0xA4` y `0xA5`; un enlace de 7 bits no transmite el
+bit más significativo, y esos códigos llegan convertidos en `0x24` y `0x25`,
+que en CP437 son `$` y `%`. Para que la eñe se lea bien también así, la
+línea tiene dibujadas una `ñ` y una `Ñ` en esas dos posiciones, además de
+las que ya tiene en su sitio. En la fila de LED del
+[panel de cuatro líneas de Pinar de las Rozas](../../catalogo/page-iberica-vestibulo-4-lineas/#la-eñe-que-sale-como-q),
+en cambio, se ha visto una eñe convertida en Q.
 
-**El último mensaje.** Los puntos flip-dot son mecánicos y conservan su
-posición sin corriente. Un cartel desmontado sigue mostrando el último destino
-que recibió.
+**El último mensaje.** Los puntos flip-dot conservan su posición sin
+corriente: en junio de 2026 se fotografió en Aravaca un cartel desmontado
+que seguía mostrando su último destino.
 
-## Retirada
-
-Los carteles se desmontan a medida que se reforman las estaciones. A noviembre
-de 2026, los únicos que se sabe que siguen en servicio son los carteles de
-andén de Méndez Álvaro y los de caja gris de Atocha Cercanías.
-
-Si tienes fotografías o documentación de cualquiera de ellos, [puedes aportarlas](../../contribuir/).
+Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).
