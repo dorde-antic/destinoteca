@@ -333,11 +333,11 @@ del blog The GF Sojourner (septiembre de 2023), tomada en la parada de Xàtiva.
 - **Más fotografías, de cerca y de frente.**
 - **Si los discos son electromagnéticos.**
 
-### Equipo de FGC en un tuit
+### Equipo de FGV en un tuit
 
 Un [tuit de @martnmontn](https://x.com/martnmontn/status/2127352453746085933)
-con equipo de información de Ferrocarrils de la Generalitat de Catalunya
-(FGC). El tuit no se pudo leer al recogerlo.
+con equipo de información de Ferrocarrils de la Generalitat Valenciana
+(FGV). El tuit no se pudo leer al recogerlo.
 
 **Falta:**
 
