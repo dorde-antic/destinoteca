@@ -172,9 +172,17 @@ en Alicante, Zaragoza-El Portillo, Gijón e Irún (marzo de 1992) y, con paneles
 de cristal líquido, en Lorca, Logroño, Cáceres, Mérida y Badajoz (diciembre de
 1994).
 
+Para Zaragoza-El Portillo hay una posible fotografía en la
+[Fototeca de Docutren](https://archivo.docutren.com/uploads/r/fototeca-2/a/f/3/af35000579dd22549ca18b0acff17c598195f6791ed315b7ae4f22017958d3b3/FD_05804_141.jpg)
+(referencia FD_05804_141): un panel de salidas y llegadas de cristal líquido de
+caracteres sueltos, como el de AENA. Podría ser el sistema de Ikusi que cita
+*Vía Libre*, pero nada en la imagen lo confirma.
+
 **Falta:**
 
-- **Fotografías de cualquiera de ellas.** No se conoce ninguna.
+- **Confirmar que el panel de Zaragoza-El Portillo es de Ikusi**, y el autor,
+  la fecha y la licencia de la fotografía de Docutren.
+- **Fotografías de las demás estaciones.** No se conoce ninguna.
 
 ## PAGE Ibérica
 
