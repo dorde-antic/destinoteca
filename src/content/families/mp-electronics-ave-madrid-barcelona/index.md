@@ -1,9 +1,9 @@
 ---
 name: Indicadores LED de MP Electronics de la alta velocidad Madrid-Barcelona
 summary: >-
-  El tablero de salidas y el cartel de andén con reloj de las estaciones de la
-  línea de alta velocidad Madrid-Barcelona, como Lleida Pirineus: primero con
-  una cara blanca y rótulos azules, y después con la de adif.
+  El tablero de salidas y el cartel de andén con reloj, de LED, de estaciones
+  de la línea de alta velocidad Madrid-Barcelona, como Lleida Pirineus:
+  primero con una cara blanca y rótulos azules, y después con la de ADIF.
 manufacturers:
   - mp-electronics
 cover: mp-electronics-ave-madrid-barcelona-teleindicador
@@ -19,18 +19,14 @@ references:
     note: La apertura del tramo de Madrid a Lleida, en 2003.
 ---
 
-Los dos equipos se han fotografiado sobre todo en Lleida Pirineus, una de las
-estaciones de la línea de alta velocidad Madrid-Barcelona, y los carteles de
-andén también en Camp de Tarragona y, fuera de la línea, en Tarragona. Los
-hizo
+Son el tablero de salidas y el cartel de andén con reloj, de
+[LED](../../tecnologias/led/), de estaciones de la línea de alta velocidad
+Madrid-Barcelona. Los hizo
 [MP Electronics](../../fabricantes/mp-electronics/), cuya placa llevan en el
-marco.
+marco. No son de la serie [de MP Electronics para ADIF](../mp-electronics-adif/),
+aunque más tarde recibieran su cara.
 
-La línea llegó a Lleida en 2003, dos años antes de que se creara
-[ADIF](../../operadores/adif/), y en las primeras fotografías estos equipos
-todavía no llevan nada de ADIF. No son de la serie
-[de MP Electronics para ADIF](../mp-electronics-adif/), aunque más tarde
-recibieran su cara.
+## Cómo son
 
 - **El [tablero de salidas](../../catalogo/mp-electronics-ave-madrid-barcelona-teleindicador/)**:
   siete filas de paneles de LED, una fila de avisos y un reloj digital en la
@@ -38,32 +34,36 @@ recibieran su cara.
 - **El [cartel de andén](../../catalogo/mp-electronics-ave-madrid-barcelona-anden/)**:
   tres filas de LED, el número de vía impreso y un reloj de agujas.
 
-Se parecen a los de MP Electronics para ADIF, pero no son iguales: en el
-tablero, la columna del tren es mucho más estrecha, y el cartel de andén no
-lleva la franja verde y tiene las filas de otra manera.
+Se distinguen de los de MP Electronics para ADIF en que la columna del tren
+del tablero es mucho más estrecha y en que el cartel de andén no lleva la
+franja verde.
 
-## Dos caras
+Han tenido dos caras. La primera es blanca, con los rótulos impresos en azul,
+en una letra con remates, y el catalán delante del castellano: «Sortides /
+Salidas». La segunda es la de ADIF: oscura, con la cabecera verde y el
+logotipo de ADIF en el tablero, y los rótulos en castellano, catalán e inglés.
+El marco, el reloj de la cabecera, los paneles y la placa del marco son los
+mismos en las fotografías de una y de otra: se cambió la cara.
 
-En las primeras fotografías, de 2005 y 2006, los equipos tienen la cara
-blanca, con los rótulos impresos en azul, en una letra con remates, y el
-catalán delante del castellano: «Sortides / Salidas». Los paneles de LED, el
-reloj y el marco son los mismos que llevan después.
+## Dónde y cuándo
 
-En 2008 los carteles de andén ya tenían la cara oscura de adif, y en 2009 el
-tablero de Lleida tenía la cabecera verde con el logotipo de adif y los
-rótulos en castellano, catalán e inglés. No es un equipo nuevo: el marco, el
-reloj de la cabecera, el tamaño y el sitio de cada panel, y hasta la placa
-pequeña del marco, abajo a la derecha, son los mismos. Se cambió la cara.
+Los dos se han fotografiado sobre todo en Lleida Pirineus, y los carteles de
+andén también en Camp de Tarragona y, fuera de la línea, en Tarragona.
 
-El cambio de dueño se lee también en las filas de avisos: en 2005 el tablero
-de Lleida decía «Renfe les desea» y en 2006, con la misma cara blanca, «Adif
-les desea».
+La línea llegó a Lleida en 2003, dos años antes de que se creara
+[ADIF](../../operadores/adif/). Las primeras fotografías de estos equipos, de
+2005 y 2006, los muestran con la cara blanca y sin nada de ADIF; en las de
+2008 los carteles de andén ya tienen la cara de ADIF, y en la de 2009, el
+tablero de Lleida.
+
+El cambio de dueño se lee también en la fila de avisos del tablero de Lleida:
+en la fotografía de 2005 saluda en nombre de Renfe y en la de 2006, con la
+misma cara blanca, en el de ADIF.
 
 ## Lo que no se sabe
 
-- **Cuándo se instalaron.** Las primeras fotografías son de 2005; puede que
-  estuvieran desde la apertura de la línea, en 2003.
-- **Cuándo se cambió la cara**, entre 2006 y 2008, y quién lo hizo.
-- **En qué otras estaciones** de la línea los hubo.
+- **Cuándo se instalaron.** Las primeras fotografías son de 2005.
+- **Cuándo se cambió la cara, entre 2006 y 2008, y quién lo hizo.**
+- **En qué otras estaciones de la línea los hubo.**
 
 Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

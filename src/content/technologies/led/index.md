@@ -16,6 +16,5 @@ instante, lo que permite desplazar un texto más largo que el propio panel. A
 cambio emiten luz en lugar de reflejarla: se leen bien de noche, pero a pleno
 sol pierden contraste, y necesitan alimentación continua para mostrar algo.
 
-Muchas matrices antiguas son de un solo color. En algunos equipos conviven
-con otra tecnología: una línea principal mecánica para el dato fijo y una fila
-de LED para el texto móvil.
+En algunos equipos conviven con otra tecnología: una línea principal
+mecánica para el dato fijo y una fila de LED para el texto móvil.

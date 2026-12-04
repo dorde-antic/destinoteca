@@ -36,8 +36,8 @@ photos:
   - id: europa-press-2024
     src: ./europa-press-2024.jpg
     alt: >-
-      Tablero negro encendido, colgado del techo.
-    caption: En 2024.
+      Un tablero negro encendido, colgado del techo.
+    caption: '2024.'
     date: '2024-08'
     author: Europa Press
     sourceUrl: https://s10.s3c.es/imag/_v0/1920x1048/c/d/8/fotonoticia_20240801093101_1920.jpg
@@ -46,8 +46,8 @@ photos:
   - id: nortexpres-2023
     src: ./nortexpres-2023.jpg
     alt: >-
-      Vestíbulo bajo una bóveda; arriba, el tablero encendido.
-    caption: Con el logotipo de Ikusi abajo, a la derecha.
+      Un tablero encendido en lo alto de un vestíbulo abovedado.
+    caption: '2023, con el logotipo de Ikusi abajo, a la derecha.'
     date: '2023-01'
     author: Nortexpres
     sourceUrl: https://nortexpres.com/wp-content/uploads/2023/01/metro-bilbao.jpg
@@ -56,8 +56,8 @@ photos:
   - id: europa-press-2023
     src: ./europa-press-2023.jpg
     alt: >-
-      Tablero encendido colgado de un techo abovedado.
-    caption: La tercera fila, mientras corre.
+      Un tablero encendido colgado de un techo abovedado.
+    caption: '2023, con el texto de la tercera fila corriendo.'
     date: '2023-05'
     author: Europa Press
     sourceUrl: https://rpopular.mediasector.es/estaticos/2023/05/19102240/fotonoticia_20230519100836_1920-e1684484574205-870x490.jpg
@@ -66,8 +66,8 @@ photos:
   - id: navilens-vestibulo
     src: ./navilens-vestibulo.jpg
     alt: >-
-      Vestíbulo con tornos de acceso; sobre ellos, el tablero y el código
-      NaviLens.
+      Un tablero y un código NaviLens colgados sobre los tornos de un
+      vestíbulo.
     caption: Con el código NaviLens a su izquierda.
     author: NaviLens
     sourceUrl: https://www.navilens.com/assets/vestibulo-deustu-ariz-CtzGzMj6.jpg
@@ -76,7 +76,7 @@ photos:
   - id: deia-vestibulo
     src: ./deia-vestibulo.jpg
     alt: >-
-      Vestíbulo con tornos de acceso; arriba, el tablero encendido.
+      Un tablero encendido sobre los tornos de un vestíbulo.
     caption: Sobre los tornos de un vestíbulo.
     author: Deia
     sourceUrl: https://estaticosgn-cdn.deia.eus/clip/826293d5-a205-44f9-9a93-15eb9f3a86e3_16-9-aspect-ratio_default_0_x932y673.jpg
@@ -92,26 +92,37 @@ replica:
 stage: stub
 ---
 
-Cuelga en los vestíbulos de [Metro Bilbao](../../operadores/metro-bilbao/),
-sobre los tornos. Tiene tres filas de 35 caracteres de cristal líquido de
-[Ikusi](../../fabricantes/ikusi/), como los del
-[cartel de andén](../ikusi-metro-bilbao-anden/), y el logotipo de Ikusi en la
-caja.
+Es el tablero de avisos de los vestíbulos de
+[Metro Bilbao](../../operadores/metro-bilbao/): tres filas de caracteres de
+[cristal líquido](../../tecnologias/lcd/) de
+[Ikusi](../../fabricantes/ikusi/), cuyo logotipo lleva en la caja. Las
+fotografías fechadas que se conocen son de 2023 y 2024. Lo que comparte con
+el cartel de andén se cuenta en la
+[familia](../../familias/ikusi-metro-bilbao/).
+
+## Cómo es
+
+Tiene tres filas de 35 caracteres, como los del
+[cartel de andén](../ikusi-metro-bilbao-anden/). A un lado lleva un código
+NaviLens.
+
+## Qué muestra
 
 No anuncia trenes, sino avisos para toda la red, en euskera en la primera
 fila y en castellano en la segunda. Un texto que no cabe corre por la
-tercera, de carácter en carácter.
+tercera, de carácter en carácter. El código NaviLens lee el aviso en voz
+alta con el teléfono.
 
-Desde mayo de 2024 tiene a un lado un código NaviLens, que sirve para leer el
-aviso en voz alta mediante un teléfono móvil.
+## Dónde y cuándo
+
+Cuelga sobre los tornos de acceso. En 1996 *Vía Libre* no lo contaba entre
+los paneles del metro. El código NaviLens lo tiene desde mayo de 2024.
 
 ## Lo que no se sabe
 
-- **Desde cuándo están.** Las fotografías que se conocen son de 2023 y 2024,
-  y en 1996 *Vía Libre* no los contaba entre los paneles del metro.
+- **Desde cuándo están.**
 - **Qué muestra cuando no hay avisos.**
 - **Cuántos hay.**
-- **Las medidas.** Las proporciones de la réplica se estiman en fotografías
-  tomadas desde abajo.
+- **Las medidas.**
 
 Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

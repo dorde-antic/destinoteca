@@ -1,9 +1,8 @@
 ---
 name: Tableros de alta velocidad de Sevilla-Santa Justa
 summary: >-
-  Dos tableros de llegadas y dos de salidas con placa de DSTA, con un reloj
-  Festina en medio, sobre el acceso a las vías de alta velocidad de
-  Sevilla-Santa Justa.
+  Dos tableros de llegadas y dos de salidas de LED, con un reloj Festina en
+  medio, sobre el acceso a las vías de alta velocidad de Sevilla-Santa Justa.
 kind: installation
 technologies:
   - led
@@ -55,9 +54,9 @@ photos:
   - id: reloj-cuatro-tableros-2026
     src: ./reloj-cuatro-tableros-2026.jpg
     alt: >-
-      El acceso a las vías de alta velocidad, con controles de seguridad.
-      Encima, dos tableros a cada lado de un reloj Festina cuadrado.
-    caption: Enero de 2026.
+      Dos tableros a cada lado de un reloj cuadrado, sobre el acceso a las
+      vías de alta velocidad y sus controles de seguridad.
+    caption: Sevilla-Santa Justa, 2026.
     date: '2026-01-20'
     place: Sevilla-Santa Justa
     author: Agent Travel
@@ -72,31 +71,37 @@ published: false
 stage: stub
 ---
 
-Sobre el acceso a las vías de alta velocidad de Santa Justa cuelgan cuatro
-tableros de LED de adif: los de llegadas a la izquierda y los de salidas a la
-derecha. En cada lado, el de abajo sigue con los trenes del de arriba. Sus
-cabeceras nombran el servicio, «Alta velocidad».
+Cuatro tableros de [LED](../../tecnologias/led/) de ADIF y un
+[reloj Festina cuadrado](../festina-adif-reloj-cuadrado/) sobre el acceso a
+las vías de alta velocidad de Sevilla-Santa Justa.
 
-Tienen el aspecto del
+Los tableros tienen el aspecto del
 [panel LED de MP Electronics para ADIF](../mp-electronics-adif-teleindicador/),
-pero llevan placa de [DSTA](../../pendientes/#dsta), de Tres Cantos, que
-presenta como suyos tableros de vestíbulo de esta estación. DSTA todavía no
-tiene ficha en el archivo, así que estos tableros tampoco.
+pero en ellos se ha leído la placa de [DSTA](../../pendientes/#dsta), de Tres
+Cantos, que presenta como suyos tableros de vestíbulo de esta estación. DSTA
+todavía no tiene ficha en el archivo.
 
-En medio, un [reloj Festina cuadrado](../festina-adif-reloj-cuadrado/), entre dos
-placas verdes con el logotipo de adif: «Trenes alta velocidad» encima y
-«High speed trains» debajo.
+## Cómo es
+
+Los tableros de llegadas van a la izquierda y los de salidas a la derecha, uno
+sobre otro; en cada lado, el de abajo sigue con los trenes del de arriba. En
+medio va el reloj, entre dos placas verdes con el logotipo de ADIF: «Trenes
+alta velocidad» encima y «High speed trains» debajo.
+
+Las medidas del dibujo son proporciones tomadas de la fotografía, no tamaños
+medidos.
+
+## Dónde y cuándo
+
+La única fotografía es de enero de 2026.
 
 ## Lo que no se sabe
 
-- **Cuándo se colgaron así.** La fotografía es de enero de 2026.
-- **Una fotografía de la placa.** Se ha leído en los tableros, pero no hay
-  ninguna fotografía que lo recoja.
-- **Quién hizo cada tablero de este diseño.** En las estaciones de adif hay
-  tableros de este aspecto con placa de MP Electronics, de DSTA —la de estos—
-  y [de Alba Electrónica](../../pendientes/#alba-electrónica). Distinguirlos
-  está por hacer.
-- **Las medidas.** El trazado de la pared se estima a partir de las
-  proporciones de la fotografía; ninguna fuente las da.
+- **Cuándo se colgaron así.**
+- **Cómo es la placa.** Se ha leído en los tableros, pero ninguna fotografía
+  la recoge.
+- **Quién hizo cada tablero de este diseño.** En las estaciones de ADIF hay
+  tableros de este aspecto con placa de MP Electronics, de DSTA y
+  [de Alba Electrónica](../../pendientes/#alba-electrónica).
 
 Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

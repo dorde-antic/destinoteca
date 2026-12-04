@@ -10,4 +10,4 @@ summary: >-
 Un reloj analógico marca la hora con agujas sobre una esfera. En las
 estaciones, las agujas las mueve un mecanismo de cuarzo propio o los impulsos
 de un reloj maestro que mantiene todos los relojes de la estación a la misma
-hora; muchos están iluminados por dentro para leerse de noche.
+hora; algunos están iluminados para leerse de noche.

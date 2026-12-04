@@ -1,9 +1,9 @@
 ---
 name: Tablero de vestíbulo de cristal líquido del AVE
 summary: >-
-  Los tableros de salidas y llegadas de los vestíbulos de la línea Madrid-Sevilla
-  en sus primeros años: una cara blanca con los rótulos impresos en castellano
-  e inglés y cinco filas de once módulos de cristal líquido.
+  Tablero de salidas o de llegadas de los vestíbulos de la línea
+  Madrid-Sevilla, filmado en 1999: una cara blanca con los rótulos impresos
+  en castellano e inglés y cinco filas de once módulos de cristal líquido.
 kind: departure-board
 technologies:
   - lcd
@@ -25,23 +25,20 @@ status: retired
 locations:
   - site: es/madrid-puerta-de-atocha
     status: retired
-    note: En el vestíbulo de alta velocidad. Filmado por RTVE en 1999.
+    note: En el vestíbulo de alta velocidad; filmado por RTVE en 1999.
   - site: es/ciudad-real
     status: retired
-    note: Seis tableros, tres de salidas y tres de llegadas, en dos filas sobre el vestíbulo. Filmados por RTVE en 1999.
+    note: Seis tableros en dos filas sobre el vestíbulo; filmados por RTVE en 1999.
   - site: es/sevilla-santa-justa
     status: retired
-    note: Tableros de llegadas en fila sobre los accesos a los andenes. Filmados por RTVE en 1999.
+    note: Tableros de llegadas sobre los accesos a los andenes; filmados por RTVE en 1999.
 photos:
   - id: atocha-rtve
     src: ./atocha-rtve.jpg
     alt: >-
-      Un tablero de salidas de cara blanca, de cerca: el título y los rótulos
-      de las columnas en azul, y debajo cinco filas de módulos claros con
-      trenes y, en la última, un aviso.
-    caption: >-
-      Madrid-Puerta de Atocha, en «Viajeros al tren», de RTVE, emitido en
-      1999. Fotograma compuesto de veinticuatro seguidos.
+      Un tablero de salidas de cara blanca visto de cerca, con el título y los
+      rótulos de las columnas en azul sobre cinco filas de módulos claros.
+    caption: Madrid-Puerta de Atocha. Fotograma compuesto de un reportaje emitido en 1999.
     place: Madrid Puerta de Atocha
     author: RTVE
     sourceUrl: https://www.rtve.es/play/videos/viajeros-al-tren/futuro-viaje-tren-lorenzo-mila-03-08-1999/
@@ -50,12 +47,9 @@ photos:
   - id: ciudad-real-rtve
     src: ./ciudad-real-rtve.jpg
     alt: >-
-      Un vestíbulo de paredes blancas visto desde lo alto. A la izquierda,
-      sobre la sala, dos filas de tableros de cara blanca, tres de salidas
-      arriba y tres de llegadas debajo.
-    caption: >-
-      Ciudad Real, en el mismo programa. Fotograma compuesto de veinticuatro
-      seguidos.
+      Dos filas de tres tableros de cara blanca colgadas sobre un vestíbulo de
+      paredes blancas, visto desde lo alto.
+    caption: Ciudad Real. Fotograma compuesto de un reportaje emitido en 1999.
     place: Ciudad Real
     author: RTVE
     sourceUrl: https://www.rtve.es/play/videos/viajeros-al-tren/futuro-viaje-tren-lorenzo-mila-03-08-1999/
@@ -64,12 +58,9 @@ photos:
   - id: santa-justa-rtve
     src: ./santa-justa-rtve.jpg
     alt: >-
-      Un vestíbulo amplio con bancos azules y asientos de madera. Arriba, en
-      fila sobre los accesos numerados a los andenes, tres tableros de
-      llegadas de cara blanca.
-    caption: >-
-      Sevilla-Santa Justa, en «Viajeros al tren», «Las estaciones», de RTVE,
-      emitido en 1999. Fotograma compuesto de veinticinco seguidos.
+      Tres tableros de llegadas de cara blanca, en fila sobre los accesos a
+      los andenes de un vestíbulo amplio.
+    caption: Sevilla-Santa Justa. Fotograma compuesto de un reportaje emitido en 1999.
     place: Sevilla-Santa Justa
     author: RTVE
     sourceUrl: https://www.rtve.es/play/videos/viajeros-al-tren/estaciones-18-05-1999/
@@ -78,13 +69,11 @@ photos:
   - id: modulos-ffe
     src: ./modulos-ffe.jpg
     alt: >-
-      Dos módulos de cristal líquido de cerca, uno sobre otro, en una cara
-      clara; a su derecha, otros dos sin escribir. Las letras se ven hechas de
-      columnas de segmentos, algunos cortados en bisel.
+      Dos módulos de cristal líquido vistos de cerca, uno sobre otro, con las
+      letras hechas de columnas de segmentos.
     caption: >-
-      Dos módulos de cerca, en una película de la Fundación de los
-      Ferrocarriles Españoles. No se dice de qué tablero son; por el número de
-      columnas y la forma de las letras, son como los de este.
+      Tablero sin identificar. Dos módulos con las columnas y las letras de
+      los de este.
     author: Fundación de los Ferrocarriles Españoles
     sourceUrl: https://www.youtube.com/watch?v=ol_iIjvX5YU
     source: YouTube, «Bienvenidos al AVE»
@@ -95,65 +84,61 @@ references:
     author: RTVE
     date: '1999-08-03'
     url: https://www.rtve.es/play/videos/viajeros-al-tren/futuro-viaje-tren-lorenzo-mila-03-08-1999/
-    note: Hacia el minuto 4:01, los tableros de Ciudad Real; hacia el 19:12, uno de Atocha de cerca.
+    note: Los tableros de Ciudad Real, hacia el minuto 4:01, y uno de Atocha de cerca, hacia el 19:12.
   - title: Viajeros al tren. Las estaciones
     author: RTVE
     date: '1999-05-18'
     url: https://www.rtve.es/play/videos/viajeros-al-tren/estaciones-18-05-1999/
-    note: Hacia el minuto 23:18, los tableros de llegadas de Sevilla-Santa Justa.
+    note: Los tableros de llegadas de Sevilla-Santa Justa, hacia el minuto 23:18.
   - title: Bienvenidos al AVE
     author: Fundación de los Ferrocarriles Españoles
     publication: YouTube
     url: https://www.youtube.com/watch?v=ol_iIjvX5YU
-    note: Hacia el minuto 0:58, un primer plano de dos módulos.
+    note: Un primer plano de dos módulos, hacia el minuto 0:58.
 replica:
   id: aeg-vestibulo
 stage: stub
 ---
 
-En los vestíbulos de las estaciones de la línea de alta velocidad de Madrid a
-Sevilla colgaban tableros de salidas y de llegadas de cristal líquido. RTVE los
-filmó en 1999 en Madrid-Puerta de Atocha, en Ciudad Real y en Sevilla-Santa
-Justa.
+Tablero de salidas o de llegadas de [cristal líquido](../../tecnologias/lcd/)
+de los vestíbulos de la línea de alta velocidad de Madrid a Sevilla. No se le
+ha visto marca: se atribuye aquí a [AEG](../../fabricantes/aeg/) porque
+escribe como sus indicadores de andén de la misma línea, con las mismas
+columnas de segmentos, que se cuentan en la
+[familia](../../familias/aeg-ave/). RTVE los filmó en 1999.
 
-No se les ha visto marca. Escriben como los indicadores de andén de
-[AEG](../../fabricantes/aeg/) de la misma línea, con las mismas columnas de
-segmentos y la misma manera de repartir el texto entre los módulos (se cuenta
-en la [familia](../../familias/aeg-ave/)), y por eso se les atribuyen.
+## Cómo es
 
-## El tablero
+La cara es blanca. Arriba lleva impreso en azul el título, «Salidas» o
+«Llegadas», con su traducción al inglés al lado; debajo, los rótulos de las
+columnas, en castellano y, en pequeño, en inglés: «Tren», «Destino» o
+«Procedencia», «Hora», «Vía» y «Observaciones».
 
-La cara es blanca. Arriba lleva impreso el título, «Salidas» o «Llegadas», en
-azul y en grande, con su traducción al inglés al lado; debajo, los rótulos de
-las columnas, en castellano y, en pequeño, en inglés: «Tren», «Destino» o
-«Procedencia», «Hora», «Vía» (impreso sin tilde) y «Observaciones». Lo impreso
-va en Univers: en negrita lo castellano y en redonda lo inglés.
+Debajo van cinco filas de once módulos de cristal líquido. Los módulos de una
+columna se tocan, y entre una columna y la siguiente, y entre una fila y la
+siguiente, queda una franja gris, más oscura que la cara. Contadas en las
+tomas, cada módulo tiene unas 19 columnas de segmentos; escribe mayúsculas y
+minúsculas, con tildes.
 
-Debajo van cinco filas de once módulos de cristal líquido: dos para el tren,
-tres para el destino o la procedencia, uno para la hora, uno para la vía y
-cuatro para las observaciones. Los módulos de una columna se tocan, y entre una
-columna y la siguiente, y entre una fila y la siguiente, queda una franja gris,
-más oscura que la cara; en el primer plano de Atocha, la hora y la vía se
-tocan también, sin franja entre ellas.
+## Qué muestra
 
-Cada módulo tiene 19 columnas y escribe mayúsculas y
-minúsculas, con tildes. El tren se escribe con su tipo y su número seguidos,
-sin espacio, y el destino a veces con una parada, unida con un guion. En el
-tablero de Atocha la última fila lleva un aviso que la cruza de lado a lado,
-módulo tras módulo, con dos espacios entre palabras.
+Cada fila anuncia un tren: dos módulos para el tren, tres para el destino o la
+procedencia, uno para la hora, uno para la vía y cuatro para las
+observaciones. En las tomas de RTVE el tren se escribe con su tipo y su número
+seguidos, sin espacio, y el destino a veces con una parada, unida con un
+guion. En el tablero de Atocha la última fila lleva un aviso que la cruza de
+lado a lado.
 
-## Dónde colgaban
+## Dónde y cuándo
 
-En Ciudad Real, seis tableros en dos filas sobre el vestíbulo: los de salidas
-arriba y los de llegadas debajo. En Santa Justa, los de llegadas en fila sobre
-los accesos a los andenes. En Atocha solo se ve uno, de cerca.
+Las tomas en que se reconocen son de RTVE, de 1999: seis tableros en Ciudad
+Real, tres de salidas sobre tres de llegadas; los de llegadas de Sevilla-Santa
+Justa, en fila sobre los accesos a los andenes, y uno de Madrid-Puerta de
+Atocha, de cerca.
 
 ## Lo que no se sabe
 
 - **Quién los hizo.** No se les ha visto marca ni placa.
-- **Qué traducción lleva «Procedencia»** en los tableros de llegadas: no se
-  lee en ninguna toma.
-- **Qué se escribía en las observaciones**: no se ve ninguna escrita.
 - **Cuándo se colgaron y cuándo se retiraron.**
 
 Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

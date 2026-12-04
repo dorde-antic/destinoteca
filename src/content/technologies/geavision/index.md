@@ -35,9 +35,8 @@ Los cristales de columnas y de matriz podían rebajarse por los lados para
 juntarlos sin que se notara la unión. Una unidad de control, la *Geavision
 Control Unit*, convertía el texto del sistema de información en segmentos.
 
-Las columnas de segmentos son anteriores al nombre. En 1985 Licentia, la
-sociedad de patentes de AEG, registró una pantalla de módulos con columnas
-de 22 segmentos, probablemente la de los
+En 1985 Licentia, la sociedad de patentes de AEG, registró una pantalla de
+módulos con columnas de 22 segmentos, de proporciones como las de los
 [indicadores de cristal líquido del AVE](../../familias/aeg-ave/). No se sabe
 si aquellos cristales ya se vendían como Geavision.
 

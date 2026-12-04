@@ -33,9 +33,9 @@ photos:
   - id: atocha-acceso-via-7
     src: ./atocha-acceso-via-7.jpg
     alt: >-
-      Cartel de caja gris montado en una pared, con la línea flip-dot en verde
-      y la fila de LED en rojo, y la placa de PAGE bajo la pantalla.
-    caption: Vía 7, octubre de 2026.
+      Un cartel de caja gris montado en una pared, con la línea flip-dot en
+      verde, la fila de LED en rojo y la placa de PAGE bajo la pantalla.
+    caption: Atocha Cercanías, vía 7, 2026.
     date: '2026-10'
     place: Atocha Cercanías
     author: Europa Press
@@ -53,27 +53,30 @@ replica:
 stage: stub
 ---
 
-Es uno de los carteles de PAGE Ibérica que siguen en servicio en Atocha
-Cercanías, en la caja gris que comparten todos los de la
-[estación](../../familias/page-iberica-electromagneticos-atocha-cercanias/). Anuncia el
-próximo tren de un andén a quien va a entrar en él.
+Es el cartel de la entrada de cada andén de Atocha Cercanías, de
+[PAGE Ibérica](../../fabricantes/page-iberica/), cuya placa lleva bajo la
+pantalla: una línea flip-dot iluminada por LED y una fila de LED roja. Sigue
+en servicio. Lo que comparte con los demás carteles de la estación se cuenta
+en su
+[familia](../../familias/page-iberica-electromagneticos-atocha-cercanias/).
+
+## Cómo es
 
 Su línea flip-dot es una matriz continua iluminada por LED, como la del
 [cartel de Alcalá de Henares](../page-iberica-anden-continuo/), pero escribe
 con otra tipografía, de trazo fino: la misma que el
-[teleindicador de andén](../page-iberica-anden-atocha/) de la estación. Como
-el de Alcalá, muestra la hora de salida y no los minutos que faltan.
+[teleindicador de andén](../page-iberica-anden-atocha/) de la estación. La
+fila de LED roja va aparte, en su propia franja de la caja gris, y no
+integrada bajo la línea flip-dot.
 
-La fila de LED roja va aparte, en su propia franja de la caja, y no integrada
-bajo la línea flip-dot. La réplica le pone la misma fila que los carteles
-anteriores de la familia, tan ancha como la línea flip-dot.
+## Qué muestra
+
+El destino y, como el cartel de Alcalá, la hora de salida, no los minutos
+que faltan.
 
 ## Lo que no se sabe
 
-- **Qué muestra la fila de LED** con el servicio en marcha. La réplica pone
-  las paradas del tren, como en los demás carteles de la familia.
-- **Cuándo se instalaron.** Probablemente a la vez que los demás
-  [carteles de PAGE de la estación](../../familias/page-iberica-electromagneticos-atocha-cercanias/),
-  después de 1997.
+- **Qué muestra la fila de LED con el servicio en marcha.**
+- **Cuándo se instalaron.**
 
-Si tienes más fotografías o datos, [puedes aportarlos](../../contribuir/).
+Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

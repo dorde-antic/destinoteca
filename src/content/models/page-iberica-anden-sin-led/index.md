@@ -27,15 +27,14 @@ locations:
   - site: es/vallecas
     line: C-2
     status: retired
-    note: Colgados de la marquesina, uno por vía. Grabados en vídeo junto a las pantallas nuevas que se instalaron a su lado.
+    note: Colgados de la marquesina, uno por vía.
 photos:
   - id: vallecas-video
     src: ./vallecas-video.jpg
     alt: >-
-      Un andén de Vallecas bajo la marquesina, de día. Arriba, una pantalla
-      nueva; debajo, más al fondo, el cartel alargado de una sola línea
-      flip-dot, colgado de la marquesina sobre el ascensor del andén.
-    caption: Vallecas, en un fotograma del vídeo. Debajo de la pantalla nueva, el cartel sin fila de LED.
+      Un cartel alargado de una sola línea flip-dot, colgado de la marquesina
+      de un andén de Vallecas, detrás de una pantalla nueva.
+    caption: Vallecas. El cartel, debajo de la pantalla nueva.
     place: Vallecas
     author: Ferrocarril Ibérico - Canal Oficial
     sourceUrl: https://www.youtube.com/watch?v=Igshp6E8I6U
@@ -46,12 +45,12 @@ references:
     author: Ferrocarril Ibérico - Canal Oficial
     publication: YouTube
     url: https://www.youtube.com/watch?v=Igshp6E8I6U
-    note: De día. Al fondo, el cartel con «CHAMARTIN» y los minutos.
+    note: El cartel de día, al fondo.
   - title: Adif / Renfe Cercanías - Nuevo Panel informativo en Vallecas (C7 Alcalá de Henares)
     author: Ferrocarril Ibérico - Canal Oficial
     publication: YouTube
     url: https://www.youtube.com/watch?v=A2eUvZFGy1I
-    note: De noche, con la línea iluminada y el «min.» visible detrás de los minutos.
+    note: El cartel de noche, con la línea iluminada.
 replica:
   id: page-iberica-anden-sin-led
   poster:
@@ -60,24 +59,36 @@ replica:
 stage: stub
 ---
 
-Es el [teleindicador de andén](../page-iberica-anden-electromagnetico/) de la
-misma familia reducido a su línea flip-dot. Dos vídeos grabados en Vallecas lo
-muestran colgado de la marquesina, uno por vía, con el destino del próximo
-tren a la izquierda y los minutos que faltan al final de la línea, seguidos de
-un «min.» pequeño. No tiene la fila de LED de debajo, ni el logotipo de
-Cercanías, ni los rótulos «Vía» y «Próxima Llegada».
+Cartel de andén de Renfe Cercanías Madrid reducido a una línea
+[flip-dot](../../tecnologias/flip-dot/): el
+[teleindicador de andén](../page-iberica-anden-electromagnetico/) de
+[PAGE Ibérica](../../fabricantes/page-iberica/) sin su fila de LED. Se le
+atribuye por esa línea, igual que la del cartel completo; en los vídeos en
+que se conoce, grabados en Vallecas, no se ve ninguna placa. Lo que comparte
+con los demás se cuenta en su
+[familia](../../familias/page-iberica-electromagneticos-cercanias-madrid/).
+
+## Cómo es
 
 La línea es de 16 caracteres de 5 × 7 puntos, como la del cartel completo, y
 como en él la ilumina de noche un tubo fluorescente que se ve justo debajo.
+Lleva un «min.» pequeño al final de la línea. No tiene la fila de LED, ni el
+logotipo de Cercanías, ni los rótulos «Vía» y «Próxima Llegada».
+
+## Qué muestra
+
+El destino del próximo tren, a la izquierda, y los minutos que faltan, al
+final de la línea, junto al «min.».
+
+## Dónde y cuándo
+
+Dos vídeos grabados en Vallecas lo muestran colgado de la marquesina, uno por
+vía, junto a las pantallas nuevas que se instalaron a su lado.
 
 ## Lo que no se sabe
 
-- **Las medidas de la caja.** Los vídeos muestran poco de ella. La réplica
-  toma del cartel con fila de LED el ancho, el marco y las esquinas del
-  panel, y lo reduce al alto de su línea, que supone igual a la que se ha
-  medido de ese cartel.
-- **Quién lo fabricó.** En los vídeos no se ve ninguna placa; se atribuye a
-  PAGE Ibérica por la línea, igual que la del cartel completo.
-- **En qué otras estaciones hubo**, cuándo se instalaron y si siguen.
+- **Quién lo fabricó.** No se le ha visto ninguna placa.
+- **En qué otras estaciones hubo.**
+- **Cuándo se instalaron y si siguen.**
 
 Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

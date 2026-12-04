@@ -2,7 +2,7 @@
 name: Cartel de dos vías de Ikusi, Atocha Cercanías
 summary: >-
   Dos teleindicadores de cristal líquido de Ikusi en lo alto de un poste, uno
-  para cada vía, en los andenes de Atocha Cercanías.
+  para cada vía, que hubo en los andenes de Atocha Cercanías.
 kind: installation
 operators:
   - ref: renfe-cercanias-madrid
@@ -41,11 +41,9 @@ photos:
   - id: archivo-renfe-vias-7-8
     src: ./archivo-renfe-vias-7-8.jpg
     alt: >-
-      Andén de Atocha Cercanías visto desde arriba, con un tren de puertas
-      abiertas a la izquierda y viajeros movidos por la larga exposición a la
-      derecha. Al fondo, sobre un poste, un cartel de dos mitades con el
-      destino en amarillo y una línea roja bajo cada una.
-    caption: Vías 8 y 7.
+      Un cartel de dos mitades sobre un poste, con el texto en amarillo y una
+      línea roja bajo cada una, al fondo de un andén visto desde arriba.
+    caption: Atocha Cercanías, vías 8 y 7.
     place: Atocha Cercanías
     author: Archivo Renfe
     source: Facebook, compartida por Bvemike
@@ -53,10 +51,9 @@ photos:
   - id: archivo-renfe-vias-1-2
     src: ./archivo-renfe-vias-1-2.jpg
     alt: >-
-      Un andén lleno de viajeros esperando, visto desde arriba. Al fondo,
-      sobre un poste, un cartel de dos mitades con texto en amarillo y, debajo,
-      en rojo.
-    caption: Vías 2 y 1. En la vía 1, un aviso en lugar del destino.
+      Un cartel de dos mitades sobre un poste, al fondo de un andén lleno de
+      viajeros visto desde arriba.
+    caption: Atocha Cercanías, vías 2 y 1. En la vía 1, un aviso en lugar del destino.
     place: Atocha Cercanías
     author: Archivo Renfe
     source: Facebook, compartida por Bvemike
@@ -64,10 +61,10 @@ photos:
   - id: via-libre-1995
     src: ./via-libre-1995.jpg
     alt: >-
-      Un cartel alargado en lo alto de un poste, bajo la estructura de
-      hormigón y los lucernarios de la estación, con el texto en amarillo
-      verdoso y una línea roja bajo cada mitad.
-    caption: Vías 4 y 3, tal como lo publicó *Vía Libre* en enero de 1995.
+      Un cartel alargado en lo alto de un poste, bajo los lucernarios de la
+      estación, con el texto en amarillo verdoso y una línea roja bajo cada
+      mitad.
+    caption: Atocha Cercanías, vías 4 y 3. Publicada en 1995.
     date: '1995-01'
     place: Atocha Cercanías
     author: Vía Libre
@@ -77,9 +74,8 @@ photos:
     src: ./atocha-vias-3-4.jpg
     alt: >-
       Un cartel de dos mitades visto desde arriba, sobre un tren de Cercanías
-      parado en el andén, con viajeros asomados a las ventanillas y gente en
-      el andén.
-    caption: Vías 3 y 4, con un tren de la serie 440 en el andén.
+      parado en el andén.
+    caption: Atocha Cercanías, vías 3 y 4.
     place: Atocha Cercanías
     author: Archivo Renfe
     source: Facebook, compartida por Bvemike
@@ -87,10 +83,9 @@ photos:
   - id: trenes-hoy-1989
     src: ./trenes-hoy-1989.jpg
     alt: >-
-      La estación vista desde lo alto, con un tren a la izquierda, un andén
-      abarrotado y, al fondo, las escaleras y la pasarela. En medio del andén,
-      un cartel de dos mitades.
-    caption: Vías 2 y 1, en la fotografía más antigua que se conoce de los carteles.
+      Un cartel de dos mitades en medio de un andén abarrotado, con la
+      estación vista desde lo alto y un tren a la izquierda.
+    caption: Atocha Cercanías, vías 2 y 1, 1989. La fotografía más antigua que se conoce de los carteles.
     date: '1989'
     place: Atocha Cercanías
     author: Trenes Hoy
@@ -99,9 +94,9 @@ photos:
   - id: via-libre-1990
     src: ./via-libre-1990.jpg
     alt: >-
-      Un andén abarrotado de viajeros visto desde arriba, con un cartel de dos
-      mitades sobre un poste en medio de la gente.
-    caption: Vías 3 y 4, tal como lo publicó *Vía Libre* en febrero de 1990.
+      Un cartel de dos mitades sobre un poste, en medio de un andén abarrotado
+      visto desde arriba.
+    caption: Atocha Cercanías, vías 3 y 4. Publicada en 1990.
     date: '1990-02'
     place: Atocha Cercanías
     author: Luna
@@ -110,9 +105,9 @@ photos:
   - id: trenes-hoy-1991
     src: ./trenes-hoy-1991.jpg
     alt: >-
-      Viajeros esperando en un andén, alrededor de un poste con un cartel de
-      dos mitades.
-    caption: Vías 3 y 4, en *Trenes Hoy*, 1991.
+      Un cartel de dos mitades en lo alto de un poste, rodeado de viajeros que
+      esperan en el andén.
+    caption: Atocha Cercanías, vías 3 y 4. Publicada en 1991.
     date: '1991'
     place: Atocha Cercanías
     author: Trenes Hoy
@@ -121,10 +116,9 @@ photos:
   - id: via-libre-1996
     src: ./via-libre-1996.jpg
     alt: >-
-      Un andén con bancos rojos y viajeros esperando junto a un tren. Arriba,
-      colgado de la estructura, un cartel de dos mitades y, junto al andén, el
-      rótulo de la estación.
-    caption: Vías 4 y 3, junto al rótulo de Madrid-Atocha, en *Vía Libre*, enero de 1996.
+      Un cartel de dos mitades colgado de la estructura, sobre un andén con
+      bancos rojos y viajeros que esperan junto a un tren.
+    caption: Atocha Cercanías, vías 4 y 3. Publicada en 1996.
     date: '1996-01'
     place: Atocha Cercanías
     author: Luna
@@ -133,12 +127,9 @@ photos:
   - id: viajeros-al-tren-vias-1-2
     src: ./viajeros-al-tren-vias-1-2.jpg
     alt: >-
-      Un andén abarrotado visto desde arriba, con un tren parado a la
-      derecha. En medio de la gente, sobre un poste, un cartel de dos mitades
-      con su texto en amarillo y, debajo, en rojo.
-    caption: >-
-      Vías 1 y 2, en «Viajeros al tren», «El tren de todos los días», de
-      RTVE, emitido en 1999. En la vía 1, un aviso en lugar del destino.
+      Un cartel de dos mitades sobre un poste, en medio de un andén abarrotado
+      visto desde arriba, con un tren parado a la derecha.
+    caption: Atocha Cercanías, vías 1 y 2. Emitida en 1999.
     place: Atocha Cercanías
     author: RTVE
     sourceUrl: https://www.rtve.es/play/videos/viajeros-al-tren/tren-todos-dias-06-07-1999-caminero/
@@ -150,20 +141,25 @@ stage: stub
 
 En los andenes de Atocha Cercanías, cada poste llevaba en lo alto dos
 [teleindicadores de andén de Ikusi](../ikusi-anden-atocha/), uno para cada
-vía del andén, colgados uno junto al otro como una sola caja alargada. Entre
-los dos, sobre el poste, hay una junta que los separa.
+vía del andén.
 
-Cada uno es la imagen en espejo del otro: los rótulos impresos de las vías,
-«VIA 3» y «VIA 4», quedan juntos en el centro, sobre el poste, y la hora de
-cada vía, hacia el extremo de su lado. Así aparecen en todas las fotografías
-que se conocen, entre 1989 y 1997. Probablemente estaban ahí desde que se
-inauguró la estación, en 1988.
+## Cómo es
+
+Los dos cuelgan uno junto al otro, como una sola caja alargada, con una
+junta entre ellos, sobre el poste. Cada uno es la imagen en espejo del otro:
+los rótulos impresos de las vías quedan juntos en el centro, y la hora de
+cada vía, hacia el extremo de su lado.
+
+Las medidas del dibujo son proporciones tomadas de las fotografías, no
+tamaños medidos.
+
+## Dónde y cuándo
+
+Así aparecen en todas las fotografías que se conocen, publicadas entre 1989
+y 1997, y en un reportaje de RTVE emitido en 1999.
 
 ## Lo que no se sabe
 
-- **Las medidas.** Las fotografías solo dan las proporciones: ni los
-  carteles ni el poste se han medido.
-- **Cuándo se instalaron y cuándo se retiraron.** Que se instalaran con la
-  estación, entre 1988 y 1989, es una suposición.
+- **Cuándo se instalaron y cuándo se retiraron.**
 
 Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

@@ -33,9 +33,9 @@ photos:
   - id: atocha-via-4
     src: ./atocha-via-4.jpg
     alt: >-
-      Cartel de caja gris colgado junto a un reloj de estación, con la línea
-      flip-dot en verde y, debajo, el panel LED en ámbar.
-    caption: Vía 4.
+      Un cartel de caja gris colgado junto a un reloj de estación, con la
+      línea flip-dot en verde y, debajo, el panel LED en ámbar.
+    caption: Atocha Cercanías, vía 4.
     place: Atocha Cercanías
     author: Usuario de X
     sourceUrl: https://pbs.twimg.com/media/HSGoJ7RasAAfm8b?format=jpg&name=large
@@ -44,9 +44,9 @@ photos:
   - id: atocha-vias-9-10
     src: ./atocha-vias-9-10.jpg
     alt: >-
-      Andén de Atocha Cercanías con trenes a ambos lados y gente caminando.
-      Arriba, dos carteles con un reloj entre ellos.
-    caption: Vías 10 y 9, con los trenes en el andén.
+      Dos carteles con un reloj entre ellos sobre un andén de Atocha
+      Cercanías, con trenes a ambos lados.
+    caption: Atocha Cercanías, vías 10 y 9, 2026.
     date: '2026-03'
     place: Atocha Cercanías
     author: Miguel Bustos
@@ -56,8 +56,8 @@ photos:
   - id: atocha-via-8
     src: ./atocha-via-8.jpg
     alt: >-
-      Cartel de la vía 8 en la penumbra, encendido.
-    caption: Vía 8.
+      Un cartel de andén encendido, en la penumbra.
+    caption: Atocha Cercanías, vía 8.
     place: Atocha Cercanías
     author: Telemadrid
     sourceUrl: https://static.telemadrid.es/clip/c48fbfc0-18d2-4e5c-b5cd-fa53c487cc2a_16-9-aspect-ratio_850w_0.webp
@@ -75,48 +75,43 @@ replica:
 stage: stub
 ---
 
-Es el cartel de andén de Atocha Cercanías que sigue en servicio, en la caja
-gris que comparten todos los de la
-[estación](../../familias/page-iberica-electromagneticos-atocha-cercanias/). Cuelga de pórticos sobre los
-andenes, de dos en dos y con un reloj entre ellos.
+Es el cartel de andén de Atocha Cercanías, de
+[PAGE Ibérica](../../fabricantes/page-iberica/): una línea flip-dot
+iluminada por LED y, debajo, un panel LED. Sigue en servicio. Lo que comparte
+con los demás carteles de la estación se cuenta en su
+[familia](../../familias/page-iberica-electromagneticos-atocha-cercanias/).
 
-Sustituyó a los [carteles de cristal líquido de Ikusi](../ikusi-anden-atocha/),
-que en enero de 1995 seguían en servicio sobre los andenes.
+## Cómo es
 
-Tiene dos pantallas:
+Tiene dos pantallas en una caja gris:
 
 - **Una línea flip-dot** iluminada por LED, como la del
   [cartel de Alcalá de Henares](../page-iberica-anden-continuo/), pero con
-  otra tipografía, de trazo fino, y los minutos que faltan en lugar de la
-  hora, con «min» en minúsculas.
-- **Un panel LED** integrado debajo, de LED bicolores rojos y verdes, que
-  encendidos a la vez dan el ámbar con que aparece en casi todas las
-  fotografías. Tiene sitio para dos líneas de texto: la primera dice qué
-  anuncia la segunda, y la segunda recorre las paradas.
+  la
+  [tipografía de trazo fino](../../familias/page-iberica-electromagneticos-atocha-cercanias/#la-tipografía-de-las-líneas-flip-dot)
+  de los carteles de la estación.
+- **Un panel LED** integrado debajo, de LED bicolores, rojos y verdes; en
+  casi todas las fotografías aparece en ámbar. Tiene 28 filas: dos líneas
+  de texto de 12 puntos de alto con 4 filas entre ellas. En las fotografías
+  caben 15 caracteres por línea, de 7 columnas y una en blanco detrás. Las
+  letras son gruesas, con trazos de dos puntos, y todas del mismo ancho; la
+  P, la A, la R, la E, la N y los dos puntos se han leído punto por punto.
 
-La tipografía de la línea es la de todos los carteles de la estación, y se
-describe en su [familia](../../familias/page-iberica-electromagneticos-atocha-cercanias/#la-tipografía-de-las-líneas-flip-dot).
+## Qué muestra
 
-## El panel LED
+La línea flip-dot da el destino y los minutos que faltan, con «min» en
+minúsculas, en lugar de la hora. En el panel LED, la primera línea dice qué
+anuncia la segunda, y la segunda recorre las paradas.
 
-Tiene 28 filas: dos líneas de 12 puntos de alto con 4 filas entre ellas. La
-réplica le da 120 columnas, que es lo que cabe en la proporción del panel con
-puntos cuadrados: 15 caracteres de 7 columnas y una en blanco detrás de cada
-uno, que es lo que cabe en las fotografías.
+## Dónde y cuándo
 
-Las letras son gruesas, con trazos de dos puntos en vertical y en horizontal,
-y todas ocupan el mismo ancho. La P, la A, la R, la E, la N y los dos puntos
-se han leído punto por punto; para las demás la réplica sigue la misma
-construcción, y pueden no coincidir con las reales.
+Cuelga de pórticos sobre los andenes, de dos en dos y con un reloj entre
+ellos. Sustituyó a los
+[carteles de cristal líquido de Ikusi](../ikusi-anden-atocha/), que en una
+fotografía publicada en abril de 1997 seguían sobre los andenes.
 
 ## Lo que no se sabe
 
-- **Cuándo cambia la primera línea del panel.** La réplica la cambia cuando
-  el tren está a cero minutos, como en la fotografía con los trenes en el
-  andén; no se sabe qué más la hace cambiar.
-- **Cuándo se instalaron.** Después de 1997: en una fotografía publicada en
-  abril de ese año, los andenes todavía tenían los carteles de Ikusi.
-  Probablemente a la vez que los demás
-  [carteles de PAGE de la estación](../../familias/page-iberica-electromagneticos-atocha-cercanias/).
+- **Cuándo se instalaron.**
 
-Si tienes más fotografías o datos, [puedes aportarlos](../../contribuir/).
+Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

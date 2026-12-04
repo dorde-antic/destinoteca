@@ -1,9 +1,9 @@
 ---
 name: Teleindicador de andén de cristal líquido de AEG, AVE Madrid-Sevilla
 summary: >-
-  Los primeros indicadores de los andenes del AVE, en 1992: una pantalla
-  alargada de cristal líquido y un reloj de agujas, en dos cajas de marco azul
-  unidas, con la marca AEG en el marco.
+  Indicador de andén de cristal líquido con un reloj de agujas al lado, en
+  dos cajas de marco azul unidas, con la marca AEG en el marco. Colgaba en los
+  andenes del AVE Madrid-Sevilla en 1992.
 kind: platform-indicator
 technologies:
   - lcd
@@ -29,16 +29,15 @@ status: retired
 locations:
   - site: es/madrid-puerta-de-atocha
     status: retired
-    note: Colgados en alto sobre los andenes de alta velocidad.
+    note: Sobre los andenes de alta velocidad.
   - site: es/sevilla-santa-justa
     status: retired
-    note: Colgados en alto sobre los andenes.
   - site: es/cordoba
     status: retired
-    note: Cuando la estación se rotulaba «Córdoba Central». Colgados bajo la marquesina del andén.
+    note: Bajo la marquesina del andén, cuando la estación se rotulaba «Córdoba Central».
   - site: es/ciudad-real
     status: retired
-    note: Bajo la marquesina del andén, con el reloj a la izquierda. Filmado por RTVE en 1999.
+    note: Bajo la marquesina del andén; filmado por RTVE en 1999.
   - placeName: Terminal del AVE de la Expo 92, La Cartuja (Sevilla)
     status: retired
     note: Fotografiados el día del viaje inaugural.
@@ -46,13 +45,12 @@ photos:
   - id: cartuja-viaje-inaugural
     src: ./cartuja-viaje-inaugural.jpg
     alt: >-
-      Un tren AVE blanco detenido en un andén vacío, bajo una cubierta de lona
-      blanca con arcos amarillos. En primer término, colgados en alto, una
-      pantalla alargada y un reloj cuadrado, los dos con marco azul.
+      Una pantalla alargada y un reloj cuadrado de marco azul, colgados en
+      alto sobre un andén vacío con un tren AVE detenido bajo una cubierta de
+      lona.
     caption: >-
-      La terminal que el AVE tuvo en el recinto de la Expo 92, el día del viaje
-      inaugural. En el marco de la pantalla, abajo a la derecha, se lee la
-      marca AEG.
+      La Cartuja (Sevilla), 1992, el día del viaje inaugural. La marca AEG va
+      en el marco de la pantalla, abajo a la derecha.
     date: '1992'
     place: La Cartuja, Sevilla
     author: elDiario.es
@@ -62,13 +60,9 @@ photos:
   - id: atocha-ffe
     src: ./atocha-ffe.jpg
     alt: >-
-      Un andén de alta velocidad bajo una cubierta de vigas y cristal. Arriba,
-      a la izquierda, una pantalla alargada encendida y un reloj, con marco
-      azul; abajo, viajeros con maletas junto a un coche del AVE.
-    caption: >-
-      Madrid-Puerta de Atocha, en una diapositiva de la Fototeca de la
-      Fundación de los Ferrocarriles Españoles. La pantalla anuncia un AVE a
-      Sevilla con parada en Córdoba.
+      Una pantalla alargada y un reloj de marco azul, colgados sobre un andén
+      de alta velocidad con viajeros junto a un coche del AVE.
+    caption: Madrid-Puerta de Atocha.
     place: Madrid Puerta de Atocha
     author: Fundación de los Ferrocarriles Españoles
     sourceUrl: https://archivo.docutren.com/uploads/r/fototeca-2/8/d/9/8d91385dec77db1ffdf07191d95792229df75535e2a01844e3e2c3fb071e7030/FD_04971_141.jpg
@@ -77,13 +71,10 @@ photos:
   - id: primer-plano-ffe
     src: ./primer-plano-ffe.jpg
     alt: >-
-      De cerca y desde abajo, el reloj y el comienzo de la pantalla, los dos
-      con marco azul. En la pantalla se distinguen las columnas de segmentos
-      de las letras.
-    caption: >-
-      El reloj y el primer módulo de cada fila, de cerca, en una película de
-      la Fundación de los Ferrocarriles Españoles. Fotograma compuesto de
-      diecisiete seguidos.
+      El reloj y el comienzo de la pantalla, de cerca y desde abajo, con las
+      columnas de segmentos de las letras a la vista.
+    caption: Madrid-Puerta de Atocha. Fotograma compuesto, con las columnas de segmentos a la vista.
+    place: Madrid Puerta de Atocha
     author: Fundación de los Ferrocarriles Españoles
     sourceUrl: https://www.youtube.com/watch?v=lHQAvCp9ai0
     source: YouTube, «AVE, a todo tren»
@@ -91,11 +82,10 @@ photos:
   - id: llegada-ffe
     src: ./llegada-ffe.jpg
     alt: >-
-      Un andén lleno de viajeros que salen de un tren AVE. En primer término,
-      colgados, una pantalla encendida y un reloj.
-    caption: >-
-      Viajeros que llegan, en la misma película; la pantalla anuncia un tren
-      procedente de Sevilla. Fotograma compuesto de cuarenta y uno seguidos.
+      Una pantalla encendida y un reloj colgados sobre un andén lleno de
+      viajeros que salen de un tren AVE.
+    caption: Madrid-Puerta de Atocha. Fotograma compuesto, con la pantalla anunciando una llegada.
+    place: Madrid Puerta de Atocha
     author: Fundación de los Ferrocarriles Españoles
     sourceUrl: https://www.youtube.com/watch?v=lHQAvCp9ai0
     source: YouTube, «AVE, a todo tren»
@@ -103,12 +93,9 @@ photos:
   - id: ciudad-real-rtve
     src: ./ciudad-real-rtve.jpg
     alt: >-
-      Un andén bajo una marquesina con la pared de la estación rotulada
-      «Ciudad Real». Colgados de la marquesina, un reloj y una pantalla
-      encendida, los dos con marco oscuro.
-    caption: >-
-      Ciudad Real, en «Viajeros al tren», de RTVE, emitido en 1999. Fotograma
-      compuesto de veinte seguidos.
+      Un reloj y una pantalla encendida de marco oscuro, colgados de la
+      marquesina de un andén de la estación de Ciudad Real.
+    caption: Ciudad Real. Fotograma compuesto de un reportaje emitido en 1999.
     place: Ciudad Real
     author: RTVE
     sourceUrl: https://www.rtve.es/play/videos/viajeros-al-tren/futuro-viaje-tren-lorenzo-mila-03-08-1999/
@@ -117,10 +104,9 @@ photos:
   - id: atocha-primer-viaje
     src: ./atocha-primer-viaje.jpg
     alt: >-
-      Un tren AVE blanco detenido junto a un andén casi vacío. Arriba, colgados
-      de la estructura, un reloj cuadrado y una pantalla alargada, los dos con
-      marco azul.
-    caption: Madrid-Puerta de Atocha, el día del primer viaje del AVE a Sevilla.
+      Un reloj cuadrado y una pantalla alargada de marco azul, colgados de la
+      estructura sobre un andén casi vacío con un tren AVE detenido.
+    caption: Madrid-Puerta de Atocha, 1992, el día del primer viaje del AVE a Sevilla.
     date: '1992'
     place: Madrid Puerta de Atocha
     author: Tribuna de Salamanca
@@ -130,12 +116,11 @@ photos:
   - id: atocha-talgo-200
     src: ./atocha-talgo-200.jpg
     alt: >-
-      Visto desde abajo, un conjunto de pantalla y reloj con marco azul colgado
-      sobre un andén, con un Talgo 200 parado debajo y viajeros caminando por
-      el andén.
+      Un conjunto de pantalla y reloj de marco azul visto desde abajo, colgado
+      sobre un andén con un Talgo 200 parado.
     caption: >-
-      Madrid-Puerta de Atocha, con un Talgo 200 en el andén. Aquí el reloj va a
-      la derecha de la pantalla, y la fila de arriba escribe en minúsculas.
+      Madrid-Puerta de Atocha. El reloj va a la derecha de la pantalla, y la
+      fila de arriba escribe en minúsculas.
     place: Madrid Puerta de Atocha
     author: Archivo Renfe
     sourceUrl: https://www.facebook.com/groups/574304876033372/posts/4091545654309259/
@@ -144,10 +129,9 @@ photos:
   - id: atocha-dos-ave
     src: ./atocha-dos-ave.jpg
     alt: >-
-      Dos trenes AVE blancos en vías contiguas, bajo la estructura de hormigón
-      de la estación. Arriba, a la derecha, colgados en alto, un reloj y una
-      pantalla encendida con marco azul.
-    caption: Madrid-Puerta de Atocha, con dos AVE de la serie 100 en los andenes.
+      Un reloj y una pantalla encendida de marco azul, colgados en alto junto
+      a dos trenes AVE en vías contiguas.
+    caption: Madrid-Puerta de Atocha.
     place: Madrid Puerta de Atocha
     author: El Confidencial
     sourceUrl: https://f.elconfidencial.com/original/953/25d/11b/95325d11b9f8b9afe5cd9814a220349f.jpg
@@ -156,12 +140,9 @@ photos:
   - id: cordoba-central
     src: ./cordoba-central.jpg
     alt: >-
-      Un tren AVE junto al andén, bajo la marquesina blanca de una estación
-      encalada. Arriba a la derecha, sobre el andén de enfrente, cuelgan un
-      reloj y una pantalla con marco azul.
-    caption: >-
-      Córdoba, cuando la estación se rotulaba «Córdoba Central». Arriba a la
-      derecha, uno de estos conjuntos sobre el andén de enfrente.
+      Un reloj y una pantalla de marco azul colgados bajo la marquesina del
+      andén de enfrente, con un tren AVE en primer término.
+    caption: Córdoba, cuando la estación se rotulaba «Córdoba Central».
     place: Córdoba
     author: Grupo Joly
     sourceUrl: https://static.grupojoly.com/clip/6169ef5a-2494-4902-b5e1-2821bc19e888_4-3-aspect-ratio_default_0.jpg
@@ -170,9 +151,9 @@ photos:
   - id: santa-justa-anden
     src: ./santa-justa-anden.jpg
     alt: >-
-      Un andén visto desde arriba, lleno de viajeros entre dos trenes AVE. A un
-      lado y a otro cuelgan dos conjuntos de pantalla y reloj con marco azul.
-    caption: Un andén de Sevilla-Santa Justa, con dos de estos conjuntos a la vista.
+      Dos conjuntos de pantalla y reloj de marco azul colgados a uno y otro
+      lado de un andén lleno de viajeros, entre dos trenes AVE.
+    caption: Sevilla-Santa Justa. Dos conjuntos sobre un mismo andén.
     place: Sevilla-Santa Justa
     author: Grupo Joly
     source: grupojoly.com
@@ -200,12 +181,12 @@ references:
     author: Fundación de los Ferrocarriles Españoles
     publication: Docutren
     url: https://archivo.docutren.com/uploads/r/fototeca-2/b/f/2/bf29b027a1fc6ed459f7d0e4c8a37d107a1f909033b44aefda10f059dada29fb/FD_06045_141.jpg
-    note: Indicadores de andén del AVE de sus primeros años. No se ha comprobado si son estos.
+    note: Indicadores de andén del AVE; no se ha comprobado si son estos.
   - title: AVE, a todo tren
     author: Fundación de los Ferrocarriles Españoles
     publication: YouTube
     url: https://www.youtube.com/watch?v=lHQAvCp9ai0
-    note: Hacia el minuto 2:20, dos tomas de estos indicadores; una, de cerca.
+    note: Dos tomas de estos indicadores, una de cerca, hacia el minuto 2:20.
   - title: Viajeros al tren. El futuro viaje en tren
     author: RTVE
     date: '1999-08-03'
@@ -229,62 +210,54 @@ replica:
 stage: stub
 ---
 
-Cuando el AVE se estrenó, en 1992, sobre los andenes de la nueva línea de
-Madrid a Sevilla colgaban unos conjuntos de marco azul hechos de dos piezas
-unidas: una pantalla alargada de cristal líquido y, a su lado, un reloj de
-agujas en una caja propia, más pequeña y casi cuadrada. Se han fotografiado en
-Madrid-Puerta de Atocha, en Sevilla-Santa Justa, en Córdoba, en Ciudad Real y
-en la terminal que el AVE tuvo en el recinto de la Expo 92, en La Cartuja. En
-1999 seguían en Ciudad Real.
+Indicador de andén de [cristal líquido](../../tecnologias/lcd/) hecho de dos
+piezas unidas, de marco azul: una pantalla alargada y, a su lado, un reloj de
+agujas en una caja propia, más pequeña y casi cuadrada. De quién lo hizo solo
+se sabe lo que dice el marco: en la pantalla, abajo a la derecha, va impresa
+la marca [AEG](../../fabricantes/aeg/).
 
-Lo único que se sabe de quién los hizo lo dice el propio marco: en la pantalla,
-abajo a la derecha, va impresa la marca [AEG](../../fabricantes/aeg/). Es de la
-misma familia que un [indicador de andén más pequeño](../aeg-anden-pequeno/) y
-que los [tableros de los vestíbulos](../aeg-vestibulo/), con los que comparte
-la manera de escribir.
+Colgaba sobre los andenes de la línea de alta velocidad de Madrid a Sevilla
+cuando el AVE se estrenó, en 1992. Lo que comparte con el
+[indicador de andén pequeño](../aeg-anden-pequeno/) y con los
+[tableros de los vestíbulos](../aeg-vestibulo/) se cuenta en la
+[familia](../../familias/aeg-ave/).
 
-## La pantalla
+## Cómo es
 
-El cristal lleva tres filas de cinco módulos, del mismo ancho, separados por
-una raya clara. Los de la fila de arriba son más altos y escriben letras
-bastante mayores. Cada módulo tiene una banda que escribe y, encima y debajo,
-un margen de un tono algo distinto.
+El cristal lleva tres filas de cinco módulos del mismo ancho. Contadas en las
+fotografías, los de las dos filas de abajo tienen unas 33 columnas de
+segmentos y escriben mayúsculas. Los de la fila de arriba son más altos y
+tienen 24 columnas, más separadas, con letras bastante mayores; según la
+fotografía, escriben en mayúsculas o en minúsculas.
 
-Los módulos de las dos filas de abajo tienen 33 columnas, y escriben
-mayúsculas. Los de arriba, del mismo ancho, tienen 24 columnas, más
-separadas, y sus letras son bastante mayores: la
-fila de arriba escribe en mayúsculas o en minúsculas según la fotografía.
-Cómo son las columnas de segmentos, y cómo reparte el controlador el texto
-entre los módulos, se cuenta en la [familia](../../familias/aeg-ave/).
+El reloj tiene la esfera clara y sin números: los minutos van en trazos cortos
+y las horas en otros más largos y gruesos. Tiene dos agujas, la de los minutos
+fina y la de las horas más ancha y acabada en punta. En unas fotografías queda
+a la derecha de la pantalla y en otras a la izquierda.
 
-El renglón de arriba anuncia la hora y el destino del tren que va a salir del
-andén; debajo va el tipo de tren y lo que le sigue. Cada dato empieza en un
-módulo: la hora ocupa el primero y el destino arranca en el segundo; el tipo
-de tren ocupa el primero de su renglón y lo que le sigue arranca en el tercero
-(o en el primero que deje libre, si el tipo ocupa más), aunque el segundo
-quede vacío: en Atocha se leía «TALGO 200», un módulo en
-blanco y «VIA AVE». En una película de la Fundación de los Ferrocarriles Españoles la
-pantalla anuncia también trenes que llegan, con la palabra «PROCEDE».
+## Qué muestra
 
-## El reloj
+En las fotografías, el renglón de arriba lleva la hora y el destino del tren
+que va a salir, y debajo van el tipo de tren y las paradas. Cada dato empieza
+en un módulo: la hora ocupa el primero y el destino arranca en el segundo; el
+tipo de tren ocupa el primero de su renglón y lo que le sigue arranca en el
+tercero, aunque el segundo quede vacío.
 
-La esfera es clara y no lleva números: los minutos van en trazos cortos y las
-horas en otros más largos y gruesos. Tiene dos agujas, la de los minutos fina y
-de punta cuadrada y la de las horas más ancha y acabada en punta. Comparte el
-marco azul con la pantalla, pero no la caja.
+En una película de la Fundación de los Ferrocarriles Españoles la pantalla
+anuncia también un tren que llega, con la palabra «PROCEDE».
 
-El orden de las dos piezas cambia de un conjunto a otro: en unas fotografías el
-reloj queda a la derecha de la pantalla y en otras a la izquierda.
+## Dónde y cuándo
 
-## Dónde colgaban
+Las fotografías más antiguas son del día del viaje inaugural, en 1992, en
+Madrid-Puerta de Atocha y en la terminal que el AVE tuvo en el recinto de la
+Expo 92, en La Cartuja. RTVE filmó uno en Ciudad Real en 1999.
 
-Van en alto sobre el andén, colgados de la estructura de la estación o del
-brazo de un poste, y se repiten a lo largo del andén: en la fotografía de La
-Cartuja asoma, al lado del conjunto, otra caja con la misma marca.
+Iban colgados de la estructura de la estación o del brazo de un poste. En una
+fotografía de Sevilla-Santa Justa se ven dos sobre un mismo andén.
 
-En aquellos mismos años hubo en un vestíbulo de alta velocidad un
+En «Por documentar» hay un
 [tablero de salidas de cristal líquido](../../pendientes/#tablero-de-salidas-de-alta-velocidad)
-que podría ser de Ikusi y que todavía no tiene ficha.
+que anuncia trenes de esta línea y del que no se sabe ni el lugar ni la fecha.
 
 ## Una caja parecida en Alemania
 
@@ -302,20 +275,10 @@ dice que las dos cajas tengan el mismo origen.
 
 ## Lo que no se sabe
 
-- **Cuándo se retiraron**, y qué los sustituyó.
-- **Si la caja es la misma** que la del indicador alemán de paletas de
-  Núremberg, y de quién es: de AEG, de otra empresa o de un diseño que
-  compartían varias.
-- **Si los hubo también** en Puertollano, la otra estación de la línea.
-- **Qué parte de AEG los fabricó**, y si el reloj es suyo o de otra empresa.
-- **Dónde se filmaron** las dos tomas de la película de la Fundación de los
-  Ferrocarriles Españoles: el tren que la pantalla anuncia procede de
-  Sevilla, así que no es Santa Justa.
-- **Cómo se reparte «PROCEDE…»** en el primer plano de esa película: sus
-  letras empiezan cada cinco columnas, y la palabra siguiente queda fuera
-  del encuadre, así que no se sabe si el controlador ensanchó las letras o
-  escribía en casillas fijas.
-- **De quién son algunas fotografías.** Varias se han tomado de medios que las
-  publican sin decir el autor.
+- **Cuándo se retiraron y qué los sustituyó.**
+- **Si los hubo en Puertollano.** Es la otra estación de la línea.
+- **Qué parte de AEG los fabricó y de quién es el reloj.**
+- **De quién son algunas fotografías.** Se han tomado de medios que no dicen
+  el autor.
 
 Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).

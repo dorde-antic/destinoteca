@@ -2,9 +2,8 @@
 name: Panel LED de MP Electronics para ADIF
 summary: >-
   El tablero de salidas y llegadas de las estaciones de largo recorrido de
-  ADIF: siete trenes en paneles de LED, con hora, destino o
-  procedencia, tren, vía y observaciones, y una fila ancha de avisos. Poco a
-  poco lo sustituyen pantallas de vídeo.
+  ADIF: siete trenes en paneles de LED, con hora, destino o procedencia, tren,
+  vía y observaciones, y una fila ancha de avisos.
 kind: departure-board
 technologies:
   - led
@@ -61,8 +60,8 @@ variants:
   - id: sin-logotipo
     name: Sin logotipo
     description: >-
-      Los primeros tableros, fotografiados en Madrid Puerta de Atocha hacia
-      2009, no llevan el logotipo de adif en la cabecera.
+      Sin el logotipo de ADIF en la cabecera, como en tableros fotografiados
+      en Madrid Puerta de Atocha hacia 2009.
     replicaPreset:
       logo: false
 locations:
@@ -73,8 +72,9 @@ photos:
   - id: vestibulo-subterraneo
     src: ./chamartin-vestibulo-inferior.jpg
     alt: >-
-      Dos tableros de salidas de adif, uno junto al otro, en lo alto de una
+      Dos tableros de salidas de ADIF, uno junto al otro, en lo alto de una
       pared blanca con el nombre de la estación, junto a un reloj cuadrado.
+    caption: Madrid Chamartín, vestíbulo inferior.
     place: Madrid-Chamartín-Clara Campoamor
     author: Oier Lauzirika Zarrabeitia
     ownWork: true
@@ -84,29 +84,26 @@ references:
   - title: Sobre nosotros
     author: MP Electronics
     url: https://www.mpelectronics.es/sobre-nosotros/
-    note: La historia de la empresa, que cita las estaciones de ADIF de Atocha, Sants y Chamartín entre sus grandes encargos.
+    note: La historia de la empresa, que cita las estaciones de ADIF de Atocha, Sants y Chamartín entre sus encargos.
 replica:
   id: mp-electronics-adif
 stage: stub
 ---
 
-Es el tablero de salidas y llegadas que se ve en las estaciones de largo
-recorrido de ADIF, a menudo en grupo: en las grandes estaciones cuelgan
-varios uno al lado del otro, o uno encima de otro, y cada uno sigue con los
-trenes del anterior. Entre ellos suele colgar un
-[reloj Festina cuadrado](../festina-adif-reloj-cuadrado/). Sigue en servicio, pero
-poco a poco lo sustituyen pantallas de vídeo.
-
-Lo fabricó [MP Electronics](../../fabricantes/mp-electronics/), de Palamós
-(Girona), cuyo nombre aparece en una pequeña placa bajo los paneles. La
-empresa cuenta las estaciones de ADIF de Atocha, Sants y Chamartín entre sus
-grandes encargos.
+Es el tablero de salidas y llegadas de [LED](../../tecnologias/led/) de las
+estaciones de largo recorrido de [ADIF](../../operadores/adif/). Lo fabricó
+[MP Electronics](../../fabricantes/mp-electronics/), de Palamós (Girona), cuyo
+nombre aparece en una pequeña placa bajo los paneles; la empresa cuenta las
+estaciones de ADIF de Atocha, Sants y Chamartín entre sus grandes encargos.
+Hay tableros del mismo aspecto con la placa de otras empresas, que se cuentan
+más abajo. Lo que comparte con los demás equipos de la serie se cuenta en la
+[familia](../../familias/mp-electronics-adif/).
 
 ## Cómo es
 
-Bajo una cabecera verde con el título y el logotipo de adif, los rótulos
-impresos de las columnas y siete filas de trenes. Cada fila no es una sola
-pantalla, sino cinco paneles de LED separados, uno por columna:
+Bajo una cabecera verde con el título y el logotipo de ADIF van los rótulos
+impresos de las columnas y siete filas. Cada fila no es una sola pantalla,
+sino cinco paneles de LED separados, uno por columna:
 
 | Columna | Caracteres |
 | --- | --- |
@@ -116,51 +113,51 @@ pantalla, sino cinco paneles de LED separados, uno por columna:
 | Vía | 4 |
 | Observaciones | 14 |
 
-En el tren, el producto va a la izquierda y el número a la derecha. Cuando
-dos trenes van acoplados se escriben los dos números, y del producto solo cabe
-la primera letra.
-
-Debajo, una fila más ancha da avisos que se desplazan de derecha a izquierda,
-casi siempre en rojo; sin avisos, repite el título del tablero.
-
-## La tipografía
+Debajo, una fila más ancha da los avisos.
 
 Cada carácter ocupa 7 columnas y una en blanco, en paneles de 11 filas que
 las mayúsculas llenan de arriba abajo. Los trazos verticales tienen dos LED de
-grueso y los horizontales uno, y el cero lleva una barra. Como no queda sitio
-para una tilde sobre una mayúscula, las vocales acentuadas y la eñe se
-escriben en minúscula, con la tilde encima.
+grueso y los horizontales uno, y el cero lleva una barra. Las vocales
+acentuadas y la eñe se escriben en minúscula, con la tilde encima.
 
-## Variantes
+La cabecera va en castellano y en inglés y, en las fotografías de Cataluña y
+de la Comunitat Valenciana, con el catalán o el valenciano en medio; con tres
+lenguas, los rótulos de las columnas ocupan tres líneas en lugar de dos. Unos
+tableros tienen la cabecera toda verde y otros llevan el título en una pestaña
+gris claro; algunos, fotografiados hacia 2009, no tienen el logotipo de ADIF.
+El rótulo inglés de las observaciones tampoco es el mismo en todos. Las filas
+se han fotografiado en ámbar en Madrid, en verde en Barcelona Sants y en rojo
+en la Comunitat Valenciana.
 
-La cabecera cambia según la región: siempre en castellano y en inglés, y en
-medio, si la hay, en la lengua cooficial (catalán, valenciano, euskera o
-gallego); con tres lenguas, los rótulos de las columnas ocupan tres líneas en
-lugar de dos. Unos tableros tienen la
-cabecera toda verde y otros llevan el título en una pestaña gris claro. Los
-más antiguos no tienen el logotipo de adif. El rótulo inglés de las
-observaciones tampoco es el mismo en todos.
+## Qué muestra
+
+Siete trenes, con la hora, el destino o la procedencia, el tren, la vía y las
+observaciones. En el tren, el producto va a la izquierda y el número a la
+derecha; cuando dos trenes van acoplados se escriben los dos números, y del
+producto solo cabe la primera letra. Los avisos de la fila de abajo se
+desplazan, casi siempre en rojo; sin avisos, la fila repite el título del
+tablero.
+
+## Dónde y cuándo
+
+A menudo cuelgan varios juntos, uno al lado de otro o uno encima de otro, y
+cada uno sigue con los trenes del anterior. En el vestíbulo inferior de
+Madrid Chamartín hay dos, con un
+[reloj Festina cuadrado](../festina-adif-reloj-cuadrado/) al lado.
 
 ## Lo que no se sabe
 
-- **Los rótulos en euskera y en gallego.** La réplica usa las palabras
-  habituales, pero no se han visto en ninguna fotografía.
-- **Cuándo se instalaron.** La historia de la empresa menciona estos
-  encargos antes de los cambios de 2008, pero no da fechas; tampoco se sabe
-  en qué año llegó cada estación, ni si alguno es un equipo anterior
-  reformado.
+- **Cuándo se instalaron.** La historia de la empresa cita estos encargos sin
+  dar fechas.
 - **En qué otras estaciones hay o hubo.**
-- **Quién hizo cada tablero.** En las estaciones de adif hay tableros de este
-  aspecto de al menos tres empresas. Los que se han fotografiado con placa,
-  como uno de Barcelona-Sants, llevan la de MP Electronics; los del acceso a la
-  alta velocidad de Sevilla-Santa Justa llevan la de
-  [DSTA](../../pendientes/#dsta), de Tres Cantos, que además dice
-  haber hecho los de Valencia-Joaquín Sorolla en 2010; y en Málaga María
-  Zambrano se lee la de
-  [Alba Electrónica](../../pendientes/#alba-electrónica), en tableros que solo
-  se diferencian en la fila de avisos. Puede que unas fabricaran para otras o
-  que alguna hiciera la integración; separar unos de otros está por hacer.
-- **Qué deciden las observaciones**: desde cuántos minutos de retraso se
-  avisa, y cuándo se da la hora estimada y cuándo solo el retraso.
+- **Quién hizo cada tablero.** Hay tableros de este aspecto con la placa de
+  al menos tres empresas: la de MP Electronics, en uno de Barcelona Sants; la
+  de [DSTA](../../pendientes/#dsta), de Tres Cantos, en los del acceso a la
+  alta velocidad de Sevilla-Santa Justa (DSTA dice además haber hecho los de
+  Valencia-Joaquín Sorolla en 2010); y la de
+  [Alba Electrónica](../../pendientes/#alba-electrónica) en Málaga María
+  Zambrano, en tableros que solo se diferencian en la fila de avisos.
+- **Cómo son los rótulos en euskera y en gallego.** No se han visto en
+  ninguna fotografía.
 
 Si tienes fotografías o datos, [puedes aportarlos](../../contribuir/).
