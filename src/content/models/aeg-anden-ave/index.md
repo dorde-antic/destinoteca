@@ -73,7 +73,8 @@ photos:
     alt: >-
       El reloj y el comienzo de la pantalla, de cerca y desde abajo, con las
       columnas de segmentos de las letras a la vista.
-    caption: Lugar sin identificar. Fotograma compuesto, con las columnas de segmentos a la vista.
+    caption: Madrid-Puerta de Atocha. Fotograma compuesto, con las columnas de segmentos a la vista.
+    place: Madrid Puerta de Atocha
     author: Fundación de los Ferrocarriles Españoles
     sourceUrl: https://www.youtube.com/watch?v=lHQAvCp9ai0
     source: YouTube, «AVE, a todo tren»
@@ -83,7 +84,8 @@ photos:
     alt: >-
       Una pantalla encendida y un reloj colgados sobre un andén lleno de
       viajeros que salen de un tren AVE.
-    caption: Lugar sin identificar. Fotograma compuesto, con la pantalla anunciando una llegada.
+    caption: Madrid-Puerta de Atocha. Fotograma compuesto, con la pantalla anunciando una llegada.
+    place: Madrid Puerta de Atocha
     author: Fundación de los Ferrocarriles Españoles
     sourceUrl: https://www.youtube.com/watch?v=lHQAvCp9ai0
     source: YouTube, «AVE, a todo tren»
