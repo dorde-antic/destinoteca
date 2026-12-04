@@ -62,6 +62,21 @@ describe('Solari split-flap boards', () => {
     expect(svg.match(/fill="#ff5b38"/g)).toHaveLength(1);
   });
 
+  it('blink the lamps in turn for a train at the platform or about to leave', () => {
+    const at = (minutes: number, extra: Partial<Service> = {}): Service => ({ id: 'x', destination: { name: 'Atocha' }, here: { departure: { scheduled: NOW + minutes * 60000 } }, ...extra });
+    const lamps = (service: Service) => present('largo', view([service])).rows[0]!.l;
+    expect(lamps(at(30))).toBe('');
+    expect(lamps(at(2))).toBe('*');
+    expect(lamps(at(30, { presence: 'at-stop' }))).toBe('*');
+    expect(lamps(at(30, { boarding: 'final-call' }))).toBe('*');
+
+    const frame = { rows: [{ h: '14.05', l: '*' }] };
+    const options = { drum: 'rotulado', flaps: [], fallback: 'rotulada', animate: true, speed: 14 };
+    // Drawn without a clock, one of the two is lit; a steady count still lights that many.
+    expect(renderToString('largo', frame, options).match(/fill="#ff5b38"/g)).toHaveLength(1);
+    expect(renderToString('largo', { rows: [{ l: '2' }] }, options).match(/fill="#ff5b38"/g)).toHaveLength(2);
+  });
+
   it('carry a hand-typed board in the URL', () => {
     // Links from when boards could be stacked still open, on one board.
     const config = readConfig(solariCercanias, new URLSearchParams('t1=TRANVIA&o1=AVILA&a1=15.52&ancho=2&alto=2'));

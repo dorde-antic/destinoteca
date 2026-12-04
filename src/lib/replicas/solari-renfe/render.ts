@@ -1,6 +1,6 @@
 import { cp437, h, toDocument, toDom, type VNode } from '../../hardware';
 import type { Ticker } from '../../player/ticker';
-import type { SolariFrame, SolariOptions, SolariRow } from './def';
+import { ALTERNATING, type SolariFrame, type SolariOptions, type SolariRow } from './def';
 import { cardFor, drumOf, fallbackOf, plateOf, textOf, type Fallback } from './drum';
 import { PLATE, type Pills } from './logos';
 import { LETTER_MARGIN, LETTER_SIZE, LETTER_SQUEEZE, wordLines } from './words';
@@ -109,7 +109,18 @@ function flapValue(flap: Flap, row: SolariRow | undefined, drum: string[], fallb
   }
 }
 
-const lampsLit = (row: SolariRow | undefined): number => Math.max(0, Math.min(2, Number(row?.l) || 0));
+/**
+ * Whether lamp `which` of a row is lit. Steady lamps are lit by count; blinking
+ * ones take turns, and `phase` says whose it is. Drawn without a clock, the first.
+ */
+const lampLit = (row: SolariRow | undefined, which: number, phase = 0): boolean => {
+  const l = row?.l?.trim();
+  if (l === ALTERNATING) return which === phase;
+  return which < Math.max(0, Math.min(2, Number(l) || 0));
+};
+
+/** How long each lamp stays lit before the other takes over. Not measured: the boards' pace is not known. */
+const BLINK_MS = 500;
 
 // --- Drawing ----------------------------------------------------------------------
 
@@ -223,7 +234,7 @@ function scene(variant: Variant, frame: SolariFrame, options: SolariOptions, pil
     const flapRefs = refs ? (refs.flaps[i] = {}) : undefined;
     nodes.push(...flapNodes(flap, flapValue(flap, frame.rows[flap.row], drum, fallback), pills, flapRefs));
   });
-  lamps.forEach((lamp, i) => nodes.push(lampNode(lamp, lamp.which < lampsLit(frame.rows[lamp.row]), refs ? (element) => (refs.lamps[i] = element) : undefined)));
+  lamps.forEach((lamp, i) => nodes.push(lampNode(lamp, lampLit(frame.rows[lamp.row], lamp.which), refs ? (element) => (refs.lamps[i] = element) : undefined)));
   return nodes;
 }
 
@@ -366,8 +377,21 @@ export function mount(variant: Variant, host: Element, initial: SolariOptions, e
     return `matrix(1,0,0,${Math.max(0.001, scale)},0,${y * (1 - Math.max(0.001, scale))})`;
   };
 
+  /** Which lamp of a blinking row is lit; changed only when it turns, so the rest of the time costs nothing. */
+  let phase = 0;
+  const paintLamps = (): void =>
+    lampRefs.forEach((lamp, i) => {
+      const info = lamps[i];
+      if (info) lamp.setAttribute('fill', lampLit(frame.rows[info.row], info.which, phase) ? LAMP_ON : LAMP_OFF);
+    });
+
   const unsubscribe = env.ticker.subscribe((time) => {
     now = time;
+    const turn = Math.floor(now / BLINK_MS) % 2;
+    if (turn !== phase) {
+      phase = turn;
+      paintLamps();
+    }
     for (const state of states) {
       if (state.steps <= 0) continue;
       if (state.phase === 0) beginStep(state);
@@ -408,10 +432,7 @@ export function mount(variant: Variant, host: Element, initial: SolariOptions, e
         state.steps = (state.phase ? 1 : 0) + stepsBetween(state.flap.seq, state.position, target);
         if (state.steps === 0 && target !== state.shown) state.steps = 1;
       }
-      lampRefs.forEach((lamp, i) => {
-        const info = lamps[i];
-        if (info) lamp.setAttribute('fill', info.which < lampsLit(next.rows[info.row]) ? LAMP_ON : LAMP_OFF);
-      });
+      paintLamps();
     },
     setOptions(next: SolariOptions): void {
       const reshape =

@@ -13,7 +13,7 @@ import {
   type Service,
   type View,
 } from '../../model';
-import { rowsOf, type SolariFrame, type SolariRow } from './def';
+import { ALTERNATING, rowsOf, type SolariFrame, type SolariRow } from './def';
 import type { Variant } from './geometry';
 
 const fold = cp437.fold;
@@ -40,6 +40,23 @@ const timeOf = (event: EventTime | undefined, view: View): string => {
   return at === undefined ? '' : clockTime(at, view.timeZone).replace(':', '.');
 };
 
+/**
+ * How long before its departure a train counts as about to leave, for the
+ * lamps. The boards' own rule is not known: this is a choice, not a measure.
+ */
+const IMMINENT_MS = 3 * 60_000;
+
+/**
+ * The lamps of a row blink in turn while its train is at the platform or about
+ * to leave (`ALTERNATING`); otherwise they stay off.
+ */
+function lamps(service: Service, view: View): string {
+  if (service.presence === 'at-stop' || service.boarding === 'open' || service.boarding === 'final-call') return ALTERNATING;
+  const departure = service.here?.departure;
+  const at = departure?.estimated ?? departure?.scheduled;
+  return at !== undefined && at - view.now <= IMMINENT_MS && at >= view.now - 60_000 ? ALTERNATING : '';
+}
+
 const train = (service: Service): string => fold(service.product?.shortName ?? text(service.product?.name)).trim();
 const platform = (service: Service): string => platformDigits(confirmedPlatform(service.here?.platform)) ?? '';
 const origin = (service: Service): Place | undefined => service.origin ?? service.callsBefore?.[0]?.place;
@@ -52,7 +69,7 @@ function longDistance(service: Service, view: View): SolariRow {
     p: via ? fitName(via, 18, fold) : '',
     h: timeOf(service.here?.departure, view),
     v: platform(service),
-    l: '',
+    l: lamps(service, view),
   };
 }
 
@@ -68,7 +85,7 @@ function commuter(service: Service, view: View): SolariRow {
     d: ends ? '' : placeText(destinationsOf(service)),
     s: ends ? '' : timeOf(service.here?.departure, view),
     v: platform(service),
-    l: '',
+    l: lamps(service, view),
   };
 }
 

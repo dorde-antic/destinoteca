@@ -373,7 +373,7 @@ export const player: Record<string, string> = {
   'solari.frame.llegada': 'Llegada',
   'solari.frame.salida': 'Salida',
   'solari.frame.via': 'Vía',
-  'solari.frame.luces': 'Luces (0-2)',
+  'solari.frame.luces': 'Luces (0-2, * parpadean)',
   'solari.frame.row1': 'Fila 1',
   'solari.frame.row2': 'Fila 2',
   'solari.frame.row3': 'Fila 3',
