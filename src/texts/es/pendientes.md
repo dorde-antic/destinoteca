@@ -322,29 +322,19 @@ sobre Metrovalencia, sin estación conocida, y
 [otra](https://thegfsojourner.com/wp-content/uploads/2023/09/PXL_20230312_072717646-772x1024.jpg)
 de la entrada «[How to get to Castellón from Valencia](https://thegfsojourner.com/how-to-get-to-castellon-from-valencia/)»
 del blog The GF Sojourner (septiembre de 2023), tomada en la parada de Xàtiva.
+Un [tuit de @martnmontn](https://x.com/martnmontn/status/2127352453746085933)
+muestra este mismo cartel; el tuit no se pudo leer al recogerlo, así que no se
+sabe la estación ni el contenido de sus fotografías.
 
 **Falta:**
 
 - **El fabricante.** Lo diría una fotografía en la que se lea la placa.
-- **La estación de la fotografía de Reddit.**
+- **La estación de la fotografía de Reddit y la del tuit.**
 - **En qué otras paradas hay carteles como este.**
 - **Los autores de las fotografías, sus fechas y sus derechos.** Hasta tenerlos
   no se incluyen en el archivo.
 - **Más fotografías, de cerca y de frente.**
 - **Si los discos son electromagnéticos.**
-
-### Equipo de FGV en un tuit
-
-Un [tuit de @martnmontn](https://x.com/martnmontn/status/2127352453746085933)
-con equipo de información de Ferrocarrils de la Generalitat Valenciana
-(FGV). El tuit no se pudo leer al recogerlo.
-
-**Falta:**
-
-- **Ver el equipo.**
-- **La estación.**
-- **El fabricante.**
-- **El autor de las fotografías y sus derechos.**
 
 ### Indicador de paletas de Nürnberg Nordbahnhof (Alemania)
 
