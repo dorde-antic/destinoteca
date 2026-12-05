@@ -336,3 +336,20 @@ language prefix). UI strings live in `src/i18n/es/` behind `t()`.
 | `npm run check` | Types, content schemas |
 | `npm run build` | The static site into `dist/` |
 | `npm run lint:dist` | No link in `dist/` escapes the base path |
+
+### Outdoor weather alongside a manually entered route
+
+The `madrid-weather` source provides outdoor temperature for central Madrid
+from Open-Meteo, plus a manually entered route and Madrid's device clock.
+It is offered only to readers of `temperature`, so existing displays keep
+their source choices. `BoardSnapshot.weather` passes through `View` without
+source-specific fields; the Civia presenter consumes it and remains a pure
+renderer. `Call.connections` carries only interchanges entered by the user.
+
+Clock and weather each have independent live/manual controls. A manual clock
+anchors the shared station clock frozen; live time uses `Europe/Madrid`,
+including daylight-saving changes. Weather requests use a separate real clock
+for freshness validation, poll every 15 minutes, time out after 10 seconds,
+and are cancelled when the source stops. Missing or stale weather clears the
+temperature instead of displaying an old reading as current. Raw mode and
+legacy `hora`/`temperatura` URLs keep their fixed, manually entered values.

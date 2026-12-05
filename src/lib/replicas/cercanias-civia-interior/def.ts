@@ -22,8 +22,12 @@ export const frameSchema: ParamSchema = { fields: [
 ] };
 export const civiaInterior: ReplicaDef = {
   id: 'cercanias-civia-interior', viewBox: { width: 800, height: 640 },
-  reads: ['services', 'time'], needs: { services: 1, calls: true },
+  reads: ['services', 'time', 'temperature'], needs: { services: 1, calls: true },
   options: optionsSchema, frame: frameSchema,
+  sourceDefaults: { 'madrid-weather': {
+    line: 'C-7', destination: 'CHAMARTÍN', stop1: 'ATOCHA', stop2: 'RECOLETOS', stop3: 'NUEVOS MINISTERIOS', stop4: 'CHAMARTÍN',
+    connection1: 'both', connection2: '', connection3: 'both', connection4: 'both',
+  } },
   selection: () => ({ events: 'departures', platforms: 'any', portions: 'merge', sortBy: 'scheduled', keepAfterMs: 30000,
     includeCancelled: false, window: { size: 1, mode: 'top', dwellMs: 0 } }),
   load: async () => (await import('./index')).default,

@@ -9,7 +9,7 @@ const str = (v: unknown): string => typeof v === 'string' ? v : '';
 const upper = (v: unknown): string => str(v).toLocaleUpperCase('es');
 
 export function blank(view: View): Values {
-  return { line: '', destination: '', time: clockTime(view.now, view.timeZone), stop1: '', stop2: '', stop3: '', stop4: '' };
+  return { ...(view.weather ? { temperature: typeof view.weather.temperatureC === 'number' ? `${Math.round(view.weather.temperatureC)}°C` : '—°C' } : {}), line: '', destination: '', time: clockTime(view.now, view.timeZone), stop1: '', stop2: '', stop3: '', stop4: '' };
 }
 
 /** Station feeds supply a route preview, not the position of a moving vehicle. */
@@ -19,8 +19,12 @@ export function present(view: View): Values {
   if (!service) return frame;
   frame.line = service.line?.name ?? '';
   frame.destination = service.headsign ? text(service.headsign) : service.destination?.name ?? '';
-  const stops = service.callsAfter?.filter(call => call.status !== 'skipped' && call.status !== 'cancelled').map(call => call.place.name) ?? [];
-  for (let i = 0; i < 4; i++) frame[`stop${i + 1}`] = stops[i] ?? '';
+  const stops = service.callsAfter?.filter(call => call.status !== 'skipped' && call.status !== 'cancelled') ?? [];
+  for (let i = 0; i < 4; i++) {
+    frame[`stop${i + 1}`] = stops[i]?.place.name ?? '';
+    const connections = stops[i]?.connections ?? [];
+    frame[`connection${i + 1}`] = connections.includes('metro') ? (connections.includes('commuter') ? 'both' : 'metro') : connections.includes('commuter') ? 'cercanias' : '';
+  }
   return frame;
 }
 
@@ -50,7 +54,7 @@ export function drawing(frame: Values, options: Values): VNode {
     h('rect', { x: 62, y: 56, width: 676, height: 514, fill: '#f1f0f5' }),
     h('rect', { x: 62, y: 56, width: 676, height: 188, fill: '#df0026' }),
     headerRoundel(),
-    label([str(options.temperature), str(frame.time)].filter(Boolean).join('  |  '), 560, 96, 20, 162, '#fff', 400),
+    label([str(frame.temperature ?? options.temperature), str(frame.time)].filter(Boolean).join('  |  '), 560, 96, 20, 162, '#fff', 400),
     label(upper(frame.line), 80, 207, 42, 105, '#fff'),
     label(upper(frame.destination), 194, 204, 32, 510, '#fff'),
     label(upper(options.unit), 638, 231, 13, 84, '#fff'),

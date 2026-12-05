@@ -24,8 +24,7 @@ photos:
 replica:
   id: cercanias-civia-interior
   params:
-    source: raw
-    temperatura: 19°C
+    source: madrid-weather
   poster:
     temperatura: 19°C
 ---
