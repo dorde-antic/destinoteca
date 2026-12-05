@@ -1,4 +1,8 @@
 export const player: Record<string, string> = {
+  'vallecas.line': 'Línea',
+  'vallecas.destination': 'Destino',
+  'vallecas.minutes': 'Minutos',
+  'vallecas.stops': 'Paradas (texto deslizante)',
   'civia.connection1': 'Correspondencias de la parada 1',
   'civia.connection2': 'Correspondencias de la parada 2',
   'civia.connection3': 'Correspondencias de la parada 3',

@@ -1,3 +1,4 @@
+import { aesysVallecas } from './aesys-vallecas/def';
 import { civiaInterior } from './cercanias-civia-interior/def';
 import { REPLICA_IDS, type ReplicaId } from './ids';
 import { andenElectromagnetico } from './page-iberica-anden-electromagnetico/def';
@@ -37,6 +38,7 @@ import type { ReplicaDef } from './types';
  * and a line here.
  */
 const REGISTRY: Record<ReplicaId, ReplicaDef> = {
+  'aesys-vallecas': aesysVallecas,
   'page-iberica-anden-electromagnetico': andenElectromagnetico,
   'page-iberica-vestibulo-2-lineas': vestibulo2,
   'page-iberica-vestibulo-4-lineas': vestibulo4,
