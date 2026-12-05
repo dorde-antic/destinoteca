@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { lineColors } from '../src/lib/replicas/cercanias-civia-interior/colors';
 import { describe, expect, it } from 'vitest';
 import type { View } from '../src/lib/model';
 import { defaults, decode } from '../src/lib/params';
@@ -45,4 +46,16 @@ describe('Civia interior display', () => {
   mounted.destroy();
   expect(host.children).toHaveLength(0);
  });
+});
+
+it('colours only the lower header with the Madrid line palette', () => {
+ expect(lineColors('C-4a').background).toBe('#2c3696');
+ expect(lineColors(' c4B ').background).toBe('#2c3696');
+ expect(lineColors('C-2').background).toBe('#269f44');
+ expect(lineColors('C-5').foreground).toBe('#535357');
+ expect(lineColors('C-10').foreground).toBe('#535357');
+ expect(lineColors('unknown').background).toBe('#df0026');
+ const svg = renderToString({ ...defaults(civiaInterior.frame!), line: 'C-4a' }, options);
+ expect(svg).toContain('y="140" width="676" height="104" fill="#2c3696"');
+ expect(svg).toContain('y="56" width="676" height="188" fill="#df0026"');
 });

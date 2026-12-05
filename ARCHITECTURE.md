@@ -363,3 +363,8 @@ The Civia presenter takes the first three stops and the final stop when more
 than four remain, with a dashed route segment between the third and final rows, following
 the additional reference image supplied by contributor Djordje Antic.
 The reference image is not committed. No automatic journey timing is invented.
+
+The Civia lower header uses the Madrid line badge palette sampled from the
+January 2025 Renfe map; these are not calibrated LCD colours. The top strip
+remains red, following the contributor’s C-4a reference. Unknown line names
+retain the red fallback. C-5 and C-10 use the map’s dark lettering.

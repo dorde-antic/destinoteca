@@ -1,3 +1,4 @@
+import { lineColors } from './colors';
 import { metro } from './metro';
 import { h, toDocument, toDom, type VNode } from '../../hardware/svg';
 import { clockTime, text, type View } from '../../model';
@@ -48,6 +49,7 @@ function label(value: string, x: number, y: number, size: number, width: number,
 
 /** Proportions from one oblique photograph; drawing units are not physical dimensions. */
 export function drawing(frame: Values, options: Values): VNode {
+  const colors = lineColors(str(frame.line));
   const stops = [1, 2, 3, 4].map(i => upper(frame[`stop${i}`]));
   const nodes: VNode[] = [
     h('title', {}, ['Pantalla interior de Cercanías Civia']),
@@ -55,11 +57,12 @@ export function drawing(frame: Values, options: Values): VNode {
     h('rect', { x: 40, y: 34, width: 720, height: 558, rx: 3, fill: '#101210' }),
     h('rect', { x: 62, y: 56, width: 676, height: 514, fill: '#f1f0f5' }),
     h('rect', { x: 62, y: 56, width: 676, height: 188, fill: '#df0026' }),
+    h('rect', { x: 62, y: 140, width: 676, height: 104, fill: colors.background }),
     headerRoundel(),
     label([str(frame.temperature ?? options.temperature), str(frame.time)].filter(Boolean).join('  |  '), 560, 96, 20, 162, '#fff', 400),
-    label(upper(frame.line), 80, 207, 42, 105, '#fff'),
-    label(upper(frame.destination), 194, 204, 32, 510, '#fff'),
-    label(upper(options.unit), 638, 231, 13, 84, '#fff'),
+    label(upper(frame.line), 80, 207, 42, 105, colors.foreground),
+    label(upper(frame.destination), 194, 204, 32, 510, colors.foreground),
+    label(upper(options.unit), 638, 231, 13, 84, colors.foreground),
   ];
   const populated = stops.map((s, i) => s ? i : -1).filter(i => i >= 0);
   if (populated.length) {
