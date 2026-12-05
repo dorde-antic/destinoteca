@@ -67,7 +67,7 @@ export const catalog: Record<string, string> = {
   'catalog.home.families': 'Familias',
   'catalog.home.familiesLead': 'Equipos que comparten fabricante, diseño e historia. Cada familia cuenta lo que tienen en común y lleva a la ficha de cada uno, muchas con una réplica interactiva.',
   'catalog.home.installations': 'Instalaciones',
-  'catalog.home.installationsLead': 'Los equipos tal y como colgaban juntos en un lugar concreto, con las placas que los acompañaban: varios tableros con un reloj en medio, una pared de un vestíbulo. Todos muestran los mismos trenes.',
+  'catalog.home.installationsLead': 'Los equipos tal y como se colocaban y combinaban en un lugar concreto. También puede incluir los rótulos que los acompañan.',
   'catalog.home.others': 'Otras fichas',
   'catalog.home.othersLead': 'Equipos que no forman parte de ninguna familia del archivo, primero los que tienen réplica.',
   'catalog.home.explore': 'Explorar por',
