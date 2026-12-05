@@ -1,6 +1,12 @@
 export const madrid: Record<string, string> = {
-  'madrid.label': 'Hora y temperatura de Madrid',
-  'madrid.description': 'Hora actual de Madrid y temperatura exterior, con un recorrido escrito a mano.',
+  'madrid.label': 'Cercanías Madrid · recorrido, hora y temperatura',
+  'madrid.description': 'Hora actual de Madrid y temperatura exterior, con un recorrido de Cercanías seleccionable o escrito a mano.',
+  'madrid.routeMode': 'Recorrido',
+  'madrid.route.line': 'Simular una línea de Cercanías',
+  'madrid.routeLine': 'Línea de Cercanías',
+  'madrid.from': 'Estación actual',
+  'madrid.to': 'Hacia / destino',
+  'madrid.route.help': 'En la simulación, busca la estación actual y el destino dentro de la línea elegida. El sentido se calcula entre ambas; cambia la estación actual para avanzar. Se muestran la actual y hasta tres estaciones siguientes. Esta ventana de cuatro filas es una suposición: no está documentado cómo esta versión del equipo muestra recorridos más largos. En Manual se usan los campos de texto inferiores.',
   'madrid.clockMode': 'Reloj',
   'madrid.clock.live': 'Hora actual de Madrid',
   'madrid.manual': 'Manual',
@@ -24,5 +30,5 @@ export const madrid: Record<string, string> = {
   'madrid.connection.metro': 'Metro',
   'madrid.connection.cercanias': 'Cercanías',
   'madrid.connection.both': 'Metro y Cercanías',
-  'madrid.credit': 'Temperatura exterior de Madrid: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Estimación meteorológica actualizada cada 15 minutos; no es una medición del interior del tren. Si no está disponible, se muestra —°C. El reloj sigue la hora del dispositivo en la zona Europe/Madrid. El recorrido y las correspondencias se introducen a mano.',
+  'madrid.credit': 'Temperatura exterior de Madrid: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Estimación meteorológica actualizada cada 15 minutos; no es una medición del interior del tren. Si no está disponible, se muestra —°C. El reloj sigue la hora del dispositivo en la zona Europe/Madrid. Tramos y correspondencias de la simulación: <a href="https://www.renfe.com/content/dam/renfe-viajeros/cercanias/mapas/pdf/Mapa_Madrid_Cercanias.pdf" target="_blank" rel="noopener noreferrer">plano de Renfe de enero de 2025</a>. No incluye CIVIS ni cambios temporales, y no acredita que un Civia opere en cada línea. También se puede escribir el recorrido a mano.',
 };

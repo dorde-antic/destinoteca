@@ -6,6 +6,7 @@ export const optionsSchema: ParamSchema = { fields: [
   { key: 'temperature', urlKey: 'temperatura', type: 'text', label: 'civia.temperature', help: 'civia.temperature.help', default: '', maxLength: 8 },
 ] };
 export const frameSchema: ParamSchema = { fields: [
+  { key: 'continues', urlKey: 'continua', type: 'boolean', label: 'civia.continues', default: false },
   { key: 'line', urlKey: 'linea', type: 'text', label: 'civia.line', default: 'C-7', maxLength: 8 },
   { key: 'destination', urlKey: 'destino', type: 'text', label: 'civia.destination', default: 'CHAMARTÍN', maxLength: 48 },
   { key: 'time', urlKey: 'hora', type: 'text', label: 'civia.time', default: '20:32', maxLength: 5 },

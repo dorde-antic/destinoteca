@@ -340,11 +340,11 @@ language prefix). UI strings live in `src/i18n/es/` behind `t()`.
 ### Outdoor weather alongside a manually entered route
 
 The `madrid-weather` source provides outdoor temperature for central Madrid
-from Open-Meteo, plus a manually entered route and Madrid's device clock.
+from Open-Meteo, plus a selected or manually entered route and Madrid's device clock.
 It is offered only to readers of `temperature`, so existing displays keep
 their source choices. `BoardSnapshot.weather` passes through `View` without
 source-specific fields; the Civia presenter consumes it and remains a pure
-renderer. `Call.connections` carries only interchanges entered by the user.
+renderer. `Call.connections` carries interchanges entered by the user or transcribed from the route map.
 
 Clock and weather each have independent live/manual controls. A manual clock
 anchors the shared station clock frozen; live time uses `Europe/Madrid`,
@@ -353,3 +353,12 @@ for freshness validation, poll every 15 minutes, time out after 10 seconds,
 and are cancelled when the source stops. Missing or stale weather clears the
 temperature instead of displaying an old reading as current. Raw mode and
 legacy `hora`/`temperatura` URLs keep their fixed, manually entered values.
+
+The optional route simulation uses ordered Madrid lines from Renfe’s January
+2025 schematic, with current station and destination lookups restricted to
+the selected line. It includes the selected current station, follows either
+direction and stops at the selected destination. It is not a live operational
+feed or evidence of Civia allocation. Old URLs retain manual route mode.
+The Civia presenter takes four rows and extends the route line when more
+remain; the settings explicitly label this overflow treatment as an
+unverified simulation assumption. No automatic journey timing is invented.

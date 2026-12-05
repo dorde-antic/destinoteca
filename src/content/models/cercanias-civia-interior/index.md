@@ -25,6 +25,9 @@ replica:
   id: cercanias-civia-interior
   params:
     source: madrid-weather
+    recorrido: line
+    desde: atocha
+    hasta: chamartin
   poster:
     temperatura: 19°C
 ---

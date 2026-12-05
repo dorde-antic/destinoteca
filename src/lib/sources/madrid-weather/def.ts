@@ -2,6 +2,12 @@ import type { ParamSchema } from '../../params';
 import type { SourceDef } from '../types';
 
 export const madridConfig: ParamSchema = { fields: [
+  { key: 'routeMode', urlKey: 'recorrido', type: 'select', label: 'madrid.routeMode', help: 'madrid.route.help', default: 'manual', choices: [
+    { value: 'line', label: 'madrid.route.line' }, { value: 'manual', label: 'madrid.manual' },
+  ] },
+  { key: 'routeLine', urlKey: 'ruta', type: 'select', label: 'madrid.routeLine', default: 'C-7', literal: true, choices: ['C-1', 'C-2', 'C-3', 'C-4a', 'C-4b', 'C-5', 'C-7', 'C-8a', 'C-8b', 'C-9', 'C-10'].map(value => ({ value, label: value })), resets: ['from', 'to'] },
+  { key: 'from', urlKey: 'desde', type: 'lookup', lookup: 'from', label: 'madrid.from', default: 'auto' },
+  { key: 'to', urlKey: 'hasta', type: 'lookup', lookup: 'to', label: 'madrid.to', default: 'auto' },
   { key: 'clockMode', urlKey: 'reloj', type: 'select', label: 'madrid.clockMode', default: 'live', choices: [
     { value: 'live', label: 'madrid.clock.live' }, { value: 'manual', label: 'madrid.manual' },
   ] },

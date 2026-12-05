@@ -20,6 +20,7 @@ export function present(view: View): Values {
   frame.line = service.line?.name ?? '';
   frame.destination = service.headsign ? text(service.headsign) : service.destination?.name ?? '';
   const stops = service.callsAfter?.filter(call => call.status !== 'skipped' && call.status !== 'cancelled') ?? [];
+  frame.continues = stops.length > 4;
   for (let i = 0; i < 4; i++) {
     frame[`stop${i + 1}`] = stops[i]?.place.name ?? '';
     const connections = stops[i]?.connections ?? [];
@@ -63,10 +64,10 @@ export function drawing(frame: Values, options: Values): VNode {
   if (populated.length) {
     const first = populated[0]!;
     const last = populated[populated.length - 1]!;
-    nodes.push(h('path', { d: `M62 266 H78 Q106 266 106 292 V${302 + last * 66}`, fill: 'none', stroke: '#b7c9dd', 'stroke-width': 7 }));
+    nodes.push(h('path', { d: `M62 266 H78 Q106 266 106 292 V${302 + last * 66 + (frame.continues ? 38 : 0)}`, fill: 'none', stroke: '#b7c9dd', 'stroke-width': 7 }));
     for (const i of populated) {
       const y = 302 + i * 66;
-      nodes.push(h('circle', { cx: 106, cy: y, r: 11, fill: i === first || i === last ? '#5698c7' : '#f1f0f5', stroke: '#5698c7', 'stroke-width': 5 }));
+      nodes.push(h('circle', { cx: 106, cy: y, r: 11, fill: i === first || (i === last && !frame.continues) ? '#5698c7' : '#f1f0f5', stroke: '#5698c7', 'stroke-width': 5 }));
       const connection = str(frame[`connection${i + 1}`]);
       nodes.push(label(stops[i]!, 151, y + 9, 25, connection ? 430 : 540));
       if (connection === 'metro' || connection === 'both') nodes.push(metro(645, y));

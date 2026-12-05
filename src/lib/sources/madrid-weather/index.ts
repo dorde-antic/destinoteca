@@ -1,3 +1,5 @@
+import { routeService } from './routes';
+export { lookups } from './routes';
 import { atTimeOfDay, RealClock, type BoardSnapshot, type Call, type Clock } from '../../model';
 import type { Values } from '../../params';
 import type { SourceEnv, SourceHandlers, SourceInstance } from '../types';
@@ -33,7 +35,7 @@ export function snapshot(config: Values, now: number, weather: Reading | undefin
   return {
     kind: 'board', generatedAt: now, station: { name: 'Madrid', timeZone: 'Europe/Madrid' },
     weather: { temperatureC: weather?.temperatureC, observedAt: weather?.observedAt },
-    services: [{ id: 'manual-route', line: { name: str(config.line) }, destination: { name: str(config.destination) }, callsAfter: calls }],
+    services: config.routeMode === 'line' ? [routeService(config)] : [{ id: 'manual-route', line: { name: str(config.line) }, destination: { name: str(config.destination) }, callsAfter: calls }],
   };
 }
 
