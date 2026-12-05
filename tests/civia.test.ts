@@ -32,16 +32,17 @@ describe('Civia interior display', () => {
   const frame = decode(civiaInterior.frame!, new URLSearchParams('parada1=Sol&unknown=anything'));
   expect(frame.stop1).toBe('Sol');
  });
- it('updates and removes only its own SVG', () => {
+ it('replaces the server-rendered preview with exactly one live SVG', () => {
   const host = document.createElement('div');
-  const sibling = document.createElement('span'); host.append(sibling);
+  host.innerHTML = renderToString(defaults(civiaInterior.frame!), options);
   const mounted = impl.mount(host, options, { ticker: new ManualTicker() });
+  expect(host.querySelectorAll('svg')).toHaveLength(1);
   mounted.setFrame({ destination: 'Sol' });
+  expect(host.querySelectorAll('svg')).toHaveLength(1);
   expect(host.textContent).toContain('SOL');
   mounted.setOptions({ unit: 'CIVIA 100', temperature: '21°C' });
   expect(host.textContent).toContain('21°C');
   mounted.destroy();
-  expect(host.children).toHaveLength(1);
-  expect(host.firstChild).toBe(sibling);
+  expect(host.children).toHaveLength(0);
  });
 });

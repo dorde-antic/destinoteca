@@ -79,7 +79,7 @@ const impl: ReplicaImpl = {
     let options = initialOptions;
     let frame: Values = {};
     let element = toDom(drawing(frame, options), host.ownerDocument);
-    host.appendChild(element);
+    host.replaceChildren(element);
     const update = () => { const next = toDom(drawing(frame, options), host.ownerDocument); element.replaceWith(next); element = next; };
     return { setFrame(value) { frame = value; update(); }, setOptions(value) { options = value; update(); }, destroy() { element.remove(); } };
   },
