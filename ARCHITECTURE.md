@@ -359,6 +359,7 @@ The optional route simulation uses ordered Madrid lines from Renfe’s January
 the selected line. It includes the selected current station, follows either
 direction and stops at the selected destination. It is not a live operational
 feed or evidence of Civia allocation. Old URLs retain manual route mode.
-The Civia presenter takes four rows and extends the route line when more
-remain; the settings explicitly label this overflow treatment as an
-unverified simulation assumption. No automatic journey timing is invented.
+The Civia presenter takes the first three stops and the final stop when more
+than four remain, with an ellipsis before the final row. This behavior follows
+a direct observation reported by contributor Djordje Antic; the exact spacing
+has not yet been checked against a photograph. No automatic journey timing is invented.

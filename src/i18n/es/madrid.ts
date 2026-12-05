@@ -6,7 +6,7 @@ export const madrid: Record<string, string> = {
   'madrid.routeLine': 'Línea de Cercanías',
   'madrid.from': 'Estación actual',
   'madrid.to': 'Hacia / destino',
-  'madrid.route.help': 'En la simulación, busca la estación actual y el destino dentro de la línea elegida. El sentido se calcula entre ambas; cambia la estación actual para avanzar. Se muestran la actual y hasta tres estaciones siguientes. Esta ventana de cuatro filas es una suposición: no está documentado cómo esta versión del equipo muestra recorridos más largos. En Manual se usan los campos de texto inferiores.',
+  'madrid.route.help': 'En la simulación, busca la estación actual y el destino dentro de la línea elegida. El sentido se calcula entre ambas; cambia la estación actual para avanzar. Se muestran hasta cuatro estaciones. Si no caben todas, la última fila muestra el destino precedido por puntos suspensivos, según una observación aportada al archivo. En Manual se usan los campos de texto inferiores.',
   'madrid.clockMode': 'Reloj',
   'madrid.clock.live': 'Hora actual de Madrid',
   'madrid.manual': 'Manual',

@@ -7,7 +7,7 @@ export const player: Record<string, string> = {
   'civia.connection.metro': 'Metro',
   'civia.connection.cercanias': 'Cercanías',
   'civia.connection.both': 'Metro y Cercanías',
-  'civia.continues': 'El recorrido continúa después de la última fila',
+  'civia.continues': 'Hay paradas omitidas antes de la última fila',
   'civia.unit': 'Identificación del vehículo',
   'civia.temperature': 'Temperatura para texto libre y otras fuentes',
   'civia.temperature.help': 'Texto manual, por ejemplo 19°C. En Hora y temperatura de Madrid se utilizan los controles de temperatura de esa fuente.',
