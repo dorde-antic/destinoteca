@@ -65,9 +65,10 @@ export function drawing(frame: Values, options: Values): VNode {
   if (populated.length) {
     const first = populated[0]!;
     const last = populated[populated.length - 1]!;
-    nodes.push(h('path', { d: `M62 266 H78 Q106 266 106 292 V${302 + last * 66}`, fill: 'none', stroke: '#b7c9dd', 'stroke-width': 7 }));
-    // Overflow reported by contributor Djordje Antic: ellipsis before the final station.
-    if (frame.continues && stops[3]) nodes.push(label('…', 151, 475, 25, 60));
+    const compressed = Boolean(frame.continues && stops[3]);
+    nodes.push(h('path', { d: `M62 266 H78 Q106 266 106 292 V${compressed ? 434 : 302 + last * 66}`, fill: 'none', stroke: '#b7c9dd', 'stroke-width': 7 }));
+    // The reference shows omitted stops as a dashed route segment, not text.
+    if (compressed) nodes.push(h('path', { d: 'M106 434 V500', fill: 'none', stroke: '#b7c9dd', 'stroke-width': 7, 'stroke-dasharray': '5 5' }));
     for (const i of populated) {
       const y = 302 + i * 66;
       nodes.push(h('circle', { cx: 106, cy: y, r: 11, fill: i === first || i === last ? '#5698c7' : '#f1f0f5', stroke: '#5698c7', 'stroke-width': 5 }));

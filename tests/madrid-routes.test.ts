@@ -15,14 +15,16 @@ describe('Madrid route simulation', () => {
     expect(routeService({ ...trip, from: trip.to, to: trip.from }).callsAfter?.map(call => call.place.name)).toEqual(['Chamartín', 'Nuevos Ministerios', 'Recoletos', 'Atocha']);
     expect(routeService({ ...trip, to: 'atocha' }).callsAfter).toHaveLength(1);
   });
-  it('shows the final station after an ellipsis when intermediate stops do not fit', () => {
+  it('shows a dashed route segment before the final station when intermediate stops do not fit', () => {
     const config = { routeLine: 'C-2', from: 'atocha', to: 'guadalajara' };
     const frame = present(view(config));
     expect(frame).toMatchObject({ destination: 'Guadalajara', stop1: 'Atocha', stop4: 'Guadalajara', continues: true });
     const drawing = renderToString(frame, defaults(civiaInterior.options));
-    expect(drawing).toContain('…');
-    expect(drawing).toContain('V500');
-    expect(renderToString(present(view({ routeLine: 'C-7', from: 'atocha', to: 'chamartin' })), defaults(civiaInterior.options))).not.toContain('…');
+    expect(drawing).not.toContain('…');
+    expect(drawing).toContain('stroke-dasharray="5 5"');
+    expect(drawing).toContain('M106 434 V500');
+    expect(drawing).toContain('V434');
+    expect(renderToString(present(view({ routeLine: 'C-7', from: 'atocha', to: 'chamartin' })), defaults(civiaInterior.options))).not.toContain('stroke-dasharray');
     const advanced = present(view({ ...config, from: 'vallecas' }));
     expect(advanced).toMatchObject({ stop1: 'Vallecas', stop2: 'Santa Eugenia' });
     const ending = present(view({ ...config, from: 'azuqueca' }));
