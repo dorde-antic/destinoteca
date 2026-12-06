@@ -1,3 +1,4 @@
+import { aesysLogo } from './aesys-logo';
 import { hash01 } from '../../hardware/defects';
 import { h, toDocument, toDom, type VNode } from '../../hardware/svg';
 import { helveticaWidth } from '../../hardware/fonts/helvetica';
@@ -86,6 +87,7 @@ export function drawing(frame: Values, options: Values = {}): VNode {
       ...defects(options),
       h('rect', { width: 730, height: 146, fill: 'url(#vallecas-led-grid)', 'pointer-events': 'none' }),
     ]),
+    aesysLogo(),
   ]);
 }
 export const renderToString = (frame: Values, options: Values = {}): string => toDocument(drawing(frame, options));
