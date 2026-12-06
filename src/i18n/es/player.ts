@@ -1,4 +1,7 @@
 export const player: Record<string, string> = {
+  'vallecas.deadRows': 'Filas de píxeles apagadas',
+  'vallecas.deadColumns': 'Columnas de píxeles apagadas',
+  'vallecas.lineDefects.help': 'Simulación de fallos de filas o columnas; no documentados en este equipo. El botón de redistribuir cambia su posición.',
   'vallecas.line': 'Línea',
   'vallecas.destination': 'Destino',
   'vallecas.minutes': 'Minutos',
